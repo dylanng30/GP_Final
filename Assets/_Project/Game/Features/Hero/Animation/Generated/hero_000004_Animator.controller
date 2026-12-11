@@ -514,7 +514,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: b86f5249be8d1054ca62aec7f8f2a28a, type: 2}
+  m_Motion: {fileID: -5390761536221776520, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -568,7 +568,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: b86f5249be8d1054ca62aec7f8f2a28a, type: 2}
+  m_Motion: {fileID: -6895103976570869714, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
   m_Tag: Skill
   m_SpeedParameter: ActionSpeed
   m_MirrorParameter: 
@@ -693,7 +693,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: b86f5249be8d1054ca62aec7f8f2a28a, type: 2}
+  m_Motion: {fileID: 345132374933191840, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
   m_Tag: Skill
   m_SpeedParameter: ActionSpeed
   m_MirrorParameter: 
@@ -815,7 +815,7 @@ BlendTree:
   m_Name: Locomotion_Blend
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: acc439464d29dc345b6424b357a8827a, type: 2}
+    m_Motion: {fileID: -2376255003210827344, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -823,7 +823,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 076257f854cf28f4a9a1c880ba640c7c, type: 2}
+    m_Motion: {fileID: 4168670407362407655, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
     m_Threshold: 0.1
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -831,7 +831,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 076257f854cf28f4a9a1c880ba640c7c, type: 2}
+    m_Motion: {fileID: 4168670407362407655, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
     m_Threshold: 0.6
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1

@@ -15,6 +15,7 @@ MonoBehaviour:
   DisplayName: "C\u1EF1 Nh\xE2n"
   Icon: {fileID: 0}
   Element: 1
+  IsBuff: 1
   Duration: 8
   StackPolicy: 0
   MaxStacks: 1

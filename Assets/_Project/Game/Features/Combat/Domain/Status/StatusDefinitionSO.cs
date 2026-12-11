@@ -12,6 +12,8 @@ namespace Game.Combat.Domain
         public string DisplayName;
         public Sprite Icon;
         public GameElement Element;
+        [Tooltip("Trạng thái có lợi. Hiệu ứng thanh tẩy (Cleanse) không xóa trạng thái này")]
+        public bool IsBuff;
 
         [Header("--- DURATION ---")]
         public float Duration = 3f;

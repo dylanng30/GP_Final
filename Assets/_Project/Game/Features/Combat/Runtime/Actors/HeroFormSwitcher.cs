@@ -33,6 +33,9 @@ namespace Game.Combat
             public float EnterVfxScale = 1f;
             public GameObject ExitVfx;
             public float ExitVfxScale = 1f;
+
+            [Header("Skill thay thế theo slot (Skill1, Skill2, Ultimate). Để trống = giữ skill gốc")]
+            public List<Abilities.AbilitySO> AbilityOverrides = new List<Abilities.AbilitySO>();
         }
 
         [Tooltip("Model mặc định của hero")]
@@ -124,6 +127,8 @@ namespace Game.Combat
 
             _current = next;
             ApplyCharacterSize(next);
+            _hero.SetAbilityOverrides(next != null ? next.AbilityOverrides : null);
+            if (TryGetComponent(out Feedback.StatusPresentation presentation)) presentation.RefreshRenderers();
 
             bool entering = next != null;
             Form vfxSource = entering ? next : previous;

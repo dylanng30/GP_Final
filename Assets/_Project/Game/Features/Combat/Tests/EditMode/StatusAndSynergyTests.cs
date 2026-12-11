@@ -53,6 +53,23 @@ namespace Game.Combat.Domain.Tests
         }
 
         [Test]
+        public void ClearHarmful_KeepsBuffs_RemovesDebuffs()
+        {
+            var set = new StatusSet();
+            StatusDefinitionSO stun = CreateStatus(ControlFlags.CannotAct);
+            StatusDefinitionSO titan = CreateStatus();
+            titan.IsBuff = true;
+            set.Apply(stun, 2f, 0f, null);
+            set.Apply(titan, 8f, 0f, null);
+
+            set.ClearHarmful();
+
+            Assert.That(set.Has(stun), Is.False);
+            Assert.That(set.Has(titan), Is.True);
+            Assert.That(set.Flags, Is.EqualTo(ControlFlags.None));
+        }
+
+        [Test]
         public void Refresh_KeepsLongestDuration()
         {
             var set = new StatusSet();
@@ -119,6 +136,24 @@ namespace Game.Combat.Domain.Tests
             Assert.That(set.Flags, Is.EqualTo(ControlFlags.CannotAct));
 
             set.RemoveLock(second);
+            Assert.That(set.Flags, Is.EqualTo(ControlFlags.None));
+        }
+
+        [Test]
+        public void ReleaseLocksExcept_KeepsOnlyGivenLock()
+        {
+            var set = new StatusSet();
+            object death = set.AddLock(ControlFlags.CannotMove | ControlFlags.CannotAct);
+            set.AddLock(ControlFlags.CannotAct);
+
+            set.ReleaseLocksExcept(death);
+            Assert.That(set.Flags, Is.EqualTo(ControlFlags.CannotMove | ControlFlags.CannotAct));
+
+            set.RemoveLock(death);
+            Assert.That(set.Flags, Is.EqualTo(ControlFlags.None));
+
+            set.AddLock(ControlFlags.CannotMove);
+            set.ReleaseLocksExcept(null);
             Assert.That(set.Flags, Is.EqualTo(ControlFlags.None));
         }
 

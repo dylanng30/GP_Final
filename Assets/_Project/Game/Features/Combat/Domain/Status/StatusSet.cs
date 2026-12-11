@@ -74,6 +74,15 @@ namespace Game.Combat.Domain
             }
         }
 
+        /// <summary>Xóa các trạng thái bất lợi, giữ lại buff (IsBuff), ví dụ dạng Cự Nhân hay Giáp Thép.</summary>
+        public void ClearHarmful()
+        {
+            for (int i = _active.Count - 1; i >= 0; i--)
+            {
+                if (i < _active.Count && !_active[i].Definition.IsBuff) RemoveInstance(_active[i]);
+            }
+        }
+
         public void Tick(float deltaTime)
         {
             for (int i = _active.Count - 1; i >= 0; i--)
@@ -98,6 +107,21 @@ namespace Game.Combat.Domain
         public void RemoveLock(object token)
         {
             if (token != null && _locks.Remove(token)) RefreshFlags();
+        }
+
+        /// <summary>
+        /// Gỡ mọi khóa trừ khóa giữ lại. Dùng khi coroutine giữ khóa bị dừng giữa chừng (actor bị tắt),
+        /// nếu không khóa sẽ treo mãi.
+        /// </summary>
+        public void ReleaseLocksExcept(object keep)
+        {
+            if (_locks.Count == 0) return;
+
+            ControlFlags keptFlags = ControlFlags.None;
+            bool keepExists = keep != null && _locks.TryGetValue(keep, out keptFlags);
+            _locks.Clear();
+            if (keepExists) _locks[keep] = keptFlags;
+            RefreshFlags();
         }
 
         /// <summary>Hệ số sát thương gây ra theo hệ, gộp từ mọi trạng thái đang có.</summary>

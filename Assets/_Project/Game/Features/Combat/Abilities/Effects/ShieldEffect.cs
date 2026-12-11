@@ -11,6 +11,8 @@ namespace Game.Combat.Abilities.Effects
     public class ShieldEffect : IAbilityEffect
     {
         public float ShieldAmount = 100f;
+        [Tooltip("Cộng thêm theo tỉ lệ máu tối đa của người nhận khiên, ví dụ 0.1 = 10% HP")]
+        public float MaxHealthRatio = 0f;
         public float Duration = 3f;
         public PoolableObject ShieldVFXPrefab;
         public bool ShieldSelf = false;
@@ -31,7 +33,7 @@ namespace Game.Combat.Abilities.Effects
         {
             // Mỗi lần dùng là một lớp khiên riêng, nên cần một source riêng.
             object shieldSource = new object();
-            target.Health.Shields.Add(shieldSource, ShieldAmount);
+            target.Health.Shields.Add(shieldSource, ShieldAmount + MaxHealthRatio * target.Health.Max);
 
             PoolableObject vfx = SpawnVfx(target.Transform, out string vfxKey);
 

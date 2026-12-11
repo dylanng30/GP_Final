@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aae3868b9d7c63f4b880c7250a4d2574, type: 3}
+  m_Name: Titan_Skill1_SteelAegis
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Combat.Abilities.AbilitySO
+  AbilityID: Titan_Skill1_SteelAegis
+  AbilityName: "Gi\xE1p Th\xE9p C\u1EF1 Nh\xE2n"
+  Description: "Ph\u1EE7 l\xEAn th\xE2n m\u1ED9t l\u1EDBp gi\xE1p \u1EA3o m\xE0u cam: t\u0103ng m\u1EA1nh ph\xF2ng th\u1EE7 v\xE0 t\u1EA1o khi\xEAn h\u1EA5p th\u1EE5 s\xE1t th\u01B0\u01A1ng."
+  Icon: {fileID: 0}
+  Type: 1
+  Element: 1
+  Cooldown: 12
+  EnergyCost: 0
+  StaminaCost: 0
+  UnlockLevel: 1
+  AnimationTriggerName: Skill_0
+  AnimationTriggerHash: 0
+  TotalCastDuration: 0.55
+  AnimationSpeed: 1
+  LocksMovement: 1
+  Range: 8
+  IndicatorRadius: 2
+  IndicatorType: 0
+  RequiresTarget: 0
+  CastVfxPrefab: {fileID: 162722, guid: 1fc71432c1bd537489e1be6246b56973, type: 3}
+  CastVfxAttachPoint: 
+  CastVfxScale: 0.7
+  CastVfxLifetime: 0
+  CastSoundKey: 
+  ExecuteSoundKey: 
+  CastAfterimage: 0
+  Effects:
+  - rid: 7666493374614995055
+  - rid: 7666493374614995056
+  - rid: 7666493374614995057
+  - rid: 7666493374614995058
+  references:
+    version: 2
+    RefIds:
+    - rid: 7666493374614995055
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 115286, guid: ec1c5863f61e8ff4a84dbdb8a282a7ac, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 0.8
+        Lifetime: 2
+        FollowCaster: 0
+        SnapToGround: 1
+    - rid: 7666493374614995056
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 4106976724461375026, guid: 06abd9172e6f68442a224aa828d1d5c8, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 1.2, z: 0}
+        Scale: 1
+        Lifetime: 2
+        FollowCaster: 0
+        SnapToGround: 0
+    - rid: 7666493374614995057
+      type: {class: ApplyStatusEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Status: {fileID: 11400000, guid: 3004e605c240a704db35fa24bafb3eed, type: 2}
+        Chance: 1
+        ApplyToCaster: 1
+    - rid: 7666493374614995058
+      type: {class: ShieldEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        ShieldAmount: 250
+        MaxHealthRatio: 0.1
+        Duration: 6
+        ShieldVFXPrefab: {fileID: 0}
+        ShieldSelf: 1

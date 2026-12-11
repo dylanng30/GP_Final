@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Game.Combat.Abilities.Effects
 {
-    /// <summary>Xóa mọi trạng thái trên mục tiêu.</summary>
+    /// <summary>Xóa các trạng thái bất lợi trên mục tiêu, giữ lại buff (StatusDefinitionSO.IsBuff).</summary>
     [Serializable]
     public class CleanseEffect : IAbilityEffect
     {
@@ -14,7 +14,7 @@ namespace Game.Combat.Abilities.Effects
         {
             if (context.Target == null) return;
 
-            context.Target.GetComponentInParent<ITargetable>()?.Status.Set.Clear();
+            context.Target.GetComponentInParent<ITargetable>()?.Status.Set.ClearHarmful();
         }
     }
 }

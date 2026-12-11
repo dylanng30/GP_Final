@@ -1,0 +1,218 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aae3868b9d7c63f4b880c7250a4d2574, type: 3}
+  m_Name: Titan_Skill2_QuakeSlam
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Combat.Abilities.AbilitySO
+  AbilityID: Titan_Skill2_QuakeSlam
+  AbilityName: "\u0110\u1ECBa Ch\u1EA5n C\u1EF1 Quy\u1EC1n"
+  Description: "Nh\u1EA3y v\u1ECDt t\u1EDBi v\xF9ng ch\u1EC9 \u0111\u1ECBnh r\u1ED3i \u0111\u1EADp xu\u1ED1ng \u0111\u1EA5t, g\xE2y s\xE1t th\u01B0\u01A1ng, ph\xE1 gi\xE1p v\xE0 h\u1EA5t l\xF9i k\u1EBB \u0111\u1ECBch xung quanh."
+  Icon: {fileID: 0}
+  Type: 1
+  Element: 1
+  Cooldown: 8
+  EnergyCost: 0
+  StaminaCost: 0
+  UnlockLevel: 1
+  AnimationTriggerName: Skill_1
+  AnimationTriggerHash: 0
+  TotalCastDuration: 0.3
+  AnimationSpeed: 1
+  LocksMovement: 1
+  Range: 6
+  IndicatorRadius: 4
+  IndicatorType: 2
+  RequiresTarget: 0
+  CastVfxPrefab: {fileID: 0}
+  CastVfxAttachPoint: 
+  CastVfxScale: 1
+  CastVfxLifetime: 0
+  CastSoundKey: 
+  ExecuteSoundKey: 
+  CastAfterimage: 1
+  Effects:
+  - rid: 7666493374614995059
+  references:
+    version: 2
+    RefIds:
+    - rid: 7666493374614995059
+      type: {class: LeapSlamEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        MaxDistance: 6
+        StopShortOfTarget: 1
+        LeapDuration: 0.6
+        LeapHeight: 1.5
+        HorizontalCurve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RecoveryLock: 0.3
+        LandingShake: 0.35
+        LandingSoundKey: 
+        TakeoffEffects:
+        - rid: 7666493374614995060
+        LandingEffects:
+        - rid: 7666493374614995061
+        - rid: 7666493374614995062
+        - rid: 7666493374614995063
+        - rid: 7666493374614995064
+        - rid: 7666493374614995065
+        - rid: 7666493374614995066
+        - rid: 7666493374614995067
+    - rid: 7666493374614995060
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 187952, guid: c05e92eaee7a00844867e5edc8e0dde1, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 1.3
+        Lifetime: 2
+        FollowCaster: 0
+        SnapToGround: 1
+    - rid: 7666493374614995061
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 162482, guid: 99717fa5b7aacc94e91804bc304d2b93, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 0.7
+        Lifetime: 2
+        FollowCaster: 0
+        SnapToGround: 1
+    - rid: 7666493374614995062
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 115286, guid: ec1c5863f61e8ff4a84dbdb8a282a7ac, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 1.1
+        Lifetime: 2
+        FollowCaster: 0
+        SnapToGround: 1
+    - rid: 7666493374614995063
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 2837609728858217907, guid: 30538aa757d5768459b127b9b70d4362, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 1.6
+        Lifetime: 2.5
+        FollowCaster: 0
+        SnapToGround: 1
+    - rid: 7666493374614995064
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 1952076019714368, guid: d42852d7985301b42a647ff270d3d088, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 1.2
+        Lifetime: 2.5
+        FollowCaster: 0
+        SnapToGround: 1
+    - rid: 7666493374614995065
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 1471140406605954, guid: 65764dc3d99d1d4439ff6535f1533f92, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 1.3
+        Lifetime: 3
+        FollowCaster: 0
+        SnapToGround: 1
+    - rid: 7666493374614995066
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 1027697777517218, guid: 628d050c815a3a3448ce1dcdf0578f21, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 1.4
+        Lifetime: 4
+        FollowCaster: 0
+        SnapToGround: 1
+    - rid: 7666493374614995067
+      type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Origin: 1
+        Team: 0
+        Radius: 4
+        ArcAngle: 360
+        IncludeCaster: 1
+        HitEffects:
+        - rid: 7666493374614995068
+        - rid: 7666493374614995069
+        - rid: 7666493374614995070
+    - rid: 7666493374614995068
+      type: {class: DamageEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Element: 0
+        BaseDamage: 180
+        AtkMultiplier: 2.2
+        UseFalloff: 0
+        FalloffRadius: 3
+        MinDamagePercent: 0.3
+        MissingHealthBonus: 0
+    - rid: 7666493374614995069
+      type: {class: ApplyStatusEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Status: {fileID: 11400000, guid: 27c092c39e8526c4b82736bad9d2a7a0, type: 2}
+        Chance: 1
+        ApplyToCaster: 0
+    - rid: 7666493374614995070
+      type: {class: DisplacementEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Type: 0
+        Distance: 4
+        Duration: 0.45
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        Chance: 1

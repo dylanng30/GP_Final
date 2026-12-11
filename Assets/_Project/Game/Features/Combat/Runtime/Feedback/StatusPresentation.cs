@@ -72,6 +72,9 @@ namespace Game.Combat.Feedback
             OnFootstep?.Invoke(transform.position, heavy.FootstepShake);
         }
 
+        /// <summary>Phủ lại viền lên các mesh đang hiện, gọi sau khi hero đổi model (biến hình).</summary>
+        public void RefreshRenderers() => RefreshRim();
+
         private void RefreshRim()
         {
             Color rim = new Color(0f, 0f, 0f, 0f);

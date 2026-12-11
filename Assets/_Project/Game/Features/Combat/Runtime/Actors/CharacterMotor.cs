@@ -117,9 +117,25 @@ namespace Game.Combat
             BeginDash(_transform.forward, distance, duration);
         }
 
+        /// <summary>
+        /// Bật trong lúc một effect tự điều khiển CharacterController (ví dụ nhảy đập đất):
+        /// motor ngừng cộng trọng lực và ngừng di chuyển để không kéo ngược quỹ đạo. Gọi theo cặp bật/tắt.
+        /// </summary>
+        public void SetScriptedMotion(bool active)
+        {
+            _scriptedMotionCount = Mathf.Max(0, _scriptedMotionCount + (active ? 1 : -1));
+            _velocityY = 0f;
+        }
+
+        private int _scriptedMotionCount;
+
+        /// <summary>Bỏ mọi lượt điều khiển bằng script còn sót, ví dụ hero chết giữa cú nhảy rồi hồi sinh.</summary>
+        public void ClearScriptedMotion() => _scriptedMotionCount = 0;
+
         public void Tick(float deltaTime, bool canMove)
         {
             if (_invincibleTimer > 0f) _invincibleTimer -= deltaTime;
+            if (_scriptedMotionCount > 0) return;
 
             ApplyGravity(deltaTime);
 

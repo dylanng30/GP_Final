@@ -84,6 +84,7 @@ namespace Game.Editor.Combat
             };
 
             // Dạng Cự Nhân đổi sang model robot (HeroFormSwitcher trên prefab Mental), không phóng to hero.
+            set.TitanForm.IsBuff = true;
             set.TitanForm.ScaleMultiplier = 1f;
             set.TitanForm.LoopVfxScale = 1.6f;
             set.TitanForm.StatBuffs = new List<StatBuff>
@@ -115,6 +116,7 @@ namespace Game.Editor.Combat
             status.Element = element;
             status.Duration = duration;
             status.ControlFlags = flags;
+            status.IsBuff = false;
             status.StackPolicy = StatusStackPolicy.Refresh;
             status.MaxStacks = 1;
             status.StatBuffs = new List<StatBuff>();

@@ -149,7 +149,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: b86f5249be8d1054ca62aec7f8f2a28a, type: 2}
+  m_Motion: {fileID: -7673594991877569704, guid: 882ec0171d6fc544f9892f31b99bb186, type: 3}
   m_Tag: Skill
   m_SpeedParameter: ActionSpeed
   m_MirrorParameter: 
@@ -522,7 +522,7 @@ BlendTree:
   m_Name: Locomotion_Blend
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 779646f97225cd84c91ae5b1bb57a88d, type: 2}
+    m_Motion: {fileID: 241936334849164105, guid: 882ec0171d6fc544f9892f31b99bb186, type: 3}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -530,7 +530,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 35ec5792954e31747891435d0cc95c46, type: 2}
+    m_Motion: {fileID: -1753602378154251340, guid: 882ec0171d6fc544f9892f31b99bb186, type: 3}
     m_Threshold: 0.1
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -538,7 +538,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 9f1fa2bc1f84b8c418c607f2cfd7807c, type: 2}
+    m_Motion: {fileID: -1753602378154251340, guid: 882ec0171d6fc544f9892f31b99bb186, type: 3}
     m_Threshold: 0.6
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -602,7 +602,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: b86f5249be8d1054ca62aec7f8f2a28a, type: 2}
+  m_Motion: {fileID: 993177896576386339, guid: 882ec0171d6fc544f9892f31b99bb186, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -813,7 +813,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: b86f5249be8d1054ca62aec7f8f2a28a, type: 2}
+  m_Motion: {fileID: -6944486149245991129, guid: 882ec0171d6fc544f9892f31b99bb186, type: 3}
   m_Tag: Skill
   m_SpeedParameter: ActionSpeed
   m_MirrorParameter: 

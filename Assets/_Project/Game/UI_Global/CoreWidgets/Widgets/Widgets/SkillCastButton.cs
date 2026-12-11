@@ -48,11 +48,19 @@ namespace Game.UIs.Widgets
             }
 
             gameObject.SetActive(true);
-            if (skillIconImage != null)
-            {
-                skillIconImage.sprite = ability.Icon;
-                skillIconImage.enabled = ability.Icon != null;
-            }
+            ShowIcon(ability);
+        }
+
+        // Skill đang hiển thị. Hero biến hình có thể đổi skill ở slot này, khi đó cập nhật lại icon.
+        private AbilitySO _shownAbility;
+
+        private void ShowIcon(AbilitySO ability)
+        {
+            _shownAbility = ability;
+            if (skillIconImage == null) return;
+
+            skillIconImage.sprite = ability.Icon;
+            skillIconImage.enabled = ability.Icon != null;
         }
 
         private Vector2 _pointerDownPos;
@@ -75,6 +83,7 @@ namespace Game.UIs.Widgets
 
             AbilitySO ability = activeHero.GetAbility(skillIndex);
             if (ability == null) return;
+            if (ability != _shownAbility) ShowIcon(ability);
 
             // Update Energy Text
             if (energyText != null)

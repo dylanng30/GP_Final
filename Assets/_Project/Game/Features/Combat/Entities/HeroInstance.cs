@@ -123,6 +123,18 @@ namespace Game.Gameplay.Entities
         {
             base.OnDisable();
             if (Stats != null) Stats.OnAnyStatChanged -= OnStatChanged;
+            ReleaseInterruptedMotion();
+        }
+
+        /// <summary>
+        /// Tắt GameObject dừng mọi coroutine của skill (nhảy, lướt, hất lùi) trước khi chúng kịp gỡ khóa
+        /// và bật lại CharacterController. Dọn ở đây để hero bật lại không bị đứng hình. Khóa chết được giữ.
+        /// </summary>
+        private void ReleaseInterruptedMotion()
+        {
+            Status?.Set.ReleaseLocksExcept(_deathLock);
+            _motor?.ClearScriptedMotion();
+            if (characterController != null && !characterController.enabled) characterController.enabled = true;
         }
 
         protected override void Start()
@@ -302,6 +314,7 @@ namespace Game.Gameplay.Entities
             if (characterController != null) characterController.enabled = controllerEnabled;
 
             StopMove();
+            _motor.ClearScriptedMotion();
             Health.Restore(Stats != null ? Stats.MaxHP : Health.Max);
             animatorController?.ResetAnimator();
         }
@@ -325,6 +338,9 @@ namespace Game.Gameplay.Entities
         public void GainEnergy(float amount) => Energy.Gain(amount);
 
         public void Lunge(float distance, float duration) => _motor.Lunge(distance, duration);
+
+        /// <summary>Tạm tắt trọng lực và di chuyển của motor khi effect tự lái nhân vật. Gọi theo cặp.</summary>
+        public void SetScriptedMotion(bool active) => _motor.SetScriptedMotion(active);
 
         public Transform GetBone(string boneName) => _attachPoints.Get(boneName);
 
@@ -361,6 +377,9 @@ namespace Game.Gameplay.Entities
         #region --- Abilities ---
 
         public AbilitySO GetAbility(int slot) => _abilityRunner.Get(slot);
+
+        /// <summary>Thay tạm skill ở các slot (theo AbilitySlot), null để về bộ skill gốc. Dùng khi biến hình.</summary>
+        public void SetAbilityOverrides(IReadOnlyList<AbilitySO> overrides) => _abilityRunner.SetOverrides(overrides);
 
         public bool CanUseSkill(int slot = AbilitySlot.Skill1) => Status.CanAct && _abilityRunner.CanUse(slot);
 
