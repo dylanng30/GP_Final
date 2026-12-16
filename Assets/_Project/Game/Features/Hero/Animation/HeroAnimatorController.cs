@@ -14,6 +14,9 @@ namespace Game.Animation.Hero
         // Smoothed speed value để blend tree không bị jittery
         private const float SpeedSmoothTime = 0.1f;
 
+        // Parameter tùy chọn: controller nào có nhiều clip đánh thì khai báo để chọn clip theo nhịp combo.
+        private static readonly int AttackIndexHash = Animator.StringToHash("AttackIndex");
+
         [SerializeField] private HeroAnimationConfig config;
         [SerializeField] private Animator animator;
         [SerializeField] private CharacterController characterController;
@@ -196,8 +199,15 @@ namespace Game.Animation.Hero
 
         // ─── Combat Triggers ──────────────────────────────────────────────────
 
-        /// <summary>Trigger animation đánh thường.</summary>
-        public void PlayAttack() => PlayAction(config != null ? config.BasicAttackHash : 0);
+        /// <summary>Trigger animation đánh thường. comboIndex chọn clip nếu controller có parameter AttackIndex.</summary>
+        public void PlayAttack(int comboIndex = 0)
+        {
+            if (_isInitialized && animator != null && HasParameter(AttackIndexHash))
+            {
+                animator.SetInteger(AttackIndexHash, comboIndex);
+            }
+            PlayAction(config != null ? config.BasicAttackHash : 0);
+        }
 
         /// <summary>Trigger animation kỹ năng theo index (0 = Skill_0, 1 = Skill_1, ...).</summary>
         public void PlaySkill(int index)

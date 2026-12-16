@@ -33,6 +33,8 @@ namespace Game.Monster
         [Tooltip("Phần hình ảnh để lật và lún khi chết. Để trống sẽ dùng con đầu tiên")]
         [SerializeField] private Transform visualRoot;
         [SerializeField] private float flipDuration = 0.35f;
+        [Tooltip("Góc xoay model khi chết. (0,0,175): lật ngửa như cua, rùa. (-88,0,0): ngã ngửa ra sau cho quái đứng thẳng")]
+        [SerializeField] private Vector3 deathRotation = new Vector3(0f, 0f, 175f);
         [Tooltip("Nâng model lên khi lật ngửa để thân không chìm xuống đất (pivot ở chân). Gần bằng chiều cao model")]
         [SerializeField] private float flipLift = 1.15f;
         [SerializeField] private float corpseDuration = 1.5f;
@@ -142,7 +144,7 @@ namespace Game.Monster
                 visualRoot.DOKill();
                 Sequence flip = DOTween.Sequence().SetLink(visualRoot.gameObject);
                 flip.Append(visualRoot.DOLocalJump(_visualPosition + Vector3.up * flipLift, 0.5f, 1, flipDuration));
-                flip.Join(visualRoot.DOLocalRotateQuaternion(_visualRotation * Quaternion.Euler(0f, 0f, 175f), flipDuration).SetEase(Ease.OutQuad));
+                flip.Join(visualRoot.DOLocalRotateQuaternion(_visualRotation * Quaternion.Euler(deathRotation), flipDuration).SetEase(Ease.OutQuad));
             }
 
             yield return new WaitForSeconds(flipDuration + corpseDuration);

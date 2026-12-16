@@ -36,13 +36,14 @@ Model `ScaleRef_Character (delete me)` ở điểm spawn bị xóa vì đội xu
 | `EnemySpawn_JungleW_MarshHeart_*` | Thủy |
 | `EnemySpawn_JungleE_Trail_*` | Mộc |
 | `EnemySpawn_JungleE_VineRuins_*` | Kim |
-| `EnemySpawn_AshField_*` | Hỏa |
-| `EnemySpawn_Ruins_*` | Thổ |
+| `EnemySpawn_AshField_*` | Hỏa. Marker `_0` là rùa |
+| `EnemySpawn_Ruins_*` | Thổ. Marker `_0` là rùa Hỏa |
 | `CombatArea_2_CrystalHollow_Elite` | Kim, tinh anh |
 | `CombatArea_7_Jungle_MirrorLake_Elite` | Thủy, tinh anh |
 | `CombatArea_10_Jungle_CanopyHollow_Elite` | Mộc, tinh anh |
-| `BossSpawn_Stage1` (Heart of the Grove) | Mộc, boss |
-| `BossSpawn` (Altar of Embers) | Hỏa, boss |
+| `BossSpawn_Stage1` (Heart of the Grove) | `Boss_Stage1`, Thổ |
+| `BossSpawn` (Altar of Embers) | `Boss_Stage2`, Hỏa |
+| `CombatArea_3_LavaLakeOverlook` | `Boss_Fire`, Hỏa |
 
 | Bậc | To hơn | Máu | Công | Tầm phát hiện, tầm đuổi | Hồi sinh |
 |---|---|---|---|---|---|
@@ -50,7 +51,26 @@ Model `ScaleRef_Character (delete me)` ở điểm spawn bị xóa vì đội xu
 | Tinh anh | 1.5 | x3 | x1.4 | x1.3, x1.4 | 30 giây |
 | Boss | 2.5 | x10 | x1.8 | x1.8, x2 | Không |
 
-Đổi hệ, hệ số hoặc thêm loại marker trong `Editor/Prototype/ElementiaPrototypeTools.cs` rồi chạy lại Setup.
+Bảng bậc chỉ áp cho crab. Rùa và 3 boss dùng prefab riêng theo `PrefabByMarker`, chỉ số nằm sẵn trong prefab.
+
+Đổi hệ, hệ số, prefab hoặc thêm loại marker trong `Editor/Prototype/ElementiaPrototypeTools.cs` rồi chạy `Tools/Elementia/Rebuild Enemies` (chỉ dựng lại quái) hoặc Setup Prototype.
+
+### Rùa và boss
+
+Prefab ở `02_Prefabs/Monster`, Animator và AnimConfig ở `Game/Features/Monster/Animation`, đòn đánh ở `Combat/SOs/Abilities/Monsters`.
+
+| Prefab | Hệ | Máu | Công | Thủ | Tốc độ | Cao | Đòn đánh |
+|---|---|---|---|---|---|---|---|
+| `Monster_Turtle_Fire` | Hỏa | 2200 | 90 | 70 | 2.2 | 1.3 m | Luân phiên Attack1 (x1) và Attack2 (x1.4) |
+| `Boss_Stage1` | Thổ | 16000 | 140 | 60 | 3.2 | 3.7 m | 2 nhịp mỗi lần vung, mỗi nhịp x0.6 |
+| `Boss_Stage2` | Hỏa | 22000 | 180 | 60 | 3.4 | 4.1 m | 2 nhịp, mỗi nhịp x0.6 |
+| `Boss_Fire` | Hỏa | 13000 | 160 | 45 | 3.2 | 4.3 m, lơ lửng | 2 nhịp, mỗi nhịp x0.6 |
+
+- Số nhịp trúng là `HitsPerAttack` trong BasicAttackSO, mỗi nhịp cần một event `OnAnimationTransitionEvent` trên clip. `MoveLockDuration` giữ quái đứng yên khi đánh.
+- Controller có parameter `AttackIndex` thì chọn clip đánh theo nhịp combo (rùa đang dùng).
+- Boss dùng `BossBotController`. Pha 2 (dưới 50% máu) hiện chép y hệt pha 1, để trống thì boss đứng im.
+- Clip `Skill1` của 3 boss đã import, chưa nối vào Animator và chưa có skill.
+- FBX của 3 boss không kèm texture. Material `M_BossStage1`, `M_BossStage2`, `M_BossFire` đang mượn bảng màu của Stone, Wood, KIT01. Có texture gốc thì thay Base Map trong 3 material này.
 
 ## Cỏ cây và static batching
 
@@ -79,7 +99,7 @@ Các ngưỡng chỉnh trong Inspector của `HeroAnimatorController` trên pref
 | `hero_000000` Fire | Model chibi, xem mục dưới. State trống: Jump, Fall, Land, Roll, Death. Chưa có Walk (blend tree dùng Run từ ngưỡng 0.1) |
 | `hero_000003` Mental | Walk (blend tree dùng Run từ ngưỡng 0.1) |
 | `hero_000001`, `000002`, `000004` | Idle dùng tạm `Falling Idle`. Attack, Skill_0, Skill_1 dùng chung `Hook` |
-| Quái Crab | Death dùng clip Idle ở tốc độ 0, MonsterInstance lật và lún xác bằng code |
+| Quái Crab, rùa, 3 boss | Death dùng clip Idle ở tốc độ 0, MonsterInstance lật (crab, rùa) hoặc cho ngã ngửa (boss) rồi lún xác bằng code |
 
 Thay clip trong Animator Controller xong thì không cần chạy lại tool, transition giữ nguyên.
 
@@ -129,7 +149,7 @@ Thêm dạng biến hình cho hero khác: thêm model con (tắt sẵn, có Anim
 
 ## Chưa có
 
-- Boss là crab phóng to, chưa có skill hay pha đánh riêng.
+- Boss chưa có skill hay pha đánh riêng.
 - Lava, nước, đầm lầy chưa gây sát thương hay làm chậm.
 - Rương (`TreasureChest_*`) và bảng nhiệm vụ chỉ là mô hình.
 - Chưa có NavMesh. Quái và đồng đội đi thẳng theo hướng tới mục tiêu nên có thể kẹt sau cây, nhà, đá.

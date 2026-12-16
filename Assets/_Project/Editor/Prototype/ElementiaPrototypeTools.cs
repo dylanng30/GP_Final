@@ -32,6 +32,9 @@ namespace Game.Editor.Prototype
 
         private const string MonsterPrefabFormat = "Assets/_Project/02_Prefabs/Monster/Monster_Crab_{0}.prefab";
 
+        private const string MonsterFolder = "Assets/_Project/02_Prefabs/Monster/";
+        private const string EnemiesGroupName = "Enemies";
+
         private const string PrototypeRootName = "---PROTOTYPE---";
         private const string MapRootName = "ELEMENTIA_MAP";
         private const string TerrainGroupName = "Terrain";
@@ -98,6 +101,17 @@ namespace Game.Editor.Prototype
             ("BossSpawn", GameElement.Fire),
         };
 
+        // Marker dùng prefab riêng thay cho crab, so theo tên đầy đủ. Chỉ số, kích thước đã nằm trong prefab nên không nhân theo bậc.
+        private static readonly Dictionary<string, (string Prefab, Tier Tier)> PrefabByMarker =
+            new Dictionary<string, (string Prefab, Tier Tier)>
+            {
+                { "EnemySpawn_AshField_0", ("Monster_Turtle_Fire", Tier.Normal) },
+                { "EnemySpawn_Ruins_0", ("Monster_Turtle_Fire", Tier.Normal) },
+                { "BossSpawn_Stage1", ("Boss_Stage1", Tier.Boss) },
+                { "CombatArea_3_LavaLakeOverlook", ("Boss_Fire", Tier.Boss) },
+                { "BossSpawn", ("Boss_Stage2", Tier.Boss) },
+            };
+
         [MenuItem("Tools/Elementia/Setup Prototype")]
         public static void SetupMenu()
         {
@@ -109,6 +123,32 @@ namespace Game.Editor.Prototype
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
             Debug.Log(Setup());
+        }
+
+        /// <summary>Chỉ dựng lại quái trong map đang mở, không đụng camera, checkpoint, layer.</summary>
+        [MenuItem("Tools/Elementia/Rebuild Enemies")]
+        public static void RebuildEnemiesMenu()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+
+            Scene map = SceneManager.GetSceneByPath(MapScenePath);
+            GameObject mapRoot = map.isLoaded ? FindRoot(map, MapRootName) : null;
+            GameObject prototypeRoot = map.isLoaded ? FindRoot(map, PrototypeRootName) : null;
+            if (mapRoot == null || prototypeRoot == null)
+            {
+                Debug.LogError("[ElementiaPrototype] Hãy mở Elementia_Map và chạy Setup Prototype trước.");
+                return;
+            }
+
+            Transform oldEnemies = prototypeRoot.transform.Find(EnemiesGroupName);
+            if (oldEnemies != null) Object.DestroyImmediate(oldEnemies.gameObject);
+
+            var report = new StringBuilder("[ElementiaPrototype] Rebuild Enemies").AppendLine();
+            Physics.SyncTransforms();
+            SpawnEnemies(mapRoot, prototypeRoot.transform, report);
+            EditorSceneManager.MarkSceneDirty(map);
+            EditorSceneManager.SaveScene(map);
+            Debug.Log(report);
         }
 
         [MenuItem("Tools/Elementia/Play Prototype")]
@@ -306,12 +346,19 @@ namespace Game.Editor.Prototype
 
         private static void SpawnEnemies(GameObject mapRoot, Transform prototypeRoot, StringBuilder report)
         {
-            var enemies = new GameObject("Enemies").transform;
+            var enemies = new GameObject(EnemiesGroupName).transform;
             enemies.SetParent(prototypeRoot, false);
             var counts = new Dictionary<Tier, int> { { Tier.Normal, 0 }, { Tier.Elite, 0 }, { Tier.Boss, 0 } };
 
             foreach (Transform marker in mapRoot.GetComponentsInChildren<Transform>(true).ToList())
             {
+                if (PrefabByMarker.TryGetValue(marker.name, out var special))
+                {
+                    if (PlaceMonster(marker, MonsterFolder + special.Prefab + ".prefab", $"{special.Prefab}_{marker.name}",
+                            1f, enemies, report, out _)) counts[special.Tier]++;
+                    continue;
+                }
+
                 Tier tier;
                 if (marker.name.StartsWith("EnemySpawn_")) tier = Tier.Normal;
                 else if (marker.name.StartsWith("CombatArea_") && marker.name.EndsWith("_Elite")) tier = Tier.Elite;
@@ -343,29 +390,12 @@ namespace Game.Editor.Prototype
 
         private static bool SpawnMonster(Transform marker, GameElement element, Tier tier, Transform parent, StringBuilder report)
         {
-            string prefabPath = string.Format(MonsterPrefabFormat, element);
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
-            if (prefab == null)
-            {
-                report.AppendLine("[LỖI] Không tìm thấy " + prefabPath);
-                return false;
-            }
-
             TierSettings settings = Tiers[tier];
-            var monster = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
-            monster.name = $"{tier}_{element}_{marker.name}";
-            var controller = prefab.GetComponent<CharacterController>();
-            float radius = (controller != null ? controller.radius : 0.5f) * settings.Scale;
-            float height = (controller != null ? controller.height : 1f) * settings.Scale;
-            if (!TryFindFreeGroundSpot(marker.position, radius, height, out Vector3 position)
-                && !GroundPlacement.TryFindStandingSpot(marker.position, radius, height, out position))
-            {
-                report.AppendLine($"[Cảnh báo] {monster.name}: không tìm được chỗ trống trên mặt đất, đặt tại marker.");
-            }
-            monster.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, marker.eulerAngles.y, 0f));
+            if (!PlaceMonster(marker, string.Format(MonsterPrefabFormat, element), $"{tier}_{element}_{marker.name}",
+                    settings.Scale, parent, report, out GameObject monster)) return false;
             if (tier == Tier.Normal) return true;
 
-            monster.transform.localScale = prefab.transform.localScale * settings.Scale;
+            monster.transform.localScale *= settings.Scale;
 
             var stats = new SerializedObject(monster.GetComponent<MonsterInstance>());
             Multiply(stats, "maxHp", settings.HpMultiplier);
@@ -379,6 +409,32 @@ namespace Game.Editor.Prototype
             Multiply(ai, "detectionRadius", settings.DetectionMultiplier);
             Multiply(ai, "maxDistanceFromSpawn", settings.LeashMultiplier);
             ai.ApplyModifiedPropertiesWithoutUndo();
+            return true;
+        }
+
+        /// <summary>Đặt prefab quái vào chỗ trống gần marker. bodyScale là hệ số phóng to sẽ áp sau đó, dùng để dò chỗ trống.</summary>
+        private static bool PlaceMonster(Transform marker, string prefabPath, string objectName, float bodyScale,
+            Transform parent, StringBuilder report, out GameObject monster)
+        {
+            monster = null;
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (prefab == null)
+            {
+                report.AppendLine("[LỖI] Không tìm thấy " + prefabPath);
+                return false;
+            }
+
+            monster = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+            monster.name = objectName;
+            var controller = prefab.GetComponent<CharacterController>();
+            float radius = (controller != null ? controller.radius : 0.5f) * bodyScale;
+            float height = (controller != null ? controller.height : 1f) * bodyScale;
+            if (!TryFindFreeGroundSpot(marker.position, radius, height, out Vector3 position)
+                && !GroundPlacement.TryFindStandingSpot(marker.position, radius, height, out position))
+            {
+                report.AppendLine($"[Cảnh báo] {monster.name}: không tìm được chỗ trống trên mặt đất, đặt tại marker.");
+            }
+            monster.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, marker.eulerAngles.y, 0f));
             return true;
         }
 

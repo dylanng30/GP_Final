@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Dylanng;
 using Game.Combat.Abilities.BasicAttack;
+using Game.Combat.Domain;
 using Game.Animation.Hero;
 using Game.Data.Hero;
 using Game.Gameplay.Entities;
@@ -37,6 +38,11 @@ namespace Game.Combat
         private ComboStep _pendingStep;
         private float _pendingStartTime;
         private float _pendingDamage;
+        private int _hitsRemaining;
+        private bool _hasLandedFirstHit;
+
+        private object _moveLock;
+        private float _moveLockEndTime;
 
         private bool _hasBufferedAttack;
         private ITargetable _bufferedTarget;
@@ -83,7 +89,14 @@ namespace Game.Combat
 
         public void Tick()
         {
-            if (_isPending && Time.time - _pendingStartTime > PendingTimeout) ExecutePending();
+            if (_isPending && Time.time - _pendingStartTime > PendingTimeout)
+            {
+                // Clip thiếu event thì vẫn ra đòn đầu. Các nhịp sau không có event nghĩa là clip đã bị cắt ngang.
+                if (_hasLandedFirstHit) _isPending = false;
+                else ExecutePending();
+            }
+
+            if (_moveLock != null && Time.time >= _moveLockEndTime) ReleaseMoveLock();
 
             if (!_hasBufferedAttack) return;
 
@@ -104,6 +117,23 @@ namespace Game.Combat
             if (_isPending) ExecutePending();
         }
 
+        private void LockMovement(float duration)
+        {
+            ReleaseMoveLock();
+            if (duration <= 0f) return;
+
+            _moveLock = _owner.Status.AddLock(ControlFlags.CannotMove);
+            _moveLockEndTime = Time.time + duration;
+        }
+
+        private void ReleaseMoveLock()
+        {
+            if (_moveLock == null) return;
+
+            _owner.Status.RemoveLock(_moveLock);
+            _moveLock = null;
+        }
+
         private void BufferAttack(ITargetable target)
         {
             _hasBufferedAttack = true;
@@ -118,7 +148,7 @@ namespace Game.Combat
 
             if (target != null) _owner.FaceTowards(target.Transform.position);
 
-            _animator?.PlayAttack();
+            _animator?.PlayAttack(_comboIndex);
             if (_config != null && _config.IsMelee)
             {
                 EventBus.Publish(new Game.Combat.Abilities.Events.MeleeAttackStartedEvent(_owner.gameObject, _config.Element));
@@ -133,6 +163,9 @@ namespace Game.Combat
             _pendingStep = step;
             _pendingDamage = attack * multiplier * step.DamageMultiplier;
             _pendingStartTime = Time.time;
+            _hitsRemaining = _config != null ? Mathf.Max(1, _config.HitsPerAttack) : 1;
+            _hasLandedFirstHit = false;
+            LockMovement(_config != null ? _config.MoveLockDuration : 0f);
 
             if (step.LungeDistance > 0f) _owner.Lunge(step.LungeDistance, LungeDuration);
 
@@ -149,7 +182,17 @@ namespace Game.Combat
 
         private void ExecutePending()
         {
-            _isPending = false;
+            // Chết giữa lúc vung đòn thì đòn bị hủy.
+            if (_owner.IsDead)
+            {
+                _isPending = false;
+                return;
+            }
+
+            _hitsRemaining--;
+            _hasLandedFirstHit = true;
+            _isPending = _hitsRemaining > 0 && _animator != null;
+            _pendingStartTime = Time.time;
 
             if (_config != null && _config.IsMelee)
             {

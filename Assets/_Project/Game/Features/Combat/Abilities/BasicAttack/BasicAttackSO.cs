@@ -72,6 +72,12 @@ namespace Game.Combat.Abilities.BasicAttack
         [Tooltip("Sau khoảng thời gian này không đánh tiếp, combo quay về đòn đầu")]
         public float ComboResetTime = 1.5f;
 
+        [Tooltip("Số lần trúng trong một clip đánh, mỗi lần ứng với một OnAnimationTransitionEvent. Sát thương tính riêng từng lần")]
+        [Min(1)] public int HitsPerAttack = 1;
+
+        [Tooltip("Đứng yên chừng này giây từ lúc ra đòn để không trượt chân khi clip đánh dài. 0 = di chuyển tự do")]
+        public float MoveLockDuration = 0f;
+
         public ComboStep GetComboStep(int index)
         {
             return index >= 0 && index < Combo.Count ? Combo[index] : ComboStep.Default;

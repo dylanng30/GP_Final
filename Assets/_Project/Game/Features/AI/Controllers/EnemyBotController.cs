@@ -21,6 +21,8 @@ namespace Game.Gameplay.AI.Controllers
         [Header("--- TARGETING & LEASH ---")]
         [SerializeField] private float detectionRadius = 12.0f;
         [SerializeField] private float spellRange = 8.0f;
+        [Tooltip("Khoảng cách tâm tới tâm để ra đòn cận chiến. Phải lớn hơn stopDistance của action di chuyển")]
+        [SerializeField] private float meleeRange = 2.0f;
         [SerializeField] private float maxDistanceFromSpawn = 15.0f;
         [SerializeField] private LayerMask targetLayerMask;
 
@@ -97,7 +99,7 @@ namespace Game.Gameplay.AI.Controllers
             if (newTarget == null || newTarget.IsDead) return false;
             _currentTarget = newTarget;
             _worldState.SetState(AIWorldStateKey.TargetExists, true);
-            bool inMelee = DistanceToTarget <= 2.0f;
+            bool inMelee = DistanceToTarget <= meleeRange;
             _worldState.SetState(AIWorldStateKey.TargetInMeleeRange, inMelee);
             _worldState.SetState(AIWorldStateKey.TargetInSpellRange, DistanceToTarget <= spellRange);
             return true;
@@ -134,7 +136,7 @@ namespace Game.Gameplay.AI.Controllers
                 else
                 {
                     _worldState.SetState(AIWorldStateKey.TargetExists, true);
-                    bool inMelee = DistanceToTarget <= 2.0f;
+                    bool inMelee = DistanceToTarget <= meleeRange;
                     _worldState.SetState(AIWorldStateKey.TargetInMeleeRange, inMelee);
                     _worldState.SetState(AIWorldStateKey.TargetInSpellRange, DistanceToTarget <= spellRange);
                 }
