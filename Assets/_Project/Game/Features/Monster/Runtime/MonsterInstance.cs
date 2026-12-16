@@ -17,6 +17,9 @@ namespace Game.Monster
     [RequireComponent(typeof(HeroInstance))]
     public class MonsterInstance : MonoBehaviour
     {
+        [Tooltip("Tên hiện trên thanh máu mục tiêu")]
+        [SerializeField] private string displayName;
+
         [Header("--- STATS ---")]
         [SerializeField] private float maxHp = 1500f;
         [SerializeField] private float attack = 80f;
@@ -55,6 +58,7 @@ namespace Game.Monster
         private Coroutine _deathRoutine;
 
         public Vector3 SpawnPosition => _spawnPosition;
+        public string DisplayName => displayName;
 
         private void Awake()
         {

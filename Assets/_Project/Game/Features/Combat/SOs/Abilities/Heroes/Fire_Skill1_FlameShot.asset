@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Fire_Skill1_FlameShot
   AbilityName: "H\u1ECFa Ti\u1EC5n"
   Description: "T\u1EE5 l\u1EEDa v\xE0o l\xF2ng s\xFAng r\u1ED3i ph\xF3ng m\u1ED9t ng\u1ECDn l\u1EEDa th\u1EB3ng ph\xEDa tr\u01B0\u1EDBc, n\u1ED5 nh\u1EB9 khi tr\xFAng k\u1EBB \u0111\u1ECBch."
-  Icon: {fileID: 21300000, guid: 2461ccc6acb6a784ab1d5773c44f4f44, type: 3}
+  Icon: {fileID: 21300000, guid: 839d69831a1b4b746a9c9e21aad2d77d, type: 3}
   Type: 0
   Element: 4
   Cooldown: 5

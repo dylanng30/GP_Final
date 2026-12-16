@@ -12,13 +12,15 @@ namespace Game.UIs.Widgets
 
         [Header("--- JOYSTICK SETTINGS ---")]
         [SerializeField] private bool isFloating = true;
+        [Tooltip("Floating: ẩn khi không chạm. Tắt thì joystick luôn hiện ở chỗ mặc định và nhảy tới chỗ ngón tay khi chạm")]
+        [SerializeField] private bool hideWhenIdle = true;
         [SerializeField, Range(0f, 0.5f)] private float deadZone = 0.05f;
         [SerializeField] private float handleMoveRadius = 100f;
 
         private Vector2 _inputVector = Vector2.zero;
         private Vector2 _defaultBackgroundPosition;
 
-        private void Start()
+        private void Awake()
         {
 
             if (background != null)
@@ -32,7 +34,7 @@ namespace Game.UIs.Widgets
 
             if (isFloating && background != null)
             {
-                background.gameObject.SetActive(false);
+                background.gameObject.SetActive(!hideWhenIdle);
             }
         }
 
@@ -109,7 +111,7 @@ namespace Game.UIs.Widgets
             if (isFloating && background != null)
             {
                 background.anchoredPosition = _defaultBackgroundPosition;
-                background.gameObject.SetActive(false);
+                background.gameObject.SetActive(!hideWhenIdle);
             }
 
             var inputManager = ServiceLocator.Get<InputManager>();
@@ -131,7 +133,7 @@ namespace Game.UIs.Widgets
             if (isFloating && background != null)
             {
                 background.anchoredPosition = _defaultBackgroundPosition;
-                background.gameObject.SetActive(false);
+                background.gameObject.SetActive(!hideWhenIdle);
             }
 
             var inputManager = ServiceLocator.Get<InputManager>();

@@ -132,7 +132,6 @@ namespace Game.Gameplay.Controllers
         private void ApplySystemCommands(in PlayerIntent intent)
         {
             if (intent.LockOn && _targetingSystem != null) _targetingSystem.ToggleHardLock();
-            if (intent.ToggleView && CameraController.Instance != null) CameraController.Instance.ToggleMode();
 
             var party = (intent.Regroup || intent.SwitchHeroIndex != PlayerIntent.NoHeroSelected)
                 ? ServiceLocator.Get<PartyCombatManager>()

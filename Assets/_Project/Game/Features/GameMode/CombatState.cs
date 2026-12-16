@@ -12,7 +12,7 @@ namespace Game.Gameplay.GameModeStates
             
             // Open Combat HUD
             var uiManager = ServiceLocator.Get<UIManager>();
-            uiManager?.OpenScreen<Screen_CombatHUD>();
+            uiManager?.ReplaceScreen<Screen_CombatHUD>();
 
             // Initialize Combat Manager (Spawns heroes, sets up AI, activates weapons)
             // var partyCombatManager = ServiceLocator.Get<PartyCombatManager>();

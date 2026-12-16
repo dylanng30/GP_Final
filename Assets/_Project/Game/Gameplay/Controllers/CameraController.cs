@@ -15,12 +15,11 @@ namespace Game.Gameplay.Controllers
     }
 
     /// <summary>
-    /// Camera theo hero đang điều khiển. Góc nhìn độc lập với chế độ auto.
+    /// Camera theo hero đang điều khiển. Góc nhìn đi theo chế độ chơi: tự chơi là ThirdPerson, auto là TopDown.
     /// ThirdPerson có xoay bằng chuột hoặc vuốt, zoom, tránh vật cản, lock-on và rung khi trúng đòn.
     /// </summary>
     public class CameraController : PersistentSingleton<CameraController>
     {
-        private const float MouseLookScale = 10f;
         private const float TouchLookScale = 0.5f;
         private const float PinchZoomScale = 0.01f;
         private const float DefaultPitch = 15f;
@@ -81,7 +80,9 @@ namespace Game.Gameplay.Controllers
             EventBus.Subscribe<ActiveHeroChangedEvent>(OnActiveHeroChanged);
             EventBus.Subscribe<LockOnChangedEvent>(OnLockOnChanged);
             EventBus.Subscribe<DamageDealtEvent>(OnDamageDealt);
+            EventBus.Subscribe<ToggleFollowModeEvent>(OnToggleFollowMode);
 
+            SyncModeWithParty();
             UpdateTarget();
             if (_target == null) return;
 
@@ -99,6 +100,7 @@ namespace Game.Gameplay.Controllers
             EventBus.Unsubscribe<ActiveHeroChangedEvent>(OnActiveHeroChanged);
             EventBus.Unsubscribe<LockOnChangedEvent>(OnLockOnChanged);
             EventBus.Unsubscribe<DamageDealtEvent>(OnDamageDealt);
+            EventBus.Unsubscribe<ToggleFollowModeEvent>(OnToggleFollowMode);
         }
 
         public void SetMode(CameraMode mode)
@@ -115,9 +117,21 @@ namespace Game.Gameplay.Controllers
             StartBlend(transitionDuration);
         }
 
-        public void ToggleMode()
+        private void OnToggleFollowMode(ToggleFollowModeEvent evt)
         {
-            SetMode(Mode == CameraMode.TopDown ? CameraMode.ThirdPerson : CameraMode.TopDown);
+            SetMode(GetModeFor(evt.IsFollowModeEnabled));
+        }
+
+        /// <summary>Camera được bật sau khi người chơi đã chọn chế độ thì lấy đúng góc nhìn ngay, không chuyển cảnh.</summary>
+        private void SyncModeWithParty()
+        {
+            var party = ServiceLocator.Get<PartyCombatManager>();
+            if (party != null) Mode = GetModeFor(party.IsFollowModeEnabled);
+        }
+
+        private static CameraMode GetModeFor(bool isAuto)
+        {
+            return isAuto ? CameraMode.TopDown : CameraMode.ThirdPerson;
         }
 
         private void OnActiveHeroChanged(ActiveHeroChangedEvent evt)
@@ -159,22 +173,11 @@ namespace Game.Gameplay.Controllers
 
             if (Mode == CameraMode.ThirdPerson)
             {
-                ReadLookInput();
                 ReadZoomInput();
             }
         }
 
-        private void ReadLookInput()
-        {
-            _input ??= ServiceLocator.Get<InputManager>();
-
-            if (Cursor.lockState == CursorLockMode.Locked && _input != null)
-            {
-                ApplyLook(_input.RotationInput * (swipeSensitivity * MouseLookScale));
-            }
-        }
-
-        /// <summary>Xoay camera theo cú vuốt trên màn hình, tính bằng pixel.</summary>
+        /// <summary>Xoay camera theo cú vuốt hoặc kéo chuột trên màn hình, tính bằng pixel.</summary>
         public void AddSwipeLook(Vector2 screenDelta)
         {
             if (Mode == CameraMode.ThirdPerson) ApplyLook(screenDelta * (swipeSensitivity * TouchLookScale));
@@ -198,6 +201,7 @@ namespace Game.Gameplay.Controllers
 
         private void ReadZoomInput()
         {
+            _input ??= ServiceLocator.Get<InputManager>();
             if (_input == null) return;
 
             thirdPersonDistance = Mathf.Clamp(thirdPersonDistance - _input.ZoomInput * zoomSpeed, minDistance, maxDistance);

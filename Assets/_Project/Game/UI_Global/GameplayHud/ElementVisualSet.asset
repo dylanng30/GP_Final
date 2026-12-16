@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b0caceec0e566f4d93018d8909ed221, type: 3}
+  m_Name: ElementVisualSet
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UIs.Hud.ElementVisualSetSO
+  entries:
+  - Element: 1
+    DisplayName: Kim
+    Icon: {fileID: 21300000, guid: 5f3e5749c7021bc4893664112bf5f27b, type: 3}
+    Portrait: {fileID: 21300000, guid: c301d7a3412ef2146b973a255d791d85, type: 3}
+    EnergyRing: {fileID: 21300000, guid: 1a80bfd484de20f4696652d058658150, type: 3}
+  - Element: 2
+    DisplayName: "Th\u1EE7y"
+    Icon: {fileID: 21300000, guid: 8acb28dfb4878fa4f8bbe5c3e37808e4, type: 3}
+    Portrait: {fileID: 21300000, guid: 1d5410cd1e2cadd44bab46b163e7670c, type: 3}
+    EnergyRing: {fileID: 21300000, guid: da763894737ad0b44ad5db8a14079dd9, type: 3}
+  - Element: 3
+    DisplayName: "M\u1ED9c"
+    Icon: {fileID: 21300000, guid: ff5b4b178dd8908428f4c6324bc1707c, type: 3}
+    Portrait: {fileID: 21300000, guid: e7f7d1fd420817340a3c783d577bca59, type: 3}
+    EnergyRing: {fileID: 21300000, guid: 61c3afc434c12694c9beb4b428078744, type: 3}
+  - Element: 4
+    DisplayName: "H\u1ECFa"
+    Icon: {fileID: 21300000, guid: 19f1cdfdfc7684846b6dd109f37f5aaf, type: 3}
+    Portrait: {fileID: 21300000, guid: 6d50c2ae8123dc948904d65bca9637b9, type: 3}
+    EnergyRing: {fileID: 21300000, guid: 86e93c7efdd1d0944a3fb8533048f0d4, type: 3}
+  - Element: 5
+    DisplayName: "Th\u1ED5"
+    Icon: {fileID: 21300000, guid: 431ea8343d74b9a4184d374671132825, type: 3}
+    Portrait: {fileID: 21300000, guid: 3c7c20b7b0c8d8f43b03be13ad640682, type: 3}
+    EnergyRing: {fileID: 21300000, guid: e8c1287aadc700148b91b0d9184c62de, type: 3}

@@ -15,7 +15,7 @@ namespace Game.UIs.Screens.Hero
         [SerializeField] private List<HeroOverviewSlotView> ownedOverviewSlots;
         [SerializeField] private GridLayoutGroup ownedGridLayoutGroup;
         [SerializeField] private HorizontalLayoutGroup combatHorizontalLayoutGroup;
-        [SerializeField] private Button changeHeroesBtn, confirmBtn;
+        [SerializeField] private Button changeHeroesBtn, confirmBtn, closeBtn;
         [SerializeField] private GameObject backdrop;
 
         private HeroCollectionMode _currentMode;
@@ -35,6 +35,7 @@ namespace Game.UIs.Screens.Hero
             
             changeHeroesBtn.onClick.AddListener(() => SwitchMode(HeroCollectionMode.ChangeHeroes));
             confirmBtn.onClick.AddListener(() => SwitchMode(HeroCollectionMode.Normal));
+            if (closeBtn != null) closeBtn.onClick.AddListener(OnCloseButtonClicked);
             
             RefreshCollection();
         }
@@ -177,6 +178,12 @@ namespace Game.UIs.Screens.Hero
             ownedGridLayoutGroup.enabled = true;
         }
 
+        private void OnCloseButtonClicked()
+        {
+            SwitchMode(HeroCollectionMode.Normal);
+            ServiceLocator.Get<UIManager>()?.CloseCurrentScreen();
+        }
+
         private void SwitchMode(HeroCollectionMode mode)
         {
             _currentMode = mode;
@@ -195,9 +202,8 @@ namespace Game.UIs.Screens.Hero
         {
             changeHeroesBtn.onClick.RemoveAllListeners();
             confirmBtn.onClick.RemoveAllListeners();
-            
-            
-            
+            if (closeBtn != null) closeBtn.onClick.RemoveAllListeners();
+
             base.OnDestroy();
         }
     }

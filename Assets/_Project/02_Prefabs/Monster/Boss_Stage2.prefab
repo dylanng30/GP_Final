@@ -116,6 +116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d0a2d21b37b54d439a3c3956cb67d85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Monster.MonsterInstance
+  displayName: "Tr\xF9m \u1EA2i 2"
   maxHp: 22000
   attack: 180
   defense: 60

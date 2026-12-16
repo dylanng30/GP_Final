@@ -12,6 +12,8 @@ namespace Game.Utilities
         [SerializeField] private Image main;
         [SerializeField] private Sprite offSprite;
         [SerializeField] private Sprite onSprite;
+        [Tooltip("Núm trượt, bỏ trống nếu ảnh đã vẽ sẵn núm")]
+        [SerializeField] private RectTransform knob;
 
         private bool _isOn;
         private Action<bool> _switchAction;
@@ -28,6 +30,12 @@ namespace Game.Utilities
         {
             _isOn = isOn;
             main.sprite = _isOn ? onSprite : offSprite;
+            if (knob != null)
+            {
+                // Hai vị trí đối xứng qua tâm nên chỉ cần đổi dấu.
+                float offset = Mathf.Abs(knob.anchoredPosition.x);
+                knob.anchoredPosition = new Vector2(_isOn ? offset : -offset, knob.anchoredPosition.y);
+            }
             return this;
         }
 

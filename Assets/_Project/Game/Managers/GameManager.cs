@@ -122,12 +122,7 @@ namespace Game.Managers
                 gameObject.AddComponent<Game.Navigation.Components.NavigationSceneAdapter>();
             }
 
-            gameObject.AddComponent<CursorCaptureController>();
             gameObject.AddComponent<SingleEventSystemGuard>();
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            gameObject.AddComponent<InputModeDebugOverlay>();
-            gameObject.AddComponent<Game.Managers.Party.HeroSwapDebugPanel>();
-#endif
 
             // HUD thiết kế cho màn ngang 1920x1080.
             Screen.autorotateToPortrait = false;
@@ -142,6 +137,7 @@ namespace Game.Managers
             yield return null;
             abilityVFXManager.Initialize();
             gameObject.AddComponent<Game.Combat.Feedback.CombatFeedbackManager>();
+            gameObject.AddComponent<Game.Gameplay.GameModeStates.CombatEngagementSwitcher>();
 
             yield return null;
 

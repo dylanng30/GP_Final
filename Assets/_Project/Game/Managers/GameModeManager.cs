@@ -13,6 +13,8 @@ namespace Game.Managers
 
         private GamePlayStateBase _currentGPState;
 
+        public GameModeType CurrentMode => _currentGPState == _combatState ? GameModeType.Combat : GameModeType.Explore;
+
         public override void Initialize()
         {
             ServiceLocator.Register<GameModeManager>(this);
@@ -64,20 +66,5 @@ namespace Game.Managers
             
             _stateMachine.ChangeState(_currentGPState);
         }
-
-        #region --- CHEAT METHODS ---
-        /// <summary>
-        /// Toggles between ExploreState and CombatState for testing/cheat purposes.
-        /// </summary>
-        public void ToggleMode()
-        {
-            if (_currentGPState == _exploreState) 
-                _currentGPState = _combatState;
-            else 
-                _currentGPState = _exploreState;
-            
-            _stateMachine.ChangeState(_currentGPState);
-        }
-        #endregion
     }
 }

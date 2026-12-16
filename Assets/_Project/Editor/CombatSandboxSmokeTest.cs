@@ -11,6 +11,7 @@ using Game.Data.Hero;
 using Game.Events;
 using Game.Gameplay.Controllers;
 using Game.Gameplay.Entities;
+using Game.Managers.Hero;
 using Game.Managers.Party;
 using Game.UIs.FloatingText;
 using Game.UIs.Widgets;
@@ -116,7 +117,6 @@ namespace Game.Editor.Combat
         private static bool _hasSeenFireDamage;
         private static bool _hasCastSkill;
         private static float _energyBaseline;
-        private static bool _hasToggledViewBack;
         private static int _castCursor;
         private static DummyBotInstance _hitTarget;
         private static Quaternion _thirdPersonCameraRotation;
@@ -131,8 +131,6 @@ namespace Game.Editor.Combat
         private static bool _hasCapturedMetalSkill;
         private static Quaternion _cameraRotationBaseline;
         private static float _cameraDistanceBaseline;
-        private static bool _isCursorFreeAtStart;
-        private static bool _isCursorRequestFlowCorrect;
         private static HeroInstance _fallenHero;
         private static readonly ScriptedIntentSource _scripted = new ScriptedIntentSource();
         private static Vector3 _positionBaseline;
@@ -297,26 +295,19 @@ namespace Game.Editor.Combat
                 },
                 new Step
                 {
-                    Name = "Auto combat gây sát thương",
+                    Name = "Auto combat gây sát thương, camera sang top-down",
                     Timeout = 30d,
                     Begin = StartAutoCombat,
-                    Verify = VerifyDamageIncreased,
+                    Verify = VerifyAutoCombat,
                     End = () => CaptureCamera("sandbox_auto.png")
                 },
                 new Step
                 {
-                    Name = "Tắt auto, giữ góc nhìn thứ 3",
+                    Name = "Tắt auto, camera về góc nhìn thứ 3",
                     Timeout = 6d,
                     Begin = StartManualMode,
                     Verify = VerifyManualMode,
                     End = () => CaptureCamera("sandbox_third_person.png")
-                },
-                new Step
-                {
-                    Name = "Phím đổi góc nhìn sang top-down và ngược lại",
-                    Timeout = 5d,
-                    Begin = () => _scripted.Pending.ToggleView = true,
-                    Verify = VerifyViewToggled
                 },
                 new Step
                 {
@@ -393,12 +384,12 @@ namespace Game.Editor.Combat
                 {
                     Name = "Thanh máu quay theo camera khi đổi góc nhìn",
                     Timeout = 4d,
-                    Begin = () => _scripted.Pending.ToggleView = true,
+                    Begin = () => CameraController.Instance.SetMode(CameraMode.TopDown),
                     Verify = VerifyHealthBarFacesCamera,
                     End = () =>
                     {
                         CaptureCamera("sandbox_health_bar_top_down.png");
-                        _scripted.Pending.ToggleView = true;
+                        CameraController.Instance.SetMode(CameraMode.ThirdPerson);
                     }
                 },
                 new Step
@@ -459,9 +450,8 @@ namespace Game.Editor.Combat
                 },
                 new Step
                 {
-                    Name = "HUD chiến đấu mở được và có nút Ultimate",
+                    Name = "Đánh quái thì HUD chiến đấu tự mở và có nút Ultimate",
                     Timeout = 4d,
-                    Begin = OpenCombatHud,
                     Verify = VerifyCombatHud,
                     End = () => CaptureCamera("sandbox_end.png")
                 },
@@ -490,11 +480,11 @@ namespace Game.Editor.Combat
                 },
                 new Step
                 {
-                    Name = "Mobile: nút trên màn hình đổi được camera",
+                    Name = "Nút Auto trên HUD đổi được camera",
                     Timeout = 2d,
-                    Begin = ClickViewToggleButton,
+                    Begin = ClickAutoToggle,
                     Verify = () => CameraController.Instance.Mode == CameraMode.TopDown ? null : "Camera chưa sang top-down",
-                    End = ClickViewToggleButton
+                    End = ClickAutoToggle
                 },
                 new Step
                 {
@@ -518,21 +508,25 @@ namespace Game.Editor.Combat
                 },
                 new Step
                 {
-                    Name = "Quay lại PC: tắt vùng vuốt",
+                    Name = "PC: chuột luôn hiện, kéo chuột xoay camera",
                     Timeout = 2d,
-                    Begin = () => _input.SetUsePCInput(true),
-                    Verify = () => Object.FindAnyObjectByType<LookSwipeArea>().GetComponent<Graphic>().raycastTarget ? "Vùng vuốt vẫn bật" : null
+                    Begin = () =>
+                    {
+                        _input.SetUsePCInput(true);
+                        DragMouseOnPc();
+                    },
+                    Verify = VerifyMouseDrag
                 },
                 new Step
                 {
-                    Name = "PC: vào game chuột vẫn hiện, khóa và thả được",
-                    Timeout = 2d,
-                    Begin = RunCursorCaptureRequests,
-                    Verify = VerifyCursorCaptureRequests
+                    Name = "PC: bấm chuột vào vùng trống để đánh",
+                    Timeout = 3d,
+                    Begin = () => SendPointer(Object.FindAnyObjectByType<LookSwipeArea>().gameObject, ExecuteEvents.pointerClickHandler),
+                    Verify = () => !ActiveHero.CanAttack() ? null : "Hero chưa đánh"
                 },
                 new Step
                 {
-                    Name = "Tab đổi hero đang điều khiển, giữ vị trí và hai hero còn lại",
+                    Name = "Thay hero đang điều khiển, giữ vị trí và hai hero còn lại",
                     Timeout = 3d,
                     Begin = CycleControlledHero,
                     Verify = VerifyControlledHeroCycled,
@@ -661,6 +655,12 @@ namespace Game.Editor.Combat
             return _damageCount > _damageBaseline ? null : "Chưa có sự kiện sát thương";
         }
 
+        private static string VerifyAutoCombat()
+        {
+            if (CameraController.Instance.Mode != CameraMode.TopDown) return "Camera chưa sang top-down";
+            return VerifyDamageIncreased();
+        }
+
         private static void StartAutoCombat()
         {
             MarkDamageBaseline();
@@ -677,19 +677,6 @@ namespace Game.Editor.Combat
         {
             if (_party.IsFollowModeEnabled) return "Vẫn ở chế độ auto";
             return CameraController.Instance.Mode == CameraMode.ThirdPerson ? null : "Camera không ở góc nhìn thứ 3";
-        }
-
-        private static string VerifyViewToggled()
-        {
-            if (CameraController.Instance.Mode == CameraMode.TopDown && !_hasToggledViewBack)
-            {
-                _hasToggledViewBack = true;
-                _scripted.Pending.ToggleView = true;
-                return "Đang đổi lại";
-            }
-
-            bool isBack = _hasToggledViewBack && CameraController.Instance.Mode == CameraMode.ThirdPerson;
-            return isBack ? null : "Góc nhìn chưa đổi";
         }
 
         private static void StartMoving()
@@ -1025,7 +1012,9 @@ namespace Game.Editor.Combat
             _swapOldPosition = controlled.transform.position;
             _swapPartyBefore = _party.ActiveHeroes.ToList();
 
-            Object.FindAnyObjectByType<HeroSwapDebugPanel>().CycleControlledHero();
+            string[] partyIds = ServiceLocator.Get<PartyManager>().HeroIds;
+            string newHeroId = ServiceLocator.Get<HeroDataManager>().GetPlayableHeroIds().First(id => !partyIds.Contains(id));
+            ServiceLocator.Get<PartyManager>().TrySwapHero(controlled.HeroId, newHeroId);
         }
 
         private static string VerifyControlledHeroCycled()
@@ -1054,7 +1043,7 @@ namespace Game.Editor.Combat
             HeroInstance target = _swapPartyBefore.First(hero => hero != null && !hero.IsDead && hero != ActiveHero);
             _swapOldHeroId = target.HeroId;
 
-            Object.FindAnyObjectByType<HeroSwapDebugPanel>().SelectHero(target.HeroId);
+            _party.SwitchActiveHero(_swapPartyBefore.IndexOf(target));
         }
 
         private static string VerifyControlMovedWithoutRespawn()
@@ -1100,16 +1089,11 @@ namespace Game.Editor.Combat
             return _fallenHero.CanAttack() ? "Hero đã ngã vẫn đánh được" : null;
         }
 
-        private static void OpenCombatHud()
-        {
-            EventBus.Publish(new SwitchGameModeEvent(Game.Data.GameMode.GameModeType.Combat));
-        }
-
         private static string VerifyCombatHud()
         {
             var hud = Object.FindAnyObjectByType<Game.UIs.Screens.CombatHUD.Screen_CombatHUD>();
             if (hud == null) return "Chưa mở HUD";
-            if (hud.GetComponent<Game.UIs.Screens.CombatHUD.CombatInfoPanel>() == null) return "Thiếu CombatInfoPanel";
+            if (hud.GetComponentInChildren<Game.UIs.Screens.CombatHUD.TargetHealthBar>() == null) return "Thiếu thanh máu mục tiêu";
 
             bool hasUltimateButton = hud.GetComponentsInChildren<Game.UIs.Widgets.SkillCastButton>(true)
                 .Any(button => button.name == "UltimateCastButton");
@@ -1174,8 +1158,6 @@ namespace Game.Editor.Combat
 
         private static string VerifyMobileInputActive()
         {
-            if (Cursor.lockState == CursorLockMode.Locked) return "Con trỏ vẫn bị khóa";
-
             var area = Object.FindAnyObjectByType<LookSwipeArea>();
             if (area == null) return "Không có vùng vuốt";
             if (!area.GetComponent<Graphic>().raycastTarget) return "Vùng vuốt chưa bật";
@@ -1235,15 +1217,19 @@ namespace Game.Editor.Combat
             SendPointer(Object.FindAnyObjectByType<AttackCastButton>().gameObject, ExecuteEvents.pointerDownHandler);
         }
 
-        private static void ClickViewToggleButton()
+        private static void ClickAutoToggle()
         {
-            Object.FindAnyObjectByType<CameraViewToggleButton>().GetComponent<Button>().onClick.Invoke();
+            var hud = new SerializedObject(Object.FindAnyObjectByType<Game.UIs.Hud.GameplayHud>());
+            var toggle = (Component)hud.FindProperty("autoToggle").objectReferenceValue;
+            SendPointer(toggle.gameObject, ExecuteEvents.pointerClickHandler);
         }
 
-        private static void ClickHudButton(string fieldName)
+        private static void ClickHudButton(string fieldName) =>
+            ClickButton(Object.FindAnyObjectByType<Game.UIs.Screens.CombatHUD.Screen_CombatHUD>(), fieldName);
+
+        private static void ClickButton(Object hud, string fieldName)
         {
-            var hud = new SerializedObject(Object.FindAnyObjectByType<Game.UIs.Screens.CombatHUD.Screen_CombatHUD>());
-            ((Button)hud.FindProperty(fieldName).objectReferenceValue).onClick.Invoke();
+            ((Button)new SerializedObject(hud).FindProperty(fieldName).objectReferenceValue).onClick.Invoke();
         }
 
         private static void PressMobileActionButtons()
@@ -1251,31 +1237,26 @@ namespace Game.Editor.Combat
             ActiveHero.GetComponent<PlayerTargetingSystem>().SetTarget(FindNearestDummy());
 
             ClickHudButton("lockOnBtn");
-            ClickHudButton("jumpBtn");
+            ClickButton(Object.FindAnyObjectByType<Game.UIs.Hud.GameplayHud>(), "jumpBtn");
             ClickHudButton("regroupBtn");
         }
 
-        private static void RunCursorCaptureRequests()
+        private static void DragMouseOnPc()
         {
-            var cursor = Object.FindAnyObjectByType<CursorCaptureController>();
+            GameObject area = Object.FindAnyObjectByType<LookSwipeArea>().gameObject;
+            _cameraRotationBaseline = Camera.main.transform.rotation;
 
-            _isCursorFreeAtStart = !cursor.WantsCapture;
-            cursor.CaptureFromWorldClick();
-            bool capturedByClick = cursor.WantsCapture;
-            cursor.ToggleCapture();
-            bool releasedByToggle = !cursor.WantsCapture;
-            cursor.ToggleCapture();
-            bool capturedByToggle = cursor.WantsCapture;
-            cursor.ReleaseCapture();
-
-            _isCursorRequestFlowCorrect = capturedByClick && releasedByToggle && capturedByToggle && !cursor.WantsCapture;
+            ExecuteEvents.Execute(area, NewPointer(PointerInputModule.kMouseLeftId, Vector2.zero, Vector2.zero), ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(area, NewPointer(PointerInputModule.kMouseLeftId, SwipeDelta, SwipeDelta), ExecuteEvents.dragHandler);
+            ExecuteEvents.Execute(area, NewPointer(PointerInputModule.kMouseLeftId, SwipeDelta, Vector2.zero), ExecuteEvents.pointerUpHandler);
         }
 
-        private static string VerifyCursorCaptureRequests()
+        private static string VerifyMouseDrag()
         {
-            if (!_isCursorFreeAtStart) return "Vào game con trỏ đã bị khóa";
-            if (!_isCursorRequestFlowCorrect) return "Khóa và thả con trỏ không đúng thứ tự";
-            return Cursor.lockState == CursorLockMode.None && Cursor.visible ? null : "Con trỏ chưa hiện lại";
+            if (Cursor.lockState != CursorLockMode.None || !Cursor.visible) return "Con trỏ bị khóa hoặc bị ẩn";
+
+            float turned = Quaternion.Angle(Camera.main.transform.rotation, _cameraRotationBaseline);
+            return turned >= MinimumSwipeTurnDegrees ? null : "Camera chưa xoay theo chuột";
         }
 
         /// <summary>Canvas đang giữ camera của Bootstrapper đã bị hủy nên phải gán camera hiện tại để chụp được HUD.</summary>

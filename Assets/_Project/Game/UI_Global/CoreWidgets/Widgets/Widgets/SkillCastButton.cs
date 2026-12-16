@@ -3,6 +3,7 @@ using Game.Combat.Abilities;
 using Game.Gameplay.Entities;
 using Game.Combat.Abilities.Managers;
 using Game.Managers.Party;
+using Game.UIs.Hud;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -12,6 +13,9 @@ namespace Game.UIs.Widgets
 {
     public class SkillCastButton : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
     {
+        // Icon hệ chỉ cao 24px, phóng hết cỡ nút sẽ bị mờ.
+        private const float ElementIconScale = 0.5f;
+
         [Header("--- SKILL SETTINGS ---")]
         [SerializeField] private int skillIndex = 0;
         [SerializeField] private float maxDragRadius = 80f;
@@ -22,6 +26,7 @@ namespace Game.UIs.Widgets
         [SerializeField] private RectTransform joystickHandle;
         [SerializeField] private GameObject cancelCastZoneVisual;
         [SerializeField] private Image skillIconImage;
+        [SerializeField] private ElementVisualSetSO elementVisuals;
         
         [Header("--- COOLDOWN & ENERGY UI ---")]
         [SerializeField] private Image cooldownOverlay;
@@ -59,8 +64,17 @@ namespace Game.UIs.Widgets
             _shownAbility = ability;
             if (skillIconImage == null) return;
 
-            skillIconImage.sprite = ability.Icon;
-            skillIconImage.enabled = ability.Icon != null;
+            // Skill chưa có icon riêng thì dùng icon hệ của hero.
+            Sprite icon = ability.Icon != null ? ability.Icon : GetElementIcon();
+            skillIconImage.sprite = icon;
+            skillIconImage.enabled = icon != null;
+            skillIconImage.rectTransform.localScale = Vector3.one * (ability.Icon != null ? 1f : ElementIconScale);
+        }
+
+        private Sprite GetElementIcon()
+        {
+            HeroInstance hero = GetActiveHero();
+            return hero != null && elementVisuals != null ? elementVisuals.Find(hero.Element)?.Icon : null;
         }
 
         private Vector2 _pointerDownPos;
@@ -88,7 +102,7 @@ namespace Game.UIs.Widgets
             // Update Energy Text
             if (energyText != null)
             {
-                energyText.text = ability.EnergyCost.ToString();
+                energyText.text = ability.EnergyCost > 0 ? ability.EnergyCost.ToString() : string.Empty;
                 energyText.color = activeHero.CurrentEnergy >= ability.EnergyCost ? Color.green : Color.red;
             }
 

@@ -23,35 +23,38 @@ Cả 9 phase đã có code và dữ liệu. Chưa có người chơi thử, xem 
 | Hành động | PC | Mobile |
 |---|---|---|
 | Di chuyển | WASD | Joystick |
-| Xoay camera | Chuột, sau khi khóa con trỏ | Vuốt vùng trống trên màn hình |
+| Xoay camera | Giữ chuột và kéo ở vùng trống | Vuốt vùng trống trên màn hình |
 | Zoom | Con lăn | Chụm hai ngón |
-| Đánh thường | Chuột trái, giữ để đánh liên tục | Giữ nút đánh |
+| Đánh thường | Bấm chuột trái vào vùng trống, hoặc giữ nút đánh trên HUD | Giữ nút đánh |
 | Skill 1, Skill 2, Ultimate | E, R, Q | Nút skill |
 | Dash | Left Shift | Nút Dash |
 | Nhảy | Space | Nút Nhảy |
 | Lock-on | Chuột giữa | Nút Khóa |
 | Đổi hero | 1, 2, 3 | Chạm chân dung |
 | Tập hợp đội | G | Nút Tập hợp |
-| Đổi góc nhìn | V | Nút Đổi camera |
-| Khóa con trỏ | Bấm vùng trống, hoặc Left Alt | Không cần |
-| Hiện con trỏ để bấm UI | Left Alt hoặc Esc | Không cần |
+| Đổi góc nhìn | Tự động theo nút Auto trên HUD | Tự động theo nút Auto trên HUD |
 
-Mặc định chơi tay ở góc nhìn thứ 3. Nút Auto trên HUD chỉ đổi chế độ tự đánh, không đổi camera. Các nút trên màn hình dùng được cả trên PC.
+Tự chơi thì camera ở góc nhìn thứ 3. Bật Auto trên HUD thì camera chuyển sang top-down, tắt Auto thì về lại góc nhìn thứ 3. Không có phím hay nút đổi camera riêng. Các nút trên màn hình dùng được cả trên PC.
+
+### Bố cục HUD
+
+- `GameplayHud.prefab` (`Game/UI_Global/GameplayHud/`) chứa phần chung của khám phá và chiến đấu: la bàn, nhiệm vụ, joystick, thẻ hero, máu hero, Auto, đánh, nhảy, dash, menu. Prefab nằm trong `UI_Manager`, tự hiện khi màn hình trên cùng là Explore hoặc Combat.
+- `Screen_CombatHUD` chỉ còn phần riêng của chiến đấu: skill 1, skill 2, ultimate, khóa mục tiêu, tập hợp, máu mục tiêu. `Screen_ExploreHUD` không còn nút nào.
+- Art lấy từ `Assets/UI Demo` (nhánh UI-Demo). Hình theo hệ khai báo ở `ElementVisualSet.asset`, tên quái trên thanh máu ở `MonsterInstance.displayName`.
+- Font TMP trong `GameplayHud/Fonts` là Static, chỉ có chữ Latin và tiếng Việt. Ký tự khác dùng font LiberationSans.
 
 ### Test PC và mobile
 
-Game tự nhận nền tảng qua `UnityEngine.Device.Application.isMobilePlatform`. Dòng nhắc ở cuối màn hình cho biết đang ở chế độ nào, dòng này và phím F9 chỉ có trong Editor và Development Build.
+Game tự nhận nền tảng qua `UnityEngine.Device.Application.isMobilePlatform`.
 
-- **PC:** bấm Play, con trỏ vẫn hiện để bấm UI. Bấm vùng trống để khóa con trỏ và xoay camera.
-- **Mobile bằng Game view:** trong Play Mode bấm F9. Bàn phím bị tắt, dùng chuột thay ngón tay: kéo vùng trống để xoay, kéo joystick để đi, bấm các nút trên HUD. Không giả lập được hai ngón.
+- **PC:** con trỏ luôn hiện. Kéo chuột để xoay camera, bấm nút trên HUD như bình thường.
 - **Mobile bằng Device Simulator:** đổi Game view sang Simulator trước khi Play, game tự vào chế độ mobile.
-- **Đổi hero bất kỳ:** Tab thay hero đang điều khiển bằng hero kế tiếp chưa có trong đội. Bảng "Đổi hero" ở góc phải chọn thẳng một hero, bấm được bằng chuột hoặc chạm. Hero mới đứng đúng chỗ hero cũ, hai hero còn lại giữ nguyên máu và hồi chiêu. Chỉ có trong Editor và Development Build.
 
 ## Quyết định thiết kế
 
 | Chủ đề | Quyết định |
 |---|---|
-| Top-down và auto | Giữ, độc lập với nhau |
+| Top-down và auto | Đi cùng nhau: auto là top-down, tự chơi là góc nhìn thứ 3 |
 | Phạm vi góc nhìn thứ 3 | Dùng cả khi khám phá |
 | Hero trên sân | Cả đội cùng chiến, người chơi điều khiển một hero, đồng đội do AI đánh |
 | Sĩ số đội | 3. Nếu tăng lên 5 nên đặt `maxActiveLinks` trong `CombatRules` |
@@ -118,7 +121,7 @@ Các mục này chưa thể kiểm chứng tự động:
 
 1. Cảm giác camera, độ nhạy chuột, zoom và lúc camera chạm tường.
 2. Nhịp combo, tầm đánh, độ lao và độ nặng của đòn.
-3. Hiển thị của HUD: vị trí nút Ultimate, bảng thông tin, tâm ngắm, chữ tiếng Việt trên số nổi.
+3. Hiển thị của HUD: vị trí nút Ultimate, thanh máu mục tiêu, tâm ngắm, chữ tiếng Việt trên số nổi.
 4. VFX của từng skill: kích thước, vị trí, màu.
 5. Tường đá: chặn đạn, chặn di chuyển của hero và quái.
 6. Cân bằng: sát thương, cooldown, Nộ, tốc độ giết quái.
@@ -132,7 +135,7 @@ Các mục này chưa thể kiểm chứng tự động:
 - VFX riêng cho Mộc Skill 2 và hai skill của Thổ: đang dùng tạm prefab Epic Toon FX.
 - Dạng Cự Nhân của Kim đổi sang model robot `METAL_2_2711` qua `HeroFormSwitcher`, xem `prototype_p1.md`. Robot chưa có clip skill, nhảy, lăn, chết. Gọi pet chưa làm.
 - Hóa Đá, Trói, Choáng chưa có animation đứng yên riêng.
-- UI: `CombatInfoPanel` và nhãn liên kết dựng bằng code, chưa có icon trạng thái hay art.
+- UI: hai thẻ nhiệm vụ là chữ mẫu vì chưa có hệ thống quest. La bàn chỉ xoay theo hướng hero, chưa có bản đồ nhỏ. Skill của Kim, Thủy, Mộc, Thổ chưa có icon riêng nên đang dùng icon hệ. Liên kết tương sinh và trạng thái của hero không còn hiện trên HUD.
 - VFX tạo bằng Instantiate, nên chuyển sang pool nếu thấy tụt khung hình.
 
 ## Thay đổi cân bằng

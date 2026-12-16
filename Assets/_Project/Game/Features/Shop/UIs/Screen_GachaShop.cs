@@ -105,7 +105,7 @@ namespace Game.UIs.Popups.Shop
 
         private void OnCloseButtonClicked()
         {
-            ServiceLocator.Get<UIManager>()?.OpenScreen<Screen_ExploreHUD>();
+            ServiceLocator.Get<UIManager>()?.CloseCurrentScreen();
         }
         #endregion
         

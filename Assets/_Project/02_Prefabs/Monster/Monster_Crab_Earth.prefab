@@ -126,6 +126,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f652e825273979440ba440a58d2c9802, type: 2}
   detectionRadius: 9
   spellRange: 2
+  meleeRange: 2
   maxDistanceFromSpawn: 15
   targetLayerMask:
     serializedVersion: 2
@@ -142,6 +143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d0a2d21b37b54d439a3c3956cb67d85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Monster.MonsterInstance
+  displayName: "Cua Th\u1ED5"
   maxHp: 1800
   attack: 70
   defense: 60
@@ -151,6 +153,7 @@ MonoBehaviour:
   returnedDistance: 1.2
   visualRoot: {fileID: 8251946645334664030}
   flipDuration: 0.35
+  deathRotation: {x: 0, y: 0, z: 175}
   flipLift: 1.15
   corpseDuration: 1.5
   sinkDuration: 0.8
@@ -391,6 +394,13 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: 4a2adf127b0a3ec4ca4fbb1ac3561825, type: 2}
   animator: {fileID: 6623720857539868399}
   characterController: {fileID: 8727247910592158567}
+  airborneDelay: 0.15
+  groundProbeDistance: 0.4
+  hardLandingDropHeight: 4
+  jumpGroundGrace: 0.25
+  actionTriggerLifetime: 0.2
+  skillProtectedUntil: 0.85
+  rollProtectedUntil: 0.6
 --- !u!1001 &8585542216441230145
 PrefabInstance:
   m_ObjectHideFlags: 0

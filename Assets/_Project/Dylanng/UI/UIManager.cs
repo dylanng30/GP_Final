@@ -136,6 +136,15 @@ namespace Dylanng
             return screen;
         }
 
+        public UIScreen CurrentScreen => _screenStack != null && _screenStack.Count > 0 ? _screenStack.Peek() : null;
+
+        /// <summary>Thay màn hình trên cùng thay vì chồng thêm, dùng cho các HUD đổi qua lại liên tục.</summary>
+        public T ReplaceScreen<T>(object data = null) where T : UIScreen
+        {
+            if (ScreenStack.Count > 0) ScreenStack.Pop().Hide();
+            return OpenScreen<T>(data);
+        }
+
         public void CloseCurrentScreen()
         {
             if (_screenStack != null && _screenStack.Count > 1)

@@ -11,7 +11,7 @@ namespace Game.Gameplay.GameModeStates
             
             // Open Main HUD
             var uiManager = ServiceLocator.Get<UIManager>();
-            uiManager?.OpenScreen<Screen_ExploreHUD>();
+            uiManager?.ReplaceScreen<Screen_ExploreHUD>();
 
             // TODO: Disable Weapons, Enable NPC interactions
         }

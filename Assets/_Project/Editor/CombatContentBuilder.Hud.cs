@@ -2,9 +2,7 @@ using Game.Combat;
 using Game.Shaders.WorldProgressBar;
 using Game.UIs.Screens.CombatHUD;
 using Game.UIs.Widgets;
-using TMPro;
 using UnityEditor;
-using UnityEditor.Events;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
@@ -29,11 +27,6 @@ namespace Game.Editor.Combat
 
         private const string UiManagerPrefabPath = "Assets/_Project/Game/UI_Global/CoreWidgets/UI_Manager.prefab";
         private const string LookSwipeAreaName = "LookSwipeArea";
-        private const string ViewToggleButtonName = "ViewToggleButton";
-        private const string ViewToggleButtonLabel = "Đổi camera";
-        // Bootstrapper đặt nút Change mode ở giữa đáy màn hình, nút đổi camera nằm ngay bên trái.
-        private static readonly Vector2 BottomCenter = new Vector2(0.5f, 0f);
-        private static readonly Vector2 ViewToggleButtonPosition = new Vector2(-220f, 0f);
 
         /// <summary>Nhân bản nút skill 2 thành nút Ultimate trên HUD nếu prefab chưa có.</summary>
         private static void BuildHud()
@@ -105,10 +98,9 @@ namespace Game.Editor.Combat
         public static void BuildPlayerControls()
         {
             BuildGlobalControls();
-            BuildCombatActionButtons();
 
             AssetDatabase.SaveAssets();
-            Debug.Log("[Content] Đã dựng vùng vuốt và các nút điều khiển.");
+            Debug.Log("[Content] Đã dựng vùng vuốt.");
         }
 
         private static void BuildGlobalControls()
@@ -119,7 +111,6 @@ namespace Game.Editor.Combat
                 if (root.GetComponentInChildren<LookSwipeArea>(true) != null) return;
 
                 CreateLookSwipeArea(root.GetComponentInChildren<Canvas>(true).transform);
-                CreateViewToggleButton(root.GetComponentInChildren<Button>(true));
             }
         }
 
@@ -139,49 +130,6 @@ namespace Game.Editor.Combat
             rect.offsetMax = Vector2.zero;
 
             area.GetComponent<Image>().color = Color.clear;
-        }
-
-        private static void CreateViewToggleButton(Button changeModeButton)
-        {
-            Button viewButton = Object.Instantiate(changeModeButton, changeModeButton.transform.parent);
-            viewButton.name = ViewToggleButtonName;
-            UnityEventTools.RemovePersistentListener(viewButton.onClick, 0);
-
-            var rect = (RectTransform)viewButton.transform;
-            rect.anchorMin = rect.anchorMax = rect.pivot = BottomCenter;
-            rect.anchoredPosition = ViewToggleButtonPosition;
-
-            viewButton.GetComponentInChildren<TMP_Text>().text = ViewToggleButtonLabel;
-            viewButton.gameObject.AddComponent<CameraViewToggleButton>();
-        }
-
-        private static void BuildCombatActionButtons()
-        {
-            using (var scope = new PrefabUtility.EditPrefabContentsScope(CombatHudPrefabPath))
-            {
-                var hud = new SerializedObject(scope.prefabContentsRoot.GetComponent<Screen_CombatHUD>());
-                var dashButton = (Button)hud.FindProperty("dashBtn").objectReferenceValue;
-
-                CreateActionButton(hud, dashButton, "jumpBtn", "JumpButton", "Nhảy", new Vector2(-440f, 60f));
-                CreateActionButton(hud, dashButton, "lockOnBtn", "LockOnButton", "Khóa", new Vector2(-580f, 200f));
-                CreateActionButton(hud, dashButton, "regroupBtn", "RegroupButton", "Tập hợp", new Vector2(-580f, 60f));
-
-                hud.ApplyModifiedPropertiesWithoutUndo();
-            }
-        }
-
-        private static void CreateActionButton(
-            SerializedObject hud, Button template, string fieldName, string buttonName, string label, Vector2 position)
-        {
-            SerializedProperty property = hud.FindProperty(fieldName);
-            if (property.objectReferenceValue != null) return;
-
-            Button button = Object.Instantiate(template, template.transform.parent);
-            button.name = buttonName;
-            ((RectTransform)button.transform).anchoredPosition = position;
-            button.GetComponentInChildren<TMP_Text>().text = label;
-
-            property.objectReferenceValue = button;
         }
     }
 }
