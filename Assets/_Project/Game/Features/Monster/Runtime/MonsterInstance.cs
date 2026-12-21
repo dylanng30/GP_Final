@@ -11,12 +11,16 @@ namespace Game.Monster
 {
     /// <summary>
     /// Vòng đời của một con quái thường: chỉ số khởi tạo, hồi đầy máu khi bỏ đuổi về lại điểm spawn,
-    /// lật ngửa rồi lún xuống đất khi chết và tái xuất hiện ở điểm spawn sau một khoảng thời gian.
+    /// ngã xuống (bằng clip chết hoặc lật model bằng code) rồi lún xuống đất khi chết,
+    /// và tái xuất hiện ở điểm spawn sau một khoảng thời gian.
     /// AI đuổi đánh và giới hạn vùng hoạt động nằm ở EnemyBotController.
     /// </summary>
     [RequireComponent(typeof(HeroInstance))]
     public class MonsterInstance : MonoBehaviour
     {
+        // Clip chết của boss ngã xong ở khoảng 75%, phần còn lại nằm yên.
+        private const float DeathFallPortion = 0.75f;
+
         [Tooltip("Tên hiện trên thanh máu mục tiêu")]
         [SerializeField] private string displayName;
 
@@ -35,10 +39,12 @@ namespace Game.Monster
         [Header("--- DEATH & RESPAWN ---")]
         [Tooltip("Phần hình ảnh để lật và lún khi chết. Để trống sẽ dùng con đầu tiên")]
         [SerializeField] private Transform visualRoot;
+        [Tooltip("Độ dài clip Death (giây) cho model có animation chết riêng. 0 = không có clip, lật model bằng code")]
+        [SerializeField] private float deathClipDuration;
         [SerializeField] private float flipDuration = 0.35f;
         [Tooltip("Góc xoay model khi chết. (0,0,175): lật ngửa như cua, rùa. (-88,0,0): ngã ngửa ra sau cho quái đứng thẳng")]
         [SerializeField] private Vector3 deathRotation = new Vector3(0f, 0f, 175f);
-        [Tooltip("Nâng model lên khi lật ngửa để thân không chìm xuống đất (pivot ở chân). Gần bằng chiều cao model")]
+        [Tooltip("Nâng model lên khi lật ngửa để thân không chìm xuống đất (pivot ở chân). Gần bằng chiều cao model. Model có clip chết: độ cao xác so với lúc sống, âm để quái bay rơi chạm đất")]
         [SerializeField] private float flipLift = 1.15f;
         [SerializeField] private float corpseDuration = 1.5f;
         [SerializeField] private float sinkDuration = 0.8f;
@@ -56,6 +62,9 @@ namespace Game.Monster
         private Vector3 _visualScale;
         private bool _isReturning;
         private Coroutine _deathRoutine;
+
+        private bool HasDeathClip => deathClipDuration > 0f;
+        private float FallDuration => HasDeathClip ? deathClipDuration : flipDuration;
 
         public Vector3 SpawnPosition => _spawnPosition;
         public string DisplayName => displayName;
@@ -143,15 +152,19 @@ namespace Game.Monster
             }
             _isReturning = false;
 
-            if (visualRoot != null)
+            if (visualRoot != null) visualRoot.DOKill();
+            if (visualRoot != null && HasDeathClip)
             {
-                visualRoot.DOKill();
+                visualRoot.DOLocalMoveY(_visualPosition.y + flipLift, deathClipDuration * DeathFallPortion).SetEase(Ease.InQuad);
+            }
+            else if (visualRoot != null)
+            {
                 Sequence flip = DOTween.Sequence().SetLink(visualRoot.gameObject);
                 flip.Append(visualRoot.DOLocalJump(_visualPosition + Vector3.up * flipLift, 0.5f, 1, flipDuration));
                 flip.Join(visualRoot.DOLocalRotateQuaternion(_visualRotation * Quaternion.Euler(deathRotation), flipDuration).SetEase(Ease.OutQuad));
             }
 
-            yield return new WaitForSeconds(flipDuration + corpseDuration);
+            yield return new WaitForSeconds(FallDuration + corpseDuration);
 
             if (visualRoot != null)
             {
@@ -164,7 +177,7 @@ namespace Game.Monster
             if (visualRoot != null) visualRoot.gameObject.SetActive(false);
             if (respawnDelay <= 0f) yield break;
 
-            yield return new WaitForSeconds(Mathf.Max(0f, respawnDelay - flipDuration - corpseDuration - sinkDuration));
+            yield return new WaitForSeconds(Mathf.Max(0f, respawnDelay - FallDuration - corpseDuration - sinkDuration));
             Respawn();
         }
 

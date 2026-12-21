@@ -21,7 +21,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -3305355342069240921, guid: 3d4cfdc2246112d4499b595912d74092, type: 3}
+  m_Motion: {fileID: -3305355342069240921, guid: ed37319cd68ce3c4495d0b88f84bf429, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -48,7 +48,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -2517201132948274786, guid: 3d4cfdc2246112d4499b595912d74092, type: 3}
+  m_Motion: {fileID: -2517201132948274786, guid: ed37319cd68ce3c4495d0b88f84bf429, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -220,7 +220,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Death
-  m_Speed: 0
+  m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []
   m_StateMachineBehaviours: []
@@ -232,7 +232,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -2517201132948274786, guid: 3d4cfdc2246112d4499b595912d74092, type: 3}
+  m_Motion: {fileID: 4197456241693798899, guid: ed37319cd68ce3c4495d0b88f84bf429, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -284,7 +284,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -1101948904568401541, guid: 3d4cfdc2246112d4499b595912d74092, type: 3}
+  m_Motion: {fileID: -1101948904568401541, guid: ed37319cd68ce3c4495d0b88f84bf429, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

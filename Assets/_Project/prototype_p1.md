@@ -69,8 +69,9 @@ Prefab ở `02_Prefabs/Monster`, Animator và AnimConfig ở `Game/Features/Mons
 - Số nhịp trúng là `HitsPerAttack` trong BasicAttackSO, mỗi nhịp cần một event `OnAnimationTransitionEvent` trên clip. `MoveLockDuration` giữ quái đứng yên khi đánh.
 - Controller có parameter `AttackIndex` thì chọn clip đánh theo nhịp combo (rùa đang dùng).
 - Boss dùng `BossBotController`. Pha 2 (dưới 50% máu) hiện chép y hệt pha 1, để trống thì boss đứng im.
+- Boss dùng FBX trong `02_Art/3D/Monsters/Boss` (nhánh HairFire), có clip `Die` nối vào state Death. `deathClipDuration` trong MonsterInstance là độ dài clip, 0 thì lật model bằng code. `Boss_Fire` bay cao 0.8 m nên `flipLift` = -0.8 để xác rơi chạm đất.
+- `S1_Elite/Elite_S1.fbx` (Orc, đủ 5 clip) chưa có prefab.
 - Clip `Skill1` của 3 boss đã import, chưa nối vào Animator và chưa có skill.
-- FBX của 3 boss không kèm texture. Material `M_BossStage1`, `M_BossStage2`, `M_BossFire` đang mượn bảng màu của Stone, Wood, KIT01. Có texture gốc thì thay Base Map trong 3 material này.
 
 ## Cỏ cây và static batching
 
@@ -99,7 +100,7 @@ Các ngưỡng chỉnh trong Inspector của `HeroAnimatorController` trên pref
 | `hero_000000` Fire | Model chibi, xem mục dưới. State trống: Jump, Fall, Land, Roll, Death. Chưa có Walk (blend tree dùng Run từ ngưỡng 0.1) |
 | `hero_000003` Mental | Walk (blend tree dùng Run từ ngưỡng 0.1) |
 | `hero_000001`, `000002`, `000004` | Idle dùng tạm `Falling Idle`. Attack, Skill_0, Skill_1 dùng chung `Hook` |
-| Quái Crab, rùa, 3 boss | Death dùng clip Idle ở tốc độ 0, MonsterInstance lật (crab, rùa) hoặc cho ngã ngửa (boss) rồi lún xác bằng code |
+| Quái Crab, rùa | Death dùng clip Idle ở tốc độ 0, MonsterInstance lật rồi lún xác bằng code |
 
 Thay clip trong Animator Controller xong thì không cần chạy lại tool, transition giữ nguyên.
 
