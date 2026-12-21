@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Titan_Skill2_QuakeSlam
   AbilityName: "\u0110\u1ECBa Ch\u1EA5n C\u1EF1 Quy\u1EC1n"
   Description: "Nh\u1EA3y v\u1ECDt t\u1EDBi v\xF9ng ch\u1EC9 \u0111\u1ECBnh r\u1ED3i \u0111\u1EADp xu\u1ED1ng \u0111\u1EA5t, g\xE2y s\xE1t th\u01B0\u01A1ng, ph\xE1 gi\xE1p v\xE0 h\u1EA5t l\xF9i k\u1EBB \u0111\u1ECBch xung quanh."
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 38532e44b019e704d81edda972ebe85e, type: 3}
   Type: 1
   Element: 1
   Cooldown: 8

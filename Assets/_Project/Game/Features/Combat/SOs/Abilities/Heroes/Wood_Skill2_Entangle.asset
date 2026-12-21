@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Wood_Skill2_Entangle
   AbilityName: "Qu\u1EA5n R\u1EC5"
   Description: "R\u1EC5 c\xE2y tr\xF3i k\u1EBB \u0111\u1ECBch trong v\xF9ng."
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: b75e1b5dc6e0ed0488a5ff617efd991a, type: 3}
   Type: 1
   Element: 3
   Cooldown: 10
@@ -25,11 +25,19 @@ MonoBehaviour:
   AnimationTriggerName: Skill_1
   AnimationTriggerHash: 0
   TotalCastDuration: 0.6
+  AnimationSpeed: 1
   LocksMovement: 1
   Range: 8
   IndicatorRadius: 3
   IndicatorType: 2
   RequiresTarget: 0
+  CastVfxPrefab: {fileID: 0}
+  CastVfxAttachPoint: 
+  CastVfxScale: 1
+  CastVfxLifetime: 0
+  CastSoundKey: 
+  ExecuteSoundKey: 
+  CastAfterimage: 0
   Effects:
   - rid: 4882419973506465818
   - rid: 4882419973506465819
@@ -45,6 +53,7 @@ MonoBehaviour:
         Scale: 1.5
         Lifetime: 2
         FollowCaster: 0
+        SnapToGround: 0
     - rid: 4882419973506465819
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -65,6 +74,7 @@ MonoBehaviour:
         UseFalloff: 0
         FalloffRadius: 3
         MinDamagePercent: 0.3
+        MissingHealthBonus: 0
     - rid: 4882419973506465821
       type: {class: ApplyStatusEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:

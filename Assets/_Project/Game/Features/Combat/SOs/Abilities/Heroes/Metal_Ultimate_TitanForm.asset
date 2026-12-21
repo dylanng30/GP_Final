@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Metal_Ultimate_TitanForm
   AbilityName: "C\u1EF1 Nh\xE2n Th\xE9p"
   Description: "Bi\u1EBFn th\xE0nh C\u1EF1 Nh\xE2n Th\xE9p, t\u0103ng m\u1EA1nh c\xF4ng v\xE0 th\u1EE7."
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 63e4ac884d4872b43bc289a15a260836, type: 3}
   Type: 2
   Element: 1
   Cooldown: 2

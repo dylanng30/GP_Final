@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Titan_Skill1_SteelAegis
   AbilityName: "Gi\xE1p Th\xE9p C\u1EF1 Nh\xE2n"
   Description: "Ph\u1EE7 l\xEAn th\xE2n m\u1ED9t l\u1EDBp gi\xE1p \u1EA3o m\xE0u cam: t\u0103ng m\u1EA1nh ph\xF2ng th\u1EE7 v\xE0 t\u1EA1o khi\xEAn h\u1EA5p th\u1EE5 s\xE1t th\u01B0\u01A1ng."
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 763013cba42486c45b3e22f9c60af001, type: 3}
   Type: 1
   Element: 1
   Cooldown: 12

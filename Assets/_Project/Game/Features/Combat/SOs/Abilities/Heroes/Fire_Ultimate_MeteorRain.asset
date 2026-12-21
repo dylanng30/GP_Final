@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Fire_Ultimate_MeteorRain
   AbilityName: "M\u01B0a H\u1ECFa Th\u1EA1ch"
   Description: "Ba \u0111\u1EE3t n\u1ED5 li\xEAn ti\u1EBFp tr\xEAn v\xF9ng r\u1ED9ng."
-  Icon: {fileID: 21300000, guid: 03755e6b0ce878a4aa34e75768d480b6, type: 3}
+  Icon: {fileID: 21300000, guid: 09a9e3de45029b8489fe17f44f1a6c3c, type: 3}
   Type: 2
   Element: 4
   Cooldown: 2

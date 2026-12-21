@@ -15,26 +15,26 @@ MonoBehaviour:
   entries:
   - Element: 1
     DisplayName: Kim
-    Icon: {fileID: 21300000, guid: 5f3e5749c7021bc4893664112bf5f27b, type: 3}
-    Portrait: {fileID: 21300000, guid: c301d7a3412ef2146b973a255d791d85, type: 3}
-    EnergyRing: {fileID: 21300000, guid: 1a80bfd484de20f4696652d058658150, type: 3}
+    Icon: {fileID: 21300000, guid: 66dc380ab20f82b4bbcfc06daedd29df, type: 3}
+    Portrait: {fileID: 21300000, guid: c80a69e48c591af4e8119bb2f2c3a992, type: 3}
+    EnergyRing: {fileID: 21300000, guid: 94abe95e5982c544787e9d333438f1e1, type: 3}
   - Element: 2
     DisplayName: "Th\u1EE7y"
-    Icon: {fileID: 21300000, guid: 8acb28dfb4878fa4f8bbe5c3e37808e4, type: 3}
-    Portrait: {fileID: 21300000, guid: 1d5410cd1e2cadd44bab46b163e7670c, type: 3}
-    EnergyRing: {fileID: 21300000, guid: da763894737ad0b44ad5db8a14079dd9, type: 3}
+    Icon: {fileID: 21300000, guid: 3511b7906dcaf44449ede3c84d65516a, type: 3}
+    Portrait: {fileID: 21300000, guid: ae7c5e72e46337c44b776ef16e119edf, type: 3}
+    EnergyRing: {fileID: 21300000, guid: 04b96c4f59b482d428ec3f2430737b45, type: 3}
   - Element: 3
     DisplayName: "M\u1ED9c"
-    Icon: {fileID: 21300000, guid: ff5b4b178dd8908428f4c6324bc1707c, type: 3}
-    Portrait: {fileID: 21300000, guid: e7f7d1fd420817340a3c783d577bca59, type: 3}
-    EnergyRing: {fileID: 21300000, guid: 61c3afc434c12694c9beb4b428078744, type: 3}
+    Icon: {fileID: 21300000, guid: 91a942f9d2259ca4694972011206242c, type: 3}
+    Portrait: {fileID: 21300000, guid: 0f123b35c0e77524fbd342af7d5917c3, type: 3}
+    EnergyRing: {fileID: 21300000, guid: f67e7013a17515e45befd2cf1144f358, type: 3}
   - Element: 4
     DisplayName: "H\u1ECFa"
-    Icon: {fileID: 21300000, guid: 19f1cdfdfc7684846b6dd109f37f5aaf, type: 3}
-    Portrait: {fileID: 21300000, guid: 6d50c2ae8123dc948904d65bca9637b9, type: 3}
-    EnergyRing: {fileID: 21300000, guid: 86e93c7efdd1d0944a3fb8533048f0d4, type: 3}
+    Icon: {fileID: 21300000, guid: a7cb1aea8c6abe245a3b490db782f5a9, type: 3}
+    Portrait: {fileID: 21300000, guid: eda88709099e726489361d602a35e50a, type: 3}
+    EnergyRing: {fileID: 21300000, guid: b42c1fbcfe819e049949fb8fddb4b187, type: 3}
   - Element: 5
     DisplayName: "Th\u1ED5"
-    Icon: {fileID: 21300000, guid: 431ea8343d74b9a4184d374671132825, type: 3}
-    Portrait: {fileID: 21300000, guid: 3c7c20b7b0c8d8f43b03be13ad640682, type: 3}
-    EnergyRing: {fileID: 21300000, guid: e8c1287aadc700148b91b0d9184c62de, type: 3}
+    Icon: {fileID: 21300000, guid: df30c5b0d18ae3f4b8dee874db46903e, type: 3}
+    Portrait: {fileID: 21300000, guid: c9e28766abe5e8545bc4d12f0d5940fa, type: 3}
+    EnergyRing: {fileID: 21300000, guid: 9700ae95c13a28e42a388c3904434b6b, type: 3}

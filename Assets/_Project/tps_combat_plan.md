@@ -40,7 +40,7 @@ Tự chơi thì camera ở góc nhìn thứ 3. Bật Auto trên HUD thì camera 
 
 - `GameplayHud.prefab` (`Game/UI_Global/GameplayHud/`) chứa phần chung của khám phá và chiến đấu: la bàn, nhiệm vụ, joystick, thẻ hero, máu hero, Auto, đánh, nhảy, dash, skill 1, skill 2, ultimate, menu. Các nút đánh, nhảy, dash và skill hiện khi tự chơi, kể cả lúc không giao tranh; bật Auto thì ẩn. Prefab nằm trong `UI_Manager`, tự hiện khi màn hình trên cùng là Explore hoặc Combat.
 - `Screen_CombatHUD` chỉ còn phần riêng của chiến đấu: khóa mục tiêu, tập hợp, máu mục tiêu. `Screen_ExploreHUD` không còn nút nào.
-- Art lấy từ `Assets/UI Demo` (nhánh UI-Demo). Hình theo hệ khai báo ở `ElementVisualSet.asset`, tên quái trên thanh máu ở `MonsterInstance.displayName`.
+- Art lấy từ `Assets/UI Demo/2D/HUD 4x` (nhánh UI-Demo), bật mipmap vì ảnh lớn gấp 4 lần. Icon skill gán ở `Icon` của từng `AbilitySO`. Hình theo hệ khai báo ở `ElementVisualSet.asset`, tên quái trên thanh máu ở `MonsterInstance.displayName`.
 - Font TMP trong `GameplayHud/Fonts` là Static, chỉ có chữ Latin và tiếng Việt. Ký tự khác dùng font LiberationSans.
 
 ### Test PC và mobile

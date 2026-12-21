@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Metal_Skill2_BladeWave
   AbilityName: "Ki\u1EBFm Phong"
   Description: "Ch\xE9m ra s\xF3ng ki\u1EBFm h\xECnh qu\u1EA1t v\u1EC1 ph\xEDa tr\u01B0\u1EDBc. M\u1EE5c ti\xEAu c\xE0ng \xEDt m\xE1u c\xE0ng ch\u1ECBu th\xEAm s\xE1t th\u01B0\u01A1ng."
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 7e65299a20cd1be438f0834bd7e12702, type: 3}
   Type: 1
   Element: 1
   Cooldown: 9
@@ -25,6 +25,7 @@ MonoBehaviour:
   AnimationTriggerName: Skill_1
   AnimationTriggerHash: 0
   TotalCastDuration: 0.5
+  AnimationSpeed: 1
   LocksMovement: 1
   Range: 9
   IndicatorRadius: 2
@@ -33,6 +34,7 @@ MonoBehaviour:
   CastVfxPrefab: {fileID: 0}
   CastVfxAttachPoint: 
   CastVfxScale: 1
+  CastVfxLifetime: 0
   CastSoundKey: 
   ExecuteSoundKey: blade_wave
   CastAfterimage: 1

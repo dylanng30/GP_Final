@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityID: Earth_Skill1_StoneWall
   AbilityName: "T\u01B0\u1EDDng \u0110\xE1"
-  Description: "D\u1EF1ng t\u01B0\u1EDDng ch\u1EB7n \u0111\u01B0\u1EDDng v\xE0 ch\u1EB7n
-    \u0111\u1EA1n."
-  Icon: {fileID: 0}
+  Description: "D\u1EF1ng t\u01B0\u1EDDng ch\u1EB7n \u0111\u01B0\u1EDDng v\xE0 ch\u1EB7n \u0111\u1EA1n."
+  Icon: {fileID: 21300000, guid: 943b624dec9fb6c46b9fc8ba84820be0, type: 3}
   Type: 1
   Element: 5
   Cooldown: 10
@@ -26,11 +25,19 @@ MonoBehaviour:
   AnimationTriggerName: Skill_0
   AnimationTriggerHash: 0
   TotalCastDuration: 0.6
+  AnimationSpeed: 1
   LocksMovement: 1
   Range: 3
   IndicatorRadius: 2
   IndicatorType: 1
   RequiresTarget: 0
+  CastVfxPrefab: {fileID: 0}
+  CastVfxAttachPoint: 
+  CastVfxScale: 1
+  CastVfxLifetime: 0
+  CastSoundKey: 
+  ExecuteSoundKey: 
+  CastAfterimage: 0
   Effects:
   - rid: 4882419973506465813
   references:

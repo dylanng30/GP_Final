@@ -12,7 +12,7 @@ namespace Game.Managers.Party
 {
     /// <summary>
     /// Công cụ test, không có trong bản phát hành: đổi nhanh hero đang điều khiển sang bất kỳ hero nào có model.
-    /// Tab thay bằng hero kế tiếp chưa có trong đội. Bảng ở giữa mép trên bấm được bằng chuột hoặc chạm.
+    /// Tab thay bằng hero kế tiếp chưa có trong đội. Bảng ở giữa phía trên, dưới thanh máu mục tiêu, bấm được bằng chuột hoặc chạm.
     /// Hero mới đứng đúng chỗ hero cũ, hai hero còn lại giữ nguyên.
     /// </summary>
     public sealed class HeroSwapDebugPanel : MonoBehaviour
@@ -22,7 +22,7 @@ namespace Game.Managers.Party
         private const float ButtonWidth = 300f;
         private const float ButtonHeight = 56f;
         private const float Spacing = 6f;
-        private const float TopOffset = 16f;
+        private const float TopOffset = 120f;
         private const int FontSize = 24;
         private const string ToggleLabelClosed = "Đổi hero (Tab)  ▼";
         private const string ToggleLabelOpen = "Đổi hero (Tab)  ▲";

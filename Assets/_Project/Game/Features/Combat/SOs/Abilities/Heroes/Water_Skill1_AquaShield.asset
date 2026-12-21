@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Water_Skill1_AquaShield
   AbilityName: "Gi\xE1p N\u01B0\u1EDBc"
   Description: "T\u1EA1o l\u1EDBp gi\xE1p cho \u0111\u1ED3ng minh xung quanh."
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: ec696d48473512c46b9c74ffdb85e4ff, type: 3}
   Type: 1
   Element: 2
   Cooldown: 10
@@ -25,11 +25,19 @@ MonoBehaviour:
   AnimationTriggerName: Skill_0
   AnimationTriggerHash: 0
   TotalCastDuration: 0.6
+  AnimationSpeed: 1
   LocksMovement: 1
   Range: 8
   IndicatorRadius: 2
   IndicatorType: 0
   RequiresTarget: 0
+  CastVfxPrefab: {fileID: 0}
+  CastVfxAttachPoint: 
+  CastVfxScale: 1
+  CastVfxLifetime: 0
+  CastSoundKey: 
+  ExecuteSoundKey: 
+  CastAfterimage: 0
   Effects:
   - rid: 4882419973506465856
   - rid: 4882419973506465857
@@ -45,6 +53,7 @@ MonoBehaviour:
         Scale: 1.5
         Lifetime: 3
         FollowCaster: 0
+        SnapToGround: 0
     - rid: 4882419973506465857
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -59,6 +68,7 @@ MonoBehaviour:
       type: {class: ShieldEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         ShieldAmount: 150
+        MaxHealthRatio: 0
         Duration: 6
         ShieldVFXPrefab: {fileID: 0}
         ShieldSelf: 0

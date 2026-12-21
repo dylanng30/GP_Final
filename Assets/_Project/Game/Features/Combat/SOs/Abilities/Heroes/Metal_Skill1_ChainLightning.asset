@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Metal_Skill1_ChainLightning
   AbilityName: "L\xF4i X\xEDch"
   Description: "Ph\xF3ng tia s\xE9t v\xE0o m\u1ED9t k\u1EBB \u0111\u1ECBch r\u1ED3i n\u1EA3y sang t\u1ED1i \u0111a 4 k\u1EBB \u0111\u1ECBch g\u1EA7n \u0111\xF3, ph\xE1 khi\xEAn v\xE0 ph\xE1 gi\xE1p."
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 4930c01d0b308aa4f956e325fb791e4b, type: 3}
   Type: 1
   Element: 1
   Cooldown: 6
@@ -25,6 +25,7 @@ MonoBehaviour:
   AnimationTriggerName: Skill_0
   AnimationTriggerHash: 0
   TotalCastDuration: 0.4
+  AnimationSpeed: 1
   LocksMovement: 1
   Range: 9
   IndicatorRadius: 3
@@ -33,6 +34,7 @@ MonoBehaviour:
   CastVfxPrefab: {fileID: 162722, guid: 1fc71432c1bd537489e1be6246b56973, type: 3}
   CastVfxAttachPoint: shoulder_R.003_end
   CastVfxScale: 0.35
+  CastVfxLifetime: 0
   CastSoundKey: lightning_charge
   ExecuteSoundKey: 
   CastAfterimage: 0
@@ -51,6 +53,7 @@ MonoBehaviour:
         Scale: 1
         Lifetime: 1
         FollowCaster: 0
+        SnapToGround: 0
     - rid: 4882420197032198204
       type: {class: ChainEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:

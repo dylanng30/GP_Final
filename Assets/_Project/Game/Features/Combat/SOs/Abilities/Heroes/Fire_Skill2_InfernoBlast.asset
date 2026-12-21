@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Fire_Skill2_InfernoBlast
   AbilityName: "B\u1ED9c Ph\xE1 H\u1ECFa C\u1EA7u"
   Description: "T\u1EE5 m\u1ED9t qu\u1EA3 c\u1EA7u l\u1EEDa l\u1EDBn gi\u1EEFa hai tay r\u1ED3i ph\xF3ng theo h\u01B0\u1EDBng ch\u1EC9 \u0111\u1ECBnh, n\u1ED5 th\xE0nh v\xF9ng l\u1EEDa l\u1EDBn khi tr\xFAng k\u1EBB \u0111\u1ECBch ho\u1EB7c t\u1EDBi \u0111i\u1EC3m cu\u1ED1i."
-  Icon: {fileID: 21300000, guid: 3aec5d5610738bc4f806f521ab13c869, type: 3}
+  Icon: {fileID: 21300000, guid: bb93d37e6e9b85e4fb2c99a5e2eb7fd0, type: 3}
   Type: 1
   Element: 4
   Cooldown: 9

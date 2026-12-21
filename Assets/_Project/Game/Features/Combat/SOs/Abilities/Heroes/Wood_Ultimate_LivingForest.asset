@@ -15,7 +15,7 @@ MonoBehaviour:
   AbilityID: Wood_Ultimate_LivingForest
   AbilityName: "R\u1EEBng S\u1ED1ng"
   Description: "Tr\xF3i to\xE0n b\u1ED9 k\u1EBB \u0111\u1ECBch trong v\xF9ng r\u1ED9ng."
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 7df12d1679c839448965fef9edf0731e, type: 3}
   Type: 2
   Element: 3
   Cooldown: 2
