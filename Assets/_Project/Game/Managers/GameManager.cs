@@ -133,6 +133,9 @@ namespace Game.Managers
 
             yield return null;
             partyCombatManager.Initialize();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            gameObject.AddComponent<Game.Managers.Party.HeroSwapDebugPanel>();
+#endif
 
             yield return null;
             abilityVFXManager.Initialize();

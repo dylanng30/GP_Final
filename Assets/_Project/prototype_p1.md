@@ -5,7 +5,7 @@ Nhánh: `Prototype-P1`. Scene: `01_Scenes/Map/Elementia_Map.unity`.
 ## Chạy
 
 1. `Tools/Elementia/Setup Prototype`: gắn lớp gameplay vào map. Chạy lại sau mỗi lần sửa map hoặc chạy `Tools/Elementia/Build Map`.
-2. `Tools/Elementia/Play Prototype`: khởi động qua Bootstrapper rồi vào thẳng map. Nút Play thường vẫn vào Scene_A.
+2. `Tools/Elementia/Play Prototype`: khởi động qua Bootstrapper rồi vào thẳng map. Đang mở `Elementia_Map` thì bấm nút Play thường cũng vào thẳng map; mở scene khác thì nút Play giữ luồng cũ.
 
 Điều khiển giống Combat Sandbox, xem `tps_combat_plan.md`.
 

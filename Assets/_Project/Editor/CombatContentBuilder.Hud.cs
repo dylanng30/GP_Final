@@ -1,6 +1,6 @@
 using Game.Combat;
 using Game.Shaders.WorldProgressBar;
-using Game.UIs.Screens.CombatHUD;
+using Game.UIs.Hud;
 using Game.UIs.Widgets;
 using UnityEditor;
 using UnityEngine;
@@ -11,7 +11,7 @@ namespace Game.Editor.Combat
 {
     public static partial class CombatContentBuilder
     {
-        private const string CombatHudPrefabPath = "Assets/_Project/Game/Features/Combat/UIs/Screen_CombatHUD.prefab";
+        private const string GameplayHudPrefabPath = "Assets/_Project/Game/UI_Global/GameplayHud/GameplayHud.prefab";
         private const string UltimateButtonName = "UltimateCastButton";
         private const int UltimateSlotIndex = 2;
         private static readonly Vector2 UltimateButtonOffset = new Vector2(-170f, 90f);
@@ -31,15 +31,15 @@ namespace Game.Editor.Combat
         /// <summary>Nhân bản nút skill 2 thành nút Ultimate trên HUD nếu prefab chưa có.</summary>
         private static void BuildHud()
         {
-            using (var scope = new PrefabUtility.EditPrefabContentsScope(CombatHudPrefabPath))
+            using (var scope = new PrefabUtility.EditPrefabContentsScope(GameplayHudPrefabPath))
             {
                 GameObject root = scope.prefabContentsRoot;
-                var hud = new SerializedObject(root.GetComponent<Screen_CombatHUD>());
-                SerializedProperty ultimateProperty = hud.FindProperty("ultimateBtn");
+                var hud = new SerializedObject(root.GetComponent<GameplayHud>());
+                SerializedProperty skillButtons = hud.FindProperty("skillButtons");
 
-                if (ultimateProperty.objectReferenceValue != null) return;
+                if (skillButtons.arraySize > UltimateSlotIndex) return;
 
-                var skill2 = (SkillCastButton)hud.FindProperty("skill2Btn").objectReferenceValue;
+                var skill2 = (SkillCastButton)skillButtons.GetArrayElementAtIndex(UltimateSlotIndex - 1).objectReferenceValue;
                 SkillCastButton ultimate = Object.Instantiate(skill2, skill2.transform.parent);
                 ultimate.name = UltimateButtonName;
 
@@ -50,7 +50,8 @@ namespace Game.Editor.Combat
                 serializedButton.FindProperty("skillIndex").intValue = UltimateSlotIndex;
                 serializedButton.ApplyModifiedPropertiesWithoutUndo();
 
-                ultimateProperty.objectReferenceValue = ultimate;
+                skillButtons.arraySize = UltimateSlotIndex + 1;
+                skillButtons.GetArrayElementAtIndex(UltimateSlotIndex).objectReferenceValue = ultimate;
                 hud.ApplyModifiedPropertiesWithoutUndo();
             }
         }

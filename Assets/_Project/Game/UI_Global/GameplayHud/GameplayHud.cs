@@ -11,6 +11,7 @@ using Game.UIs.Screens;
 using Game.UIs.Screens.CombatHUD;
 using Game.UIs.Screens.Explore;
 using Game.UIs.Screens.Hero;
+using Game.UIs.Widgets;
 using Game.Utilities;
 using TMPro;
 using UnityEngine;
@@ -19,7 +20,7 @@ using UnityEngine.UI;
 namespace Game.UIs.Hud
 {
     /// <summary>
-    /// Phần HUD chung của khám phá và chiến đấu: la bàn, nhiệm vụ, joystick, thẻ hero, máu hero, nút Auto, đánh, nhảy, dash và menu.
+    /// Phần HUD chung của khám phá và chiến đấu: la bàn, nhiệm vụ, joystick, thẻ hero, máu hero, nút Auto, đánh, nhảy, dash, skill và menu.
     /// Nằm ngoài hai màn hình để khi game đổi chế độ giữa chừng, ngón tay đang giữ joystick hay nút đánh không bị ngắt.
     /// </summary>
     public class GameplayHud : MonoBehaviour
@@ -40,7 +41,8 @@ namespace Game.UIs.Hud
         [SerializeField] private CustomToggle autoToggle;
         [SerializeField] private Button jumpBtn;
         [SerializeField] private Button dashBtn;
-        [Tooltip("Các nút chỉ hiện khi tự chơi")]
+        [SerializeField] private SkillCastButton[] skillButtons;
+        [Tooltip("Các nút chỉ hiện khi tự chơi, dù đang giao tranh hay không")]
         [SerializeField] private GameObject[] manualOnlyObjects;
 
         [Header("--- MENU ---")]
@@ -143,6 +145,8 @@ namespace Game.UIs.Hud
                 heroCards[i].Bind(hero, GetHeroName(heroData, hero, visual), portrait, visual?.EnergyRing);
                 heroCards[i].SetSelected(hero == _activeHero);
             }
+
+            foreach (SkillCastButton skillButton in skillButtons) skillButton.SetupSkill(_activeHero);
 
             if (_activeHero != null) heroLevelText.text = $"LV. {GetHeroLevel(heroData, _activeHero.HeroId)}";
         }

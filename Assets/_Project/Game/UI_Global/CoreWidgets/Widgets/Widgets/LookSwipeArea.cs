@@ -78,6 +78,7 @@ namespace Game.UIs.Widgets
         {
             float dragDistance = Vector2.Distance(eventData.pressPosition, eventData.position);
             if (eventData.button != PointerEventData.InputButton.Left || dragDistance > ClickMoveTolerance) return;
+            if (Game.Combat.DebugUiHitArea.Contains(eventData.position)) return;
 
             InputManager input = ServiceLocator.Get<InputManager>();
             if (input != null && input.UsePCInput) StartCoroutine(TapAttack(input));

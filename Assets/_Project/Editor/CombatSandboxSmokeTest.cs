@@ -1095,7 +1095,8 @@ namespace Game.Editor.Combat
             if (hud == null) return "Chưa mở HUD";
             if (hud.GetComponentInChildren<Game.UIs.Screens.CombatHUD.TargetHealthBar>() == null) return "Thiếu thanh máu mục tiêu";
 
-            bool hasUltimateButton = hud.GetComponentsInChildren<Game.UIs.Widgets.SkillCastButton>(true)
+            bool hasUltimateButton = Object.FindAnyObjectByType<Game.UIs.Hud.GameplayHud>()
+                .GetComponentsInChildren<Game.UIs.Widgets.SkillCastButton>(true)
                 .Any(button => button.name == "UltimateCastButton");
             return hasUltimateButton ? null : "Thiếu nút Ultimate";
         }

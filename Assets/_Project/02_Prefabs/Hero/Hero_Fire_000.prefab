@@ -407,6 +407,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 239232014836655110}
     m_Modifications:
+    - target: {fileID: 767995580333073321, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 873952497786921125, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: _blendSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 873952497786921125, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: _fireEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 873952497786921125, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: _fireIntensity
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516718116134073577, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3539011077856092011, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.0100000035
@@ -459,9 +479,89 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: SizeModule.y.scalar
+      value: 0.8375
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: SizeModule.curve.scalar
+      value: 0.9375
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 2.2627418
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[0].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[0].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652682328728828304, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
     - target: {fileID: 4719006908799537219, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
       propertyPath: m_Name
       value: FireHead_VFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788156375470311957, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 6.3639607
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788156375470311957, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788156375470311957, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788156375470311957, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788156375470311957, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788156375470311957, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[0].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788156375470311957, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788156375470311957, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[0].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788156375470311957, guid: 6536942273d6e9041bc9e2df29f53044, type: 3}
+      propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.data[1].outWeight
+      value: 0.33333334
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

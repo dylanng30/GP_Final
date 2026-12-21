@@ -25,13 +25,12 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - AMBIENT
   - ANIME_SOFT
-  - DIFFUSE
+  - BASE_CONTRAST
+  - BASE_SATURATION
   - FOG
   - MATCAP_PERSPECTIVE
   - OUTLINE_PASS_DISABLED
-  - SHADOWS_ENABLED
   - _DETAILBLEND_MULTIPLY
   - _DETAILUV_UV1
   - _HEIGHTCOLORSBLEND_ALPHA_BLEND
@@ -184,7 +183,8 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _AmbientBrightness: 1
+    - _AmbientBrightness: 0
+    - _AmbientStrength: 1
     - _Anime: 0
     - _AnimeSoftness: 0.01
     - _AnimeThreshold1: 0.45
@@ -192,14 +192,14 @@ Material:
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BlendOp: 0
-    - _Brightness: 1
+    - _Brightness: 1.4
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeStart: 0
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _ColorMask: 15
-    - _Contrast: 1
+    - _Contrast: 0.6
     - _Cull: 2
     - _Culling: 2
     - _Cutoff: 0.5
@@ -214,7 +214,7 @@ Material:
     - _DetailNormalMapScale: 1
     - _DetailUV: 0
     - _DetailVertexColors: 0
-    - _Diffuse: 1
+    - _Diffuse: 0
     - _DiffuseBrightness: 1
     - _DiffuseContrast: 1
     - _DiffusePerPixel: 0
@@ -250,6 +250,7 @@ Material:
     - _Layer3Brightness: 1
     - _Layer3UV: 0
     - _Layer3VertexColor: 0
+    - _LightIntensityClamp: 1.3
     - _LightmapBrightness: 1
     - _LightmapUV: 0
     - _MatCapBlend: 0
@@ -289,6 +290,7 @@ Material:
     - _QueueOffset: 0
     - _ReadMask: 255
     - _ReceiveShadows: 1
+    - _ReceivedShadowStrength: 0.85
     - _Reflection: 0
     - _ReflectionAmount: 1
     - _ReflectionRim: 0
@@ -298,7 +300,9 @@ Material:
     - _RimBlend: 1
     - _RimContrast: 5
     - _RimInverse: 0
-    - _Saturation: 1
+    - _RimPower: 4
+    - _RimStrength: 0.25
+    - _Saturation: 1.345
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _ShadowOverlayAnimation: 0
@@ -306,7 +310,10 @@ Material:
     - _ShadowOverlaySpeedU: 0.1
     - _ShadowOverlaySpeedV: 0.03
     - _ShadowOverlaySwayAmount: 0.01
-    - _ShadowsEnabled: 1
+    - _ShadowSoftness: 0.05
+    - _ShadowThreshold: 0
+    - _ShadowTintStrength: 0.35
+    - _ShadowsEnabled: 0
     - _Smoothness: 0
     - _SmoothnessTextureChannel: 0
     - _SourceBlend: 1
@@ -324,6 +331,7 @@ Material:
     - _StencilOp: 0
     - _StencilZFail: 0
     - _Surface: 0
+    - _Toonness: 1
     - _TransparencyMaskAmount: 1
     - _TransparencyMaskContrast: 1
     - _UVSec: 0

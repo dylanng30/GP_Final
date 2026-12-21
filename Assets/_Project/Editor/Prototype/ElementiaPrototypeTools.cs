@@ -155,20 +155,49 @@ namespace Game.Editor.Prototype
         public static void PlayPrototype()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (TryPrepareMapBoot()) EditorApplication.isPlaying = true;
+        }
 
+        [InitializeOnLoadMethod]
+        private static void RegisterDirectPlay()
+        {
+            EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
+            EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+        }
+
+        /// <summary>
+        /// Bấm nút Play khi đang mở Elementia_Map thì vẫn khởi động qua Bootstrapper rồi vào lại map,
+        /// vì các manager, HUD và hero chỉ được tạo ở đó. Các scene khác giữ luồng Play mặc định.
+        /// </summary>
+        private static void OnPlayModeStateChanged(PlayModeStateChange state)
+        {
+            if (state != PlayModeStateChange.ExitingEditMode) return;
+
+            // Play Prototype hoặc Play Sandbox đã chọn sẵn scene khởi động.
+            if (EditorSceneManager.playModeStartScene != null) return;
+            if (SceneManager.GetActiveScene().path != MapScenePath) return;
+
+            if (!TryPrepareMapBoot()) EditorApplication.isPlaying = false;
+        }
+
+        /// <summary>Chọn Bootstrapper làm scene khởi động và map làm scene đích. Trả về false nếu chưa setup hoặc người dùng hủy.</summary>
+        private static bool TryPrepareMapBoot()
+        {
             var bootstrapper = AssetDatabase.LoadAssetAtPath<SceneAsset>(BootstrapperScenePath);
             if (bootstrapper == null || AssetDatabase.LoadAssetAtPath<SceneNavigationSO>(MapNavigationPath) == null)
             {
                 Debug.LogError("[ElementiaPrototype] Chưa setup. Hãy chạy Tools/Elementia/Setup Prototype trước.");
-                return;
+                return false;
             }
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+            // Map được nạp lại từ file nên chỉnh sửa chưa lưu sẽ không có trong Play Mode.
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return false;
 
             RegisterSceneInBuildSettings();
             SessionState.SetString(GameManager.BootNavigationOverrideKey, MapNavigationPath);
             EditorSceneManager.playModeStartScene = bootstrapper;
-            EditorApplication.isPlaying = true;
             // CombatSandboxTools xóa override và playModeStartScene khi thoát Play Mode.
+            return true;
         }
 
         /// <summary>Chạy bằng batchmode: -executeMethod Game.Editor.Prototype.ElementiaPrototypeTools.RunBatch</summary>
