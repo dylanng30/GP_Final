@@ -115,6 +115,9 @@ namespace Game.Gameplay.AI.Controllers
                 }
             }
 
+            IGOAPAction currentAction = _goapController.CurrentAction;
+            if (currentAction != null && currentAction.BlocksReplan(_context)) return;
+
             // 3. Lập kế hoạch GOAP định kỳ hoặc khi không có Action Chain nào
             _goapTimer += deltaTime;
             if (_goapTimer >= _goapTickInterval || !_goapController.HasActivePlan)

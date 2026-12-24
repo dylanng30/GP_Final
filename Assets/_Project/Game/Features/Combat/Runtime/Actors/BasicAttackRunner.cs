@@ -52,6 +52,9 @@ namespace Game.Combat
         public bool CanAttack => Time.time - _lastAttackTime >= Cooldown && !_isPending;
         public int ComboIndex => _comboIndex;
 
+        /// <summary>Đang vung đòn: chưa trúng đủ nhịp, hoặc còn bị khóa chân theo clip đánh.</summary>
+        public bool IsAttacking => _isPending || _moveLock != null;
+
         public BasicAttackRunner(
             HeroInstance owner, BasicAttackSO config, HeroAnimatorController animator, AttachPoints attachPoints)
         {
@@ -116,6 +119,8 @@ namespace Game.Combat
         {
             if (_isPending) ExecutePending();
         }
+
+        public void CancelQueuedAttack() => _hasBufferedAttack = false;
 
         private void LockMovement(float duration)
         {
@@ -189,6 +194,7 @@ namespace Game.Combat
                 return;
             }
 
+            int hitIndex = (_config != null ? Mathf.Max(1, _config.HitsPerAttack) : 1) - _hitsRemaining;
             _hitsRemaining--;
             _hasLandedFirstHit = true;
             _isPending = _hitsRemaining > 0 && _animator != null;
@@ -196,7 +202,7 @@ namespace Game.Combat
 
             if (_config != null && _config.IsMelee)
             {
-                ExecuteMeleeHit();
+                ExecuteMeleeHit(hitIndex);
             }
             else
             {
@@ -204,7 +210,7 @@ namespace Game.Combat
             }
         }
 
-        private void ExecuteMeleeHit()
+        private void ExecuteMeleeHit(int hitIndex)
         {
             Transform owner = _owner.transform;
             TargetQuery.Collect(
@@ -224,7 +230,16 @@ namespace Game.Combat
 
             if (hasHit) _owner.GainEnergy(_config.EnergyPerHit);
 
-            EventBus.Publish(new Game.Combat.Abilities.Events.MeleeSwingEvent(owner.gameObject, _config.Element, _pendingStep, hasHit));
+            // Clip nhiều nhịp vung hai tay luân phiên: nhịp lẻ lật vệt chém sang phía bên kia.
+            ComboStep visualStep = _pendingStep;
+            if (hitIndex % 2 == 1)
+            {
+                visualStep.SlashRoll = -visualStep.SlashRoll;
+                visualStep.MirrorSlash = !visualStep.MirrorSlash;
+            }
+
+            EventBus.Publish(new Game.Combat.Abilities.Events.MeleeSwingEvent(
+                owner.gameObject, _config.Element, visualStep, hasHit, _config.GetSwingVfx(hitIndex)));
         }
 
         private bool IsInsideArc(Transform owner, Vector3 point)

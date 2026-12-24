@@ -40,11 +40,17 @@ namespace Game.Combat.Abilities
         [Tooltip("Khóa di chuyển trong lúc cast.")]
         public bool LocksMovement = true;
 
+        [Tooltip("Sau khi skill kích hoạt còn đứng thu thế chừng này giây, vẫn tính là đang cast. 0 = xong ngay")]
+        [Min(0f)] public float RecoveryDuration = 0f;
+
         [Header("--- Aiming Config ---")]
         public float Range = 8.0f;
         public float IndicatorRadius = 2.0f;
         public SkillIndicatorType IndicatorType = SkillIndicatorType.AreaTarget;
         public bool RequiresTarget = false;
+
+        [Tooltip("Vùng cảnh báo dưới đất trong lúc cast. Mặc định là vòng tròn theo IndicatorRadius khi IndicatorType là AreaTarget")]
+        public AbilityTelegraph Telegraph;
 
         [Header("--- Presentation ---")]
         [Tooltip("VFX tụ lực trong lúc cast, gắn vào điểm CastVfxAttachPoint (tên xương) nếu có")]
@@ -60,6 +66,10 @@ namespace Game.Combat.Abilities
         public string ExecuteSoundKey = "";
         [Tooltip("Để lại bóng mờ của người thi triển lúc bắt đầu cast")]
         public bool CastAfterimage = false;
+
+        [Tooltip("Chạy ngay khi bắt đầu cast, dùng cho VFX tụ lực cần nhiều hơn một CastVfxPrefab")]
+        [SerializeReference]
+        public List<IAbilityEffect> CastEffects = new List<IAbilityEffect>();
 
         [Header("--- Strategy Effects (Polymorphic) ---")]
         [SerializeReference]
@@ -78,12 +88,16 @@ namespace Game.Combat.Abilities
             return AnimationTriggerHash;
         }
 
-        public void ExecuteEffects(in AbilityContext context)
+        public void ExecuteEffects(in AbilityContext context) => Run(Effects, context);
+
+        public void ExecuteCastEffects(in AbilityContext context) => Run(CastEffects, context);
+
+        private static void Run(List<IAbilityEffect> effects, in AbilityContext context)
         {
-            if (Effects == null) return;
-            for (int i = 0; i < Effects.Count; i++)
+            if (effects == null) return;
+            for (int i = 0; i < effects.Count; i++)
             {
-                Effects[i]?.Execute(context);
+                effects[i]?.Execute(context);
             }
         }
     }

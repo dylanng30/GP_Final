@@ -1,70 +1,69 @@
+using Game.Combat;
 using Game.Gameplay.AI.Core;
+using Game.Gameplay.Entities;
 using UnityEngine;
 
 namespace Game.Gameplay.AI.GOAP.Actions
 {
     /// <summary>
-    /// Hành động thi triển kỹ năng đặc biệt của Boss (có kiểm tra Cooldown và cast duration).
+    /// Quái tung một skill trong danh sách abilities của HeroInstance khi mục tiêu ở đúng tầm.
+    /// Cooldown, thời gian tụ lực và thu thế đều lấy từ AbilitySO. Action không giữ trạng thái riêng
+    /// nên nhiều con quái dùng chung một asset được.
     /// </summary>
     [CreateAssetMenu(fileName = "Action_CastBossSkill", menuName = "Dylanng/AI/GOAP/Actions/Cast Boss Skill")]
     public class CastBossSkillAction : GOAPActionBase
     {
-        [SerializeField] private int skillIndex = 1;
-        [SerializeField] private float castDuration = 2.0f;
-        [SerializeField] private float skillCooldown = 8.0f;
-        [SerializeField] private AIWorldStateKey skillReadyKey = AIWorldStateKey.CanUseBossSkill1;
+        [Header("--- SKILL ---")]
+        [Tooltip("Slot trong danh sách abilities: 0 = Skill1")]
+        [SerializeField] private int skillIndex = AbilitySlot.Skill1;
+        [Tooltip("Khoảng cách tâm tới tâm để tung skill")]
+        [SerializeField] private float minRange = 0f;
+        [SerializeField] private float maxRange = 4f;
 
-        private float _castTimer;
+        protected override void EnsureInitialized()
+        {
+            base.EnsureInitialized();
+            if (_preconditionsMask.StateMask == 0)
+            {
+                _preconditionsMask.SetState(AIWorldStateKey.TargetExists, true);
+                _preconditionsValues.SetState(AIWorldStateKey.TargetExists, true);
+            }
+            if (_effectsMask.StateMask == 0)
+            {
+                _effectsMask.SetState(AIWorldStateKey.TargetIsDead, true);
+                _effectsValues.SetState(AIWorldStateKey.TargetIsDead, true);
+            }
+        }
 
         public override bool CheckProceduralPrecondition(IAIContext context)
         {
-            if (context == null || !context.CanCastBossSkill(skillIndex)) return false;
-            return context.WorldState.HasState(skillReadyKey);
+            if (context?.CurrentTarget == null || context.CurrentTarget.IsDead) return false;
+            if (context.DistanceToTarget < minRange || context.DistanceToTarget > maxRange) return false;
+            return context.CanCastBossSkill(skillIndex);
         }
 
         public override void Enter(IAIContext context)
         {
             base.Enter(context);
-            _castTimer = 0f;
-            if (context != null)
-            {
-                context.EntityController?.StopMove();
-                context.EntityController?.UseSkill(skillIndex);
-                context.StartBossSkillCooldown(skillIndex, skillCooldown);
+            if (context?.EntityInstance == null || context.CurrentTarget == null) return;
 
-                var ws = context.WorldState;
-                ws.SetState(skillReadyKey, false);
-                ws.SetState(AIWorldStateKey.IsCasting, true);
-                context.WorldState = ws;
-            }
+            context.EntityController?.StopMove();
+            context.EntityInstance.CancelQueuedAttack();
+            context.EntityInstance.UseSkill(skillIndex, context.CurrentTarget.Transform.gameObject);
         }
 
         public override ActionStatus OnUpdate(IAIContext context, float deltaTime)
         {
-            if (context == null) return ActionStatus.Failure;
-
-            _castTimer += deltaTime;
-            if (_castTimer >= castDuration)
-            {
-                var ws = context.WorldState;
-                ws.SetState(AIWorldStateKey.IsCasting, false);
-                context.WorldState = ws;
-
-                return ActionStatus.Success;
-            }
-
-            return ActionStatus.Running;
+            if (context?.EntityInstance == null) return ActionStatus.Failure;
+            return IsBusy(context.EntityInstance) ? ActionStatus.Running : ActionStatus.Success;
         }
 
-        public override void Exit(IAIContext context)
+        public override bool BlocksReplan(IAIContext context)
         {
-            base.Exit(context);
-            if (context != null)
-            {
-                var ws = context.WorldState;
-                ws.SetState(AIWorldStateKey.IsCasting, false);
-                context.WorldState = ws;
-            }
+            return context?.EntityInstance != null && IsBusy(context.EntityInstance);
         }
+
+        /// <summary>Đang tụ lực hoặc thu thế. Lúc bay trong cú nhảy, cast đã kết thúc nhưng actor còn bị khóa hành động.</summary>
+        private static bool IsBusy(HeroInstance entity) => entity.IsCasting || !entity.Status.CanAct;
     }
 }

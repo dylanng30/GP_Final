@@ -75,13 +75,33 @@ namespace Game.Combat.Abilities.BasicAttack
         [Tooltip("Số lần trúng trong một clip đánh, mỗi lần ứng với một OnAnimationTransitionEvent. Sát thương tính riêng từng lần")]
         [Min(1)] public int HitsPerAttack = 1;
 
+        [Tooltip("VFX tại nắm đấm hoặc vũ khí cho từng nhịp trúng, lặp lại theo thứ tự. Để trống thì dùng vệt chém theo hệ")]
+        public List<SwingVfx> SwingVfx = new List<SwingVfx>();
+
         [Tooltip("Đứng yên chừng này giây từ lúc ra đòn để không trượt chân khi clip đánh dài. 0 = di chuyển tự do")]
         public float MoveLockDuration = 0f;
+
+        public SwingVfx GetSwingVfx(int hitIndex)
+        {
+            return SwingVfx != null && SwingVfx.Count > 0 ? SwingVfx[hitIndex % SwingVfx.Count] : default;
+        }
 
         public ComboStep GetComboStep(int index)
         {
             return index >= 0 && index < Combo.Count ? Combo[index] : ComboStep.Default;
         }
+    }
+
+    /// <summary>VFX của một nhịp đánh cận chiến, đặt tại một xương (nắm đấm, đầu chùy).</summary>
+    [Serializable]
+    public struct SwingVfx
+    {
+        public GameObject Prefab;
+        [Tooltip("Tên xương để đặt VFX. Trống hoặc không tìm thấy thì đặt trước mặt")]
+        public string AttachPoint;
+        [Tooltip("Dời theo hướng nhìn của người đánh (m)")]
+        public float ForwardOffset;
+        public float Scale;
     }
 
     [Serializable]

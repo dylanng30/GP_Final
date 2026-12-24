@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6dfb4c18915494c82028ee14968f06, type: 3}
+  m_Name: EliteStage1_AnimConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Animation.Hero.HeroAnimationConfig
+  SpeedParam: Speed
+  IsGroundedParam: IsGrounded
+  IsFallingParam: IsFalling
+  ActionSpeedParam: ActionSpeed
+  JumpAnim: Jump
+  LandAnim: Land
+  RollAnim: Roll
+  BasicAttackAnim: Attack
+  DeathAnim: Death
+  SkillAnims:
+  - Skill_0
+  WalkThreshold: 0.1
+  RunThreshold: 0.6
+  SpeedHash: -823668238
+  IsGroundedHash: 507951781
+  IsFallingHash: 268975031
+  ActionSpeedHash: 1673499952
+  JumpHash: 125937960
+  LandHash: 137525990
+  RollHash: -1903714832
+  BasicAttackHash: 1080829965
+  DeathHash: 646380074
+  SkillHashes: 39cd8752i

@@ -108,7 +108,9 @@ namespace Game.Editor.Prototype
                 { "EnemySpawn_AshField_0", ("Monster_Turtle_Fire", Tier.Normal) },
                 { "EnemySpawn_Ruins_0", ("Monster_Turtle_Fire", Tier.Normal) },
                 { "BossSpawn_Stage1", ("Boss_Stage1", Tier.Boss) },
-                { "CombatArea_3_LavaLakeOverlook", ("Boss_Fire", Tier.Boss) },
+                { "CombatArea_7_Jungle_MirrorLake_Elite", ("Elite_Stage1", Tier.Elite) },
+                { "CombatArea_10_Jungle_CanopyHollow_Elite", ("Elite_Stage1", Tier.Elite) },
+                { "CombatArea_3_LavaLakeOverlook", ("Boss_Fire", Tier.Elite) },
                 { "BossSpawn", ("Boss_Stage2", Tier.Boss) },
             };
 

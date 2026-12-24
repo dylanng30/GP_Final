@@ -24,6 +24,5 @@ namespace Game.Gameplay.AI.Core
         void ScanAndValidateTarget(float deltaTime);
         bool TrySetTarget(ITargetable newTarget);
         bool CanCastBossSkill(int skillIndex);
-        void StartBossSkillCooldown(int skillIndex, float cooldownDuration);
     }
 }

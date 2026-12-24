@@ -19,6 +19,16 @@ namespace Game.Combat.Abilities.Effects
         public bool FollowCaster = false;
         [Tooltip("Hạ VFX xuống mặt đất bên dưới vị trí (vòng sóng xung kích, vết cháy)")]
         public bool SnapToGround = false;
+        [Tooltip("Dời theo hướng ra đòn: x sang phải, y lên, z ra trước. Offset ở trên dời theo trục thế giới")]
+        public Vector3 LocalOffset;
+        [Tooltip("Tên xương của người thi triển (nắm đấm, vũ khí). Có thì đặt VFX tại xương thay cho Origin")]
+        public string AttachPoint = "";
+        [Tooltip("Gắn VFX vào xương AttachPoint, LocalOffset khi đó tính theo trục của xương")]
+        public bool FollowAttachPoint = false;
+        [Tooltip("Nhân thêm góc xoay có sẵn của prefab. Bật cho prefab đã xoay sẵn để nằm trên mặt đất")]
+        public bool KeepPrefabRotation = false;
+        [Tooltip("Tắt sớm nếu skill bị ngắt trước khi kích hoạt. Dùng cho VFX tụ lực")]
+        public bool StopWhenInterrupted = false;
 
         private const float GroundProbeUp = 2f;
         private const float GroundProbeDistance = 8f;
@@ -27,15 +37,34 @@ namespace Game.Combat.Abilities.Effects
         {
             if (Prefab == null || context.Caster == null) return;
 
-            Vector3 position = ResolvePosition(context);
+            Transform bone = ResolveBone(context.Caster);
+            if (bone != null && FollowAttachPoint)
+            {
+                Present(VfxSpawner.Spawn(Prefab, bone.TransformPoint(LocalOffset), bone.rotation, bone), context.Caster);
+                return;
+            }
+
+            Quaternion rotation = Quaternion.LookRotation(context.Direction);
+            Vector3 position = (bone != null ? bone.position : ResolvePosition(context)) + rotation * LocalOffset;
             if (SnapToGround) position = FindGround(position);
             position += Offset;
-            Quaternion rotation = Quaternion.LookRotation(context.Direction);
+            if (KeepPrefabRotation) rotation *= Prefab.transform.rotation;
             Transform parent = FollowCaster ? context.Caster.transform : null;
 
-            GameObject vfx = VfxSpawner.Spawn(Prefab, position, rotation, parent);
+            Present(VfxSpawner.Spawn(Prefab, position, rotation, parent), context.Caster);
+        }
+
+        private void Present(GameObject vfx, GameObject caster)
+        {
             vfx.transform.localScale *= Scale;
+            if (StopWhenInterrupted) vfx.AddComponent<InterruptibleVfx>().Bind(caster);
             Object.Destroy(vfx, Lifetime);
+        }
+
+        private Transform ResolveBone(GameObject caster)
+        {
+            if (string.IsNullOrEmpty(AttachPoint)) return null;
+            return caster.TryGetComponent(out Game.Gameplay.Entities.HeroInstance actor) ? actor.GetBone(AttachPoint) : null;
         }
 
         /// <summary>Điểm mặt đất gần nhất bên dưới, bỏ qua collider của nhân vật.</summary>

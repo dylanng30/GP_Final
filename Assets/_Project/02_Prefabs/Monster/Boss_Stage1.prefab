@@ -127,7 +127,8 @@ MonoBehaviour:
   element: 5
   maxEnergyLimit: 0
   basicAttackConfig: {fileID: 11400000, guid: 9dd351b9b4c617c46b4b86536562953a, type: 2}
-  abilities: []
+  abilities:
+  - {fileID: 11400000, guid: cb20ecec04dd16543b3b2025ece99edd, type: 2}
   jumpForce: 8
   dashDistance: 5
   dashDuration: 0.25
@@ -186,6 +187,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5806a5b7f32e7eb4699369ab93d97d68, type: 2}
   - {fileID: 11400000, guid: e7ec0028f3bd1d84e830d374eb70f990, type: 2}
   - {fileID: 11400000, guid: f652e825273979440ba440a58d2c9802, type: 2}
+  - {fileID: 11400000, guid: 2bb63c0973e6030479932f2ac5dcc6d6, type: 2}
   detectionRadius: 16
   spellRange: 8
   meleeRange: 3
@@ -201,6 +203,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5806a5b7f32e7eb4699369ab93d97d68, type: 2}
   - {fileID: 11400000, guid: e7ec0028f3bd1d84e830d374eb70f990, type: 2}
   - {fileID: 11400000, guid: f652e825273979440ba440a58d2c9802, type: 2}
+  - {fileID: 11400000, guid: 2bb63c0973e6030479932f2ac5dcc6d6, type: 2}
   phase2HealthThreshold: 0.5
 --- !u!1 &8631736833010403736
 GameObject:

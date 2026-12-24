@@ -30,6 +30,7 @@ namespace Game.Editor.Combat
 
         private sealed class AbilitySpec
         {
+            public string Folder = KitFolder;
             public string AssetName;
             public string DisplayName;
             public string Description;
@@ -382,7 +383,7 @@ namespace Game.Editor.Combat
 
         private static AbilitySO CreateAbility(AbilitySpec spec)
         {
-            var ability = GetOrCreate<AbilitySO>($"{KitFolder}/{spec.AssetName}.asset");
+            var ability = GetOrCreate<AbilitySO>($"{spec.Folder}/{spec.AssetName}.asset");
 
             ability.AbilityID = spec.AssetName;
             ability.AbilityName = spec.DisplayName;

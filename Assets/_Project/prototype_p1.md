@@ -39,8 +39,8 @@ Model `ScaleRef_Character (delete me)` ở điểm spawn bị xóa vì đội xu
 | `EnemySpawn_AshField_*` | Hỏa. Marker `_0` là rùa |
 | `EnemySpawn_Ruins_*` | Thổ. Marker `_0` là rùa Hỏa |
 | `CombatArea_2_CrystalHollow_Elite` | Kim, tinh anh |
-| `CombatArea_7_Jungle_MirrorLake_Elite` | Thủy, tinh anh |
-| `CombatArea_10_Jungle_CanopyHollow_Elite` | Mộc, tinh anh |
+| `CombatArea_7_Jungle_MirrorLake_Elite` | `Elite_Stage1`, Mộc |
+| `CombatArea_10_Jungle_CanopyHollow_Elite` | `Elite_Stage1`, Mộc |
 | `BossSpawn_Stage1` (Heart of the Grove) | `Boss_Stage1`, Thổ |
 | `BossSpawn` (Altar of Embers) | `Boss_Stage2`, Hỏa |
 | `CombatArea_3_LavaLakeOverlook` | `Boss_Fire`, Hỏa |
@@ -51,7 +51,7 @@ Model `ScaleRef_Character (delete me)` ở điểm spawn bị xóa vì đội xu
 | Tinh anh | 1.5 | x3 | x1.4 | x1.3, x1.4 | 30 giây |
 | Boss | 2.5 | x10 | x1.8 | x1.8, x2 | Không |
 
-Bảng bậc chỉ áp cho crab. Rùa và 3 boss dùng prefab riêng theo `PrefabByMarker`, chỉ số nằm sẵn trong prefab.
+Bảng bậc chỉ áp cho crab. Rùa, goblin và 3 boss dùng prefab riêng theo `PrefabByMarker`, chỉ số nằm sẵn trong prefab.
 
 Đổi hệ, hệ số, prefab hoặc thêm loại marker trong `Editor/Prototype/ElementiaPrototypeTools.cs` rồi chạy `Tools/Elementia/Rebuild Enemies` (chỉ dựng lại quái) hoặc Setup Prototype.
 
@@ -62,16 +62,31 @@ Prefab ở `02_Prefabs/Monster`, Animator và AnimConfig ở `Game/Features/Mons
 | Prefab | Hệ | Máu | Công | Thủ | Tốc độ | Cao | Đòn đánh |
 |---|---|---|---|---|---|---|---|
 | `Monster_Turtle_Fire` | Hỏa | 2200 | 90 | 70 | 2.2 | 1.3 m | Luân phiên Attack1 (x1) và Attack2 (x1.4) |
+| `Elite_Stage1` | Mộc | 6000 | 115 | 45 | 3.8 | 2.8 m | 1 nhịp x1.1 |
 | `Boss_Stage1` | Thổ | 16000 | 140 | 60 | 3.2 | 3.7 m | 2 nhịp mỗi lần vung, mỗi nhịp x0.6 |
 | `Boss_Stage2` | Hỏa | 22000 | 180 | 60 | 3.4 | 4.1 m | 2 nhịp, mỗi nhịp x0.6 |
 | `Boss_Fire` | Hỏa | 13000 | 160 | 45 | 3.2 | 4.3 m, lơ lửng | 2 nhịp, mỗi nhịp x0.6 |
 
 - Số nhịp trúng là `HitsPerAttack` trong BasicAttackSO, mỗi nhịp cần một event `OnAnimationTransitionEvent` trên clip. `MoveLockDuration` giữ quái đứng yên khi đánh.
 - Controller có parameter `AttackIndex` thì chọn clip đánh theo nhịp combo (rùa đang dùng).
-- Boss dùng `BossBotController`. Pha 2 (dưới 50% máu) hiện chép y hệt pha 1, để trống thì boss đứng im.
+- Boss dùng `BossBotController`. Pha 2 (dưới 50% máu) hiện chép y hệt pha 1, kể cả skill. Để trống thì boss đứng im.
 - Boss dùng FBX trong `02_Art/3D/Monsters/Boss` (nhánh HairFire), có clip `Die` nối vào state Death. `deathClipDuration` trong MonsterInstance là độ dài clip, 0 thì lật model bằng code. `Boss_Fire` bay cao 0.8 m nên `flipLift` = -0.8 để xác rơi chạm đất.
-- `S1_Elite/Elite_S1.fbx` (Orc, đủ 5 clip) chưa có prefab.
-- Clip `Skill1` của 3 boss đã import, chưa nối vào Animator và chưa có skill.
+
+### Skill của quái
+
+Theo tài liệu DATN, mỗi con một đòn thường và một skill. Tài liệu không ghi số nên các số dưới đây là tạm chọn.
+
+| Prefab | Skill | Vùng đánh | Sát thương | Tụ lực tới lúc trúng | Hồi chiêu |
+|---|---|---|---|---|---|
+| `Elite_Stage1` | Đâm Chùy Mạnh | Dải thẳng 5.2 x 2 m | Công x2 | 1.1 giây | 7 giây |
+| `Boss_Fire` | Song Quyền | Quạt 110 độ, 5.5 m | Công x2.1 | 1.7 giây | 9 giây |
+| `Boss_Stage1` | Song Kiếm Trảm | Tròn 4.2 m tại điểm đáp | Công x2.2 | 1.2 giây | 8 giây |
+| `Boss_Stage2` | Nhảy Đấm Đất | Tròn 5.2 m tại điểm đáp | Công x2.4 | 1.4 giây | 10 giây |
+
+- Thông số, VFX, animator dựng bằng `Editor/CombatContentBuilder.Monsters.cs`, menu `Tools/Combat/Build Monster Kits`. Chạy lại sẽ ghi đè asset skill, đòn thường và prefab VFX, nên sửa số lâu dài thì sửa trong file này. Prefab `Elite_Stage1` chỉ tạo khi chưa có.
+- Khoảng cách AI tung skill nằm ở `Action_Skill_*` trong `AI/_Actions`. Action phải có trong cả `availableActions` lẫn `phase2AvailableActions` của boss.
+- Skill nhảy chốt điểm đáp ngay khi bắt đầu tụ lực (`LockLandingAtCast`), chạy ra khỏi vòng đỏ là né được.
+- VFX tụ lực và vùng cảnh báo tự tắt khi quái chết hoặc bị khống chế giữa lúc tụ lực.
 
 ## Cỏ cây và static batching
 
@@ -150,7 +165,7 @@ Thêm dạng biến hình cho hero khác: thêm model con (tắt sẵn, có Anim
 
 ## Chưa có
 
-- Boss chưa có skill hay pha đánh riêng.
+- Boss chưa có pha đánh riêng: pha 2 dùng cùng đòn với pha 1.
 - Lava, nước, đầm lầy chưa gây sát thương hay làm chậm.
 - Rương (`TreasureChest_*`) và bảng nhiệm vụ chỉ là mô hình.
 - Chưa có NavMesh. Quái và đồng đội đi thẳng theo hướng tới mục tiêu nên có thể kẹt sau cây, nhà, đá.

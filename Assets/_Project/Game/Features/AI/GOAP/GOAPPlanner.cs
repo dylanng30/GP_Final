@@ -107,13 +107,18 @@ namespace Game.Gameplay.AI.GOAP
 
                     float newCost = currentNode.CostSoFar + action.CalculateDynamicCost(context);
                     
-                    // Kiểm tra xem trạng thái nextState đã có trong OpenSet với chi phí thấp hơn chưa
+                    // Trạng thái nextState đã có trong OpenSet thì chỉ giữ đường đi rẻ hơn,
+                    // không phụ thuộc thứ tự action trong danh sách.
                     bool inOpenSet = false;
                     for (int j = 0; j < _openSet.Count; j++)
                     {
                         if (_openSet[j].State == nextState)
                         {
                             inOpenSet = true;
+                            if (newCost < _openSet[j].CostSoFar)
+                            {
+                                _openSet[j].Initialize(currentNode, newCost, CalculateHeuristic(nextState, desiredState), nextState, action);
+                            }
                             break;
                         }
                     }

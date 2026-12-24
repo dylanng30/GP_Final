@@ -77,6 +77,7 @@ namespace Game.Gameplay.Entities
         public GameElement Element => element;
         public bool IsDead => Health.IsDead;
         public bool IsCasting => _abilityRunner.IsCasting;
+        public bool IsBasicAttacking => _basicAttack.IsAttacking;
         public bool IsInvulnerable =>
             _motor.IsInvincible || (Stats != null && Stats.GetStatValue(StatType.DamageImmunity) > 0f);
 
@@ -354,6 +355,9 @@ namespace Game.Gameplay.Entities
         {
             if (Status.CanAct) _basicAttack.Attack(target ?? ResolveCurrentTarget());
         }
+
+        /// <summary>Bỏ cú đánh thường đang xếp hàng chờ, để nó không chen vào giữa skill sắp ra.</summary>
+        public void CancelQueuedAttack() => _basicAttack.CancelQueuedAttack();
 
         private ITargetable ResolveCurrentTarget()
         {

@@ -16,7 +16,7 @@ namespace Game.Combat.Abilities.Effects
     /// Trong lúc bay, người thi triển không di chuyển hay hành động được và motor ngừng cộng trọng lực.
     /// </summary>
     [Serializable]
-    public class LeapSlamEffect : IAbilityEffect
+    public class LeapSlamEffect : IAbilityEffect, IAimLockingEffect
     {
         private const float GroundProbeHeight = 4f;
         private const float GroundProbeDepth = 8f;
@@ -26,6 +26,8 @@ namespace Game.Combat.Abilities.Effects
         public float MaxDistance = 6f;
         [Tooltip("Dừng cách mục tiêu (khi có mục tiêu) một đoạn để không đáp trùng lên nó")]
         public float StopShortOfTarget = 1f;
+        [Tooltip("Chốt điểm đáp ngay khi bắt đầu cast thay vì bám theo mục tiêu tới lúc cất nhảy. Dùng cho quái để vòng cảnh báo khớp chỗ đáp và né được")]
+        public bool LockLandingAtCast = false;
         public float LeapDuration = 0.6f;
         [Tooltip("Độ cao đỉnh quỹ đạo, cộng thêm vào cú bật có sẵn trong animation")]
         public float LeapHeight = 1.5f;
@@ -41,6 +43,15 @@ namespace Game.Combat.Abilities.Effects
 
         [SerializeReference] public List<IAbilityEffect> TakeoffEffects = new List<IAbilityEffect>();
         [SerializeReference] public List<IAbilityEffect> LandingEffects = new List<IAbilityEffect>();
+
+        public bool TryLockAimPoint(in AbilityContext context, out Vector3 point)
+        {
+            point = context.Point;
+            if (!LockLandingAtCast || context.Caster == null) return false;
+
+            point = ResolveLanding(context, context.Caster.transform.position, GetBodyRadius(context.Caster));
+            return true;
+        }
 
         public void Execute(in AbilityContext context)
         {
@@ -67,8 +78,7 @@ namespace Game.Combat.Abilities.Effects
             hero?.SetScriptedMotion(true);
 
             Vector3 start = casterTransform.position;
-            float bodyRadius = controller != null ? controller.radius : 0.5f;
-            Vector3 landing = ResolveLanding(context, start, bodyRadius);
+            Vector3 landing = LockLandingAtCast ? context.Point : ResolveLanding(context, start, GetBodyRadius(caster));
             Vector3 flat = landing - start;
             flat.y = 0f;
             if (flat.sqrMagnitude > 0.001f) casterTransform.rotation = Quaternion.LookRotation(flat);
@@ -96,12 +106,21 @@ namespace Game.Combat.Abilities.Effects
             if (controllerWasEnabled) controller.enabled = true;
             hero?.SetScriptedMotion(false);
 
+            // Chết giữa không trung (đốt, độc): xác rơi xuống nhưng không ra đòn.
             Vector3 impact = casterTransform.position;
-            Run(LandingEffects, context.WithHit(null, impact));
-            PlayLandingFeedback(caster, impact);
+            if (targetable == null || !targetable.IsDead)
+            {
+                Run(LandingEffects, context.WithHit(null, impact));
+                PlayLandingFeedback(caster, impact);
+            }
 
             if (RecoveryLock > 0f) yield return new WaitForSeconds(RecoveryLock);
             if (controlLock != null) targetable?.Status.RemoveLock(controlLock);
+        }
+
+        private static float GetBodyRadius(GameObject caster)
+        {
+            return caster.TryGetComponent(out CharacterController controller) ? controller.radius : 0.5f;
         }
 
         /// <summary>

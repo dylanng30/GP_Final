@@ -1,4 +1,5 @@
 using Dylanng;
+using Game.Combat.Abilities.Effects;
 using Game.Combat.Abilities.Events;
 using Game.Animation.Hero;
 using Game.Combat;
@@ -11,7 +12,7 @@ namespace Game.Combat.Abilities.States
     {
         private readonly MonoBehaviourBase _caster;
         private readonly AbilitySO _ability;
-        private readonly AbilityContext _context;
+        private AbilityContext _context;
 
         private float _timer;
         private bool _hasTriggeredEffects;
@@ -31,16 +32,43 @@ namespace Game.Combat.Abilities.States
         public override void Enter()
         {
             base.Enter();
+            LockAimPoint();
             PlayAnimation();
             ApplyAnimationSpeed();
             EventBus.Publish(new AbilityCastStartedEvent(_caster.gameObject, _ability));
+            _ability.ExecuteCastEffects(_context);
             PublishTelegraph();
+        }
+
+        /// <summary>Effect chốt sẵn chỗ đòn rơi xuống (điểm đáp của cú nhảy) thì cả skill dùng điểm đó, để vùng cảnh báo khớp vùng đánh.</summary>
+        private void LockAimPoint()
+        {
+            if (_ability.Effects == null) return;
+
+            foreach (IAbilityEffect effect in _ability.Effects)
+            {
+                if (effect is IAimLockingEffect locking && locking.TryLockAimPoint(_context, out Vector3 point))
+                {
+                    _context = _context.WithHit(_context.Target, point);
+                    return;
+                }
+            }
         }
 
         private void PublishTelegraph()
         {
+            AbilityTelegraph telegraph = _ability.Telegraph;
+            float duration = _ability.TotalCastDuration + telegraph.ImpactDelay;
+            if (duration <= 0f) return;
+
+            if (telegraph.Shape != TelegraphShape.IndicatorCircle)
+            {
+                EventBus.Publish(new AbilityTelegraphEvent(
+                    _caster.gameObject, _ability, _caster.transform.position, telegraph.Length, duration, _context.Direction));
+                return;
+            }
+
             if (_ability.IndicatorType != SkillIndicatorType.AreaTarget || _ability.IndicatorRadius <= 0f) return;
-            if (_ability.TotalCastDuration <= 0f) return;
 
             Vector3 point = _context.Point;
             if (point == Vector3.zero)
@@ -49,7 +77,7 @@ namespace Game.Combat.Abilities.States
             }
 
             EventBus.Publish(new AbilityTelegraphEvent(
-                _caster.gameObject, _ability, point, _ability.IndicatorRadius, _ability.TotalCastDuration));
+                _caster.gameObject, _ability, point, _ability.IndicatorRadius, duration, _context.Direction));
         }
 
         public override void Update()
@@ -61,6 +89,8 @@ namespace Game.Combat.Abilities.States
             if (_timer < _ability.TotalCastDuration) return;
 
             TriggerEffects();
+            if (_timer < _ability.TotalCastDuration + _ability.RecoveryDuration) return;
+
             IsFinished = true;
             RestoreAnimationSpeed();
         }
@@ -80,8 +110,11 @@ namespace Game.Combat.Abilities.States
         /// <summary>Hủy cast. Effect đã kích hoạt thì không hoàn tác.</summary>
         public void Cancel()
         {
+            if (IsFinished) return;
+
             IsFinished = true;
             RestoreAnimationSpeed();
+            if (!_hasTriggeredEffects) EventBus.Publish(new AbilityCastInterruptedEvent(_caster.gameObject, _ability));
         }
 
         /// <summary>Chạy chậm animation trong pha tụ lực để animation event rơi đúng lúc skill bắn ra.</summary>

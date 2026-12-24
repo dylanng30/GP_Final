@@ -35,7 +35,6 @@ namespace Game.Gameplay.AI.Controllers
         private readonly AIBrain _aiBrain = new AIBrain();
         private Vector3 _spawnPosition;
 
-        private readonly Dictionary<int, float> _skillCooldownTimers = new Dictionary<int, float>();
         private readonly List<ITargetable> _scanResults = new List<ITargetable>();
         private float _scanTimer;
         private const float SCAN_INTERVAL = 0.25f;
@@ -180,18 +179,10 @@ namespace Game.Gameplay.AI.Controllers
             return nearest;
         }
 
+        /// <summary>Skill ở slot này đã hồi và người dùng đang rảnh tay. Cooldown lấy từ AbilitySO.</summary>
         public bool CanCastBossSkill(int skillIndex)
         {
-            if (_skillCooldownTimers.TryGetValue(skillIndex, out float expiryTime))
-            {
-                return Time.time >= expiryTime;
-            }
-            return true;
-        }
-
-        public void StartBossSkillCooldown(int skillIndex, float cooldownDuration)
-        {
-            _skillCooldownTimers[skillIndex] = Time.time + cooldownDuration;
+            return _heroInstance != null && _heroInstance.CanUseSkill(skillIndex) && !_heroInstance.IsBasicAttacking;
         }
     }
 }

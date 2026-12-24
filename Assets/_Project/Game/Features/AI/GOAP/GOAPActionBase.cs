@@ -106,6 +106,8 @@ namespace Game.Gameplay.AI.GOAP
             return cost;
         }
 
+        public virtual bool BlocksReplan(IAIContext context) => false;
+
         public virtual void Enter(IAIContext context) { }
         
         public abstract ActionStatus OnUpdate(IAIContext context, float deltaTime);

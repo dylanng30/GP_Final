@@ -15,20 +15,23 @@ MonoBehaviour:
   SpeedParam: Speed
   IsGroundedParam: IsGrounded
   IsFallingParam: IsFalling
+  ActionSpeedParam: ActionSpeed
   JumpAnim: Jump
   LandAnim: Land
   RollAnim: Roll
   BasicAttackAnim: Attack
   DeathAnim: Death
-  SkillAnims: []
+  SkillAnims:
+  - Skill_0
   WalkThreshold: 0.1
   RunThreshold: 0.6
-  SpeedHash: 0
-  IsGroundedHash: 0
-  IsFallingHash: 0
-  JumpHash: 0
-  LandHash: 0
-  RollHash: 0
-  BasicAttackHash: 0
-  DeathHash: 0
-  SkillHashes: 
+  SpeedHash: -823668238
+  IsGroundedHash: 507951781
+  IsFallingHash: 268975031
+  ActionSpeedHash: 1673499952
+  JumpHash: 125937960
+  LandHash: 137525990
+  RollHash: -1903714832
+  BasicAttackHash: 1080829965
+  DeathHash: 646380074
+  SkillHashes: 39cd8752i

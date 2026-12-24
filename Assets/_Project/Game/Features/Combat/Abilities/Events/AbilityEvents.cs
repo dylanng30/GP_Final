@@ -70,13 +70,30 @@ namespace Game.Combat.Abilities.Events
         public float Radius;
         public float Duration;
 
-        public AbilityTelegraphEvent(GameObject caster, AbilitySO ability, Vector3 point, float radius, float duration)
+        /// <summary>Hướng ra đòn, chỉ dùng cho vùng hình quạt và đường thẳng.</summary>
+        public Vector3 Direction;
+
+        public AbilityTelegraphEvent(GameObject caster, AbilitySO ability, Vector3 point, float radius, float duration, Vector3 direction)
         {
             Caster = caster;
             Ability = ability;
             Point = point;
             Radius = radius;
             Duration = duration;
+            Direction = direction;
+        }
+    }
+
+    /// <summary>Skill bị ngắt (khống chế, chết) trước khi kịp kích hoạt.</summary>
+    public struct AbilityCastInterruptedEvent : IEvent
+    {
+        public GameObject Caster;
+        public AbilitySO Ability;
+
+        public AbilityCastInterruptedEvent(GameObject caster, AbilitySO ability)
+        {
+            Caster = caster;
+            Ability = ability;
         }
     }
 
@@ -113,12 +130,17 @@ namespace Game.Combat.Abilities.Events
         public Game.Combat.Abilities.BasicAttack.ComboStep Step;
         public bool HasHit;
 
-        public MeleeSwingEvent(GameObject attacker, GameElement element, Game.Combat.Abilities.BasicAttack.ComboStep step, bool hasHit)
+        /// <summary>VFX riêng của đòn này tại nắm đấm hoặc vũ khí. Prefab null thì dùng vệt chém theo hệ.</summary>
+        public Game.Combat.Abilities.BasicAttack.SwingVfx Vfx;
+
+        public MeleeSwingEvent(GameObject attacker, GameElement element, Game.Combat.Abilities.BasicAttack.ComboStep step, bool hasHit,
+            Game.Combat.Abilities.BasicAttack.SwingVfx vfx = default)
         {
             Attacker = attacker;
             Element = element;
             Step = step;
             HasHit = hasHit;
+            Vfx = vfx;
         }
     }
 

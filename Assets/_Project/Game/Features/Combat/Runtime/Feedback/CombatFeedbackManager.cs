@@ -46,6 +46,7 @@ namespace Game.Combat.Feedback
         private readonly Dictionary<GameObject, Stack<GameObject>> _vfxPool = new Dictionary<GameObject, Stack<GameObject>>();
         private readonly List<ActiveVfx> _activeVfx = new List<ActiveVfx>();
         private readonly Stack<GroundTelegraph> _telegraphPool = new Stack<GroundTelegraph>();
+        private readonly List<GroundTelegraph> _activeTelegraphs = new List<GroundTelegraph>();
         // Actor đã kiểm tra mà không có lưỡi vũ khí, để không phải tìm lại mỗi đòn.
         private readonly HashSet<GameObject> _noWeaponActors = new HashSet<GameObject>();
 
@@ -95,6 +96,7 @@ namespace Game.Combat.Feedback
             EventBus.Subscribe<HeroDashedEvent>(OnHeroDashed);
             EventBus.Subscribe<HeroLandedEvent>(OnHeroLanded);
             EventBus.Subscribe<AbilityTelegraphEvent>(OnAbilityTelegraph);
+            EventBus.Subscribe<AbilityCastInterruptedEvent>(OnAbilityCastInterrupted);
             EventBus.Subscribe<AbilityExecutedEvent>(OnAbilityExecuted);
             EventBus.Subscribe<MeleeSwingEvent>(OnMeleeSwing);
             EventBus.Subscribe<MeleeAttackStartedEvent>(OnMeleeAttackStarted);
@@ -111,6 +113,7 @@ namespace Game.Combat.Feedback
             EventBus.Unsubscribe<HeroDashedEvent>(OnHeroDashed);
             EventBus.Unsubscribe<HeroLandedEvent>(OnHeroLanded);
             EventBus.Unsubscribe<AbilityTelegraphEvent>(OnAbilityTelegraph);
+            EventBus.Unsubscribe<AbilityCastInterruptedEvent>(OnAbilityCastInterrupted);
             EventBus.Unsubscribe<AbilityExecutedEvent>(OnAbilityExecuted);
             EventBus.Unsubscribe<MeleeSwingEvent>(OnMeleeSwing);
             EventBus.Unsubscribe<MeleeAttackStartedEvent>(OnMeleeAttackStarted);
@@ -249,6 +252,12 @@ namespace Game.Combat.Feedback
             CombatFeedbackSO.ElementFeedback entry = _config.Get(evt.Element);
             float range = evt.Step.Range > 0f ? evt.Step.Range : 2.5f;
 
+            if (evt.Vfx.Prefab != null)
+            {
+                PlaySwingVfx(evt);
+                return;
+            }
+
             // Hero có lưỡi vũ khí: vệt sáng đã bám theo kiếm trong animation, không đặt thêm vệt chém cố định.
             if (GetWeaponTrail(evt.Attacker) != null)
             {
@@ -278,6 +287,21 @@ namespace Game.Combat.Feedback
             PlaySound(evt.Step.IsFinisher ? _config.FinisherSwingSoundKey : _config.SwingSoundKey, position);
 
             if (evt.Step.IsFinisher && evt.HasHit) PlayFinisherBurst(evt, entry, range);
+        }
+
+        /// <summary>VFX riêng của đòn đánh (nắm đấm, chùy) đặt tại xương ra đòn, quay theo hướng nhìn.</summary>
+        private void PlaySwingVfx(MeleeSwingEvent evt)
+        {
+            Transform attacker = evt.Attacker.transform;
+            Transform bone = !string.IsNullOrEmpty(evt.Vfx.AttachPoint) && evt.Attacker.TryGetComponent(out HeroInstance actor)
+                ? actor.GetBone(evt.Vfx.AttachPoint)
+                : null;
+
+            Vector3 position = bone != null ? bone.position : attacker.position + Vector3.up;
+            position += attacker.forward * evt.Vfx.ForwardOffset;
+
+            SpawnVfx(evt.Vfx.Prefab, position, attacker.rotation, evt.Vfx.Scale > 0f ? evt.Vfx.Scale : 1f, _config.SlashLifetime + 0.4f);
+            PlaySound(evt.Step.IsFinisher ? _config.FinisherSwingSoundKey : _config.SwingSoundKey, position);
         }
 
         /// <summary>Lửa đầu nòng bám theo súng, âm thanh và giật camera nhẹ cho hero đang điều khiển.</summary>
@@ -414,7 +438,32 @@ namespace Game.Combat.Feedback
             }
 
             GroundTelegraph telegraph = _telegraphPool.Count > 0 ? _telegraphPool.Pop() : GroundTelegraph.Create(_telegraphMaterial, _poolRoot);
-            telegraph.Show(evt.Point, evt.Radius, evt.Duration, color, finished => _telegraphPool.Push(finished));
+            _activeTelegraphs.Add(telegraph);
+
+            AbilityTelegraph shape = evt.Ability != null ? evt.Ability.Telegraph : default;
+            if (shape.Shape == TelegraphShape.IndicatorCircle)
+            {
+                telegraph.Show(evt.Caster, evt.Point, evt.Radius, evt.Duration, color, OnTelegraphFinished);
+            }
+            else
+            {
+                telegraph.ShowFromCaster(evt.Caster, shape, evt.Direction, evt.Duration, color, OnTelegraphFinished);
+            }
+        }
+
+        private void OnTelegraphFinished(GroundTelegraph telegraph)
+        {
+            _activeTelegraphs.Remove(telegraph);
+            _telegraphPool.Push(telegraph);
+        }
+
+        /// <summary>Skill bị ngắt hoặc người thi triển chết: vùng cảnh báo tắt ngay vì đòn không còn rơi xuống.</summary>
+        private void OnAbilityCastInterrupted(AbilityCastInterruptedEvent evt)
+        {
+            foreach (GroundTelegraph telegraph in _activeTelegraphs)
+            {
+                if (telegraph.Caster == evt.Caster) telegraph.Dismiss();
+            }
         }
 
         private void OnAbilityCastStarted(AbilityCastStartedEvent evt)

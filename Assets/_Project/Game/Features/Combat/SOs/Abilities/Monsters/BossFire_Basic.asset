@@ -42,4 +42,13 @@ MonoBehaviour:
     IsFinisher: 0
   ComboResetTime: 0
   HitsPerAttack: 2
+  SwingVfx:
+  - Prefab: {fileID: 131758, guid: 22a3c27ab34258343b98aa08ed0f7835, type: 3}
+    AttachPoint: hand.r
+    ForwardOffset: 0.6
+    Scale: 1.8
+  - Prefab: {fileID: 131758, guid: 22a3c27ab34258343b98aa08ed0f7835, type: 3}
+    AttachPoint: hand.l
+    ForwardOffset: 0.6
+    Scale: 1.8
   MoveLockDuration: 1.85

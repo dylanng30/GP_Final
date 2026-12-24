@@ -40,6 +40,14 @@ MonoBehaviour:
     SlashRoll: 0
     MirrorSlash: 0
     IsFinisher: 0
-  ComboResetTime: 0
+  - DamageMultiplier: 0.6
+    Range: 3.6
+    ArcAngle: 130
+    LungeDistance: 0.6
+    SlashRoll: 40
+    MirrorSlash: 0
+    IsFinisher: 0
+  ComboResetTime: 6
   HitsPerAttack: 2
+  SwingVfx: []
   MoveLockDuration: 1.35
