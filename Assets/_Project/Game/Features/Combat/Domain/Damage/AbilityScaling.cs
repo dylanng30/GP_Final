@@ -26,5 +26,14 @@ namespace Game.Combat.Domain
             float missing = 1f - Math.Min(1f, Math.Max(0f, healthRatio));
             return 1f + Math.Max(0f, maxBonus) * missing;
         }
+
+        /// <summary>Giá trị tăng tuyến tính từ minimum tới maximum theo quãng đường đã đi, ví dụ thời gian trói của sóng gai.</summary>
+        public static float ByDistance(float minimum, float maximum, float travelled, float fullDistance)
+        {
+            if (fullDistance <= 0f) return maximum;
+
+            float t = Math.Min(1f, Math.Max(0f, travelled / fullDistance));
+            return minimum + (maximum - minimum) * t;
+        }
     }
 }

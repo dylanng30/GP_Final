@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityID: Wood_Skill2_Entangle
   AbilityName: "Qu\u1EA5n R\u1EC5"
-  Description: "R\u1EC5 c\xE2y tr\xF3i k\u1EBB \u0111\u1ECBch trong v\xF9ng."
+  Description: "G\u1ECDi n\u0103m v\xF2ng gai l\u0103n v\u1EC1 ph\xEDa tr\u01B0\u1EDBc, c\xE0ng l\xFAc c\xE0ng nhanh. M\u1ED7i v\xF2ng d\u1EEBng \u1EDF k\u1EBB \u0111\u1ECBch \u0111\u1EA7u ti\xEAn ch\u1EA1m ph\u1EA3i, g\xE2y s\xE1t th\u01B0\u01A1ng v\xE0 tr\xF3i 0,75 \u0111\u1EBFn 2,25 gi\xE2y, \u0111i c\xE0ng xa tr\xF3i c\xE0ng l\xE2u. Tr\xFAng k\u1EBB \u0111\u1ECBch gi\xFAp b\u1EA3n th\xE2n t\u0103ng t\u1ED1c ch\u1EA1y trong 2 gi\xE2y, gi\u1EA3m d\u1EA7n."
   Icon: {fileID: 21300000, guid: b75e1b5dc6e0ed0488a5ff617efd991a, type: 3}
   Type: 1
   Element: 3
@@ -27,9 +27,9 @@ MonoBehaviour:
   TotalCastDuration: 0.6
   AnimationSpeed: 1
   LocksMovement: 1
-  Range: 8
-  IndicatorRadius: 3
-  IndicatorType: 2
+  Range: 18
+  IndicatorRadius: 5
+  IndicatorType: 1
   RequiresTarget: 0
   CastVfxPrefab: {fileID: 0}
   CastVfxAttachPoint: 
@@ -39,33 +39,72 @@ MonoBehaviour:
   ExecuteSoundKey: 
   CastAfterimage: 0
   Effects:
-  - rid: 4882419973506465818
-  - rid: 4882419973506465819
+  - rid: 7666493748212924501
+  - rid: 7666493748212924502
   references:
     version: 2
     RefIds:
-    - rid: 4882419973506465818
+    - rid: 7666493748212924501
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 182876, guid: b69cacae8a5b6f24ea06ba15a8bb910e, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0, z: 0}
+        Scale: 0.8
+        Lifetime: 2
+        FollowCaster: 0
+        SnapToGround: 0
+    - rid: 7666493748212924502
+      type: {class: BrambleWaveEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        WavePrefab: {fileID: 1602825718667375828, guid: 1b5479c42c46a1d42b5323a20223ce29, type: 3}
+        Range: 18
+        StartOffset: 1
+        SpeedOverTime:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 2
+            inSlope: 0
+            outSlope: 6.6666665
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1.5
+            value: 12
+            inSlope: 6.6666665
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        Spacing: 2
+        HitRadius: 1
+        RootStatus: {fileID: 11400000, guid: 7d58b6787aed9f64b9ee1e511900ed85, type: 2}
+        MinRootDuration: 0.75
+        MaxRootDuration: 2.25
+        HitEffects:
+        - rid: 7666493748212924503
+        - rid: 7666493748212924504
+        FirstHitCasterEffects:
+        - rid: 7666493748212924505
+    - rid: 7666493748212924503
       type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Prefab: {fileID: 161470, guid: ef2fdb9a8a7d35c448dae6d056e9b1e7, type: 3}
         Origin: 1
         Offset: {x: 0, y: 0, z: 0}
-        Scale: 1.5
+        Scale: 1
         Lifetime: 2
         FollowCaster: 0
         SnapToGround: 0
-    - rid: 4882419973506465819
-      type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Origin: 1
-        Team: 0
-        Radius: 3
-        ArcAngle: 360
-        IncludeCaster: 1
-        HitEffects:
-        - rid: 4882419973506465820
-        - rid: 4882419973506465821
-    - rid: 4882419973506465820
+    - rid: 7666493748212924504
       type: {class: DamageEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Element: 0
@@ -75,9 +114,9 @@ MonoBehaviour:
         FalloffRadius: 3
         MinDamagePercent: 0.3
         MissingHealthBonus: 0
-    - rid: 4882419973506465821
+    - rid: 7666493748212924505
       type: {class: ApplyStatusEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
-        Status: {fileID: 11400000, guid: 7d58b6787aed9f64b9ee1e511900ed85, type: 2}
+        Status: {fileID: 11400000, guid: 6b6e40ea9b2597640899c68db947b010, type: 2}
         Chance: 1
-        ApplyToCaster: 0
+        ApplyToCaster: 1

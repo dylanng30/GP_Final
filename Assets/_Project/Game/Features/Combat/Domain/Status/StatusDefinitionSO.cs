@@ -23,6 +23,8 @@ namespace Game.Combat.Domain
         [Header("--- EFFECTS ---")]
         public ControlFlags ControlFlags;
         public List<StatBuff> StatBuffs = new List<StatBuff>();
+        [Tooltip("StatBuffs yếu dần về 0 theo thời gian còn lại, ví dụ tăng tốc chạy rồi giảm dần")]
+        public bool StatBuffsFade;
 
         [Tooltip("Hệ số sát thương khi người mang trạng thái gây sát thương theo hệ chỉ định")]
         public List<ElementDamageModifier> OutgoingDamageModifiers = new List<ElementDamageModifier>();

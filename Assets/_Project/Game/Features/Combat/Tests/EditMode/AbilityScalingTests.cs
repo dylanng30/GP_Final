@@ -6,6 +6,15 @@ namespace Game.Combat.Domain.Tests
     {
         private const float Tolerance = 0.0001f;
 
+        [TestCase(0f, 0.75f)]
+        [TestCase(9f, 1.5f)]
+        [TestCase(18f, 2.25f)]
+        [TestCase(40f, 2.25f)]
+        public void ByDistance_GrowsLinearlyAndClamps(float travelled, float expected)
+        {
+            Assert.AreEqual(expected, AbilityScaling.ByDistance(0.75f, 2.25f, travelled, 18f), Tolerance);
+        }
+
         [Test]
         public void ChainPotency_FirstHit_IsFull()
         {

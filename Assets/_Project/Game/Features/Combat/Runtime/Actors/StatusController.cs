@@ -15,6 +15,8 @@ namespace Game.Combat
     {
         private readonly ITargetable _owner;
         private readonly Dictionary<StatusInstance, GameObject> _vfxInstances = new Dictionary<StatusInstance, GameObject>();
+        private readonly Dictionary<StatusInstance, float> _fadingBuffs = new Dictionary<StatusInstance, float>();
+        private readonly List<StatusInstance> _staleBuffs = new List<StatusInstance>();
         private Vector3? _targetScale;
 
         public StatusSet Set { get; } = new StatusSet();
@@ -38,7 +40,24 @@ namespace Game.Combat
             Set.Ticked += OnTicked;
         }
 
-        public void Tick(float deltaTime) => Set.Tick(deltaTime);
+        public void Tick(float deltaTime)
+        {
+            Set.Tick(deltaTime);
+            RefreshFadingBuffs();
+        }
+
+        /// <summary>Tính lại chỉ số của các buff giảm dần khi chúng sang nấc mới.</summary>
+        private void RefreshFadingBuffs()
+        {
+            if (_fadingBuffs.Count == 0) return;
+
+            _staleBuffs.Clear();
+            foreach (KeyValuePair<StatusInstance, float> buff in _fadingBuffs)
+            {
+                if (!Mathf.Approximately(buff.Key.BuffStrength, buff.Value)) _staleBuffs.Add(buff.Key);
+            }
+            foreach (StatusInstance instance in _staleBuffs) OnStacksChanged(instance);
+        }
 
         public object AddLock(ControlFlags flags) => Set.AddLock(flags);
 
@@ -53,6 +72,7 @@ namespace Game.Combat
 
         private void OnRemoved(StatusInstance instance)
         {
+            _fadingBuffs.Remove(instance);
             _owner.Stats?.RemoveAllModifiersFromSource(instance);
             ApplyScale(1f / instance.Definition.ScaleMultiplier, instance.Definition.ScaleTweenDuration);
 
@@ -87,10 +107,13 @@ namespace Game.Combat
         {
             if (_owner.Stats == null) return;
 
+            float strength = instance.BuffStrength;
+            if (instance.Definition.StatBuffsFade) _fadingBuffs[instance] = strength;
+
             foreach (StatBuff buff in instance.Definition.StatBuffs)
             {
                 var modifier = new Game.Combat.Stats.StatModifier(
-                    buff.Value * instance.Stacks, buff.ModifierType, instance);
+                    buff.Value * instance.Stacks * strength, buff.ModifierType, instance);
                 _owner.Stats.AddModifier(buff.StatType, modifier);
             }
         }

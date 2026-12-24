@@ -9,9 +9,27 @@ namespace Game.Combat.Domain
         public StatusDefinitionSO Definition { get; }
         public object Source { get; internal set; }
         public float Remaining { get; internal set; }
+        public float TotalDuration { get; internal set; }
         public int Stacks { get; internal set; } = 1;
         public float TickPower { get; internal set; }
         internal float TickTimer;
+
+        private const int FadeSteps = 10;
+
+        /// <summary>
+        /// Hệ số của StatBuffs: luôn là 1, trừ khi trạng thái có StatBuffsFade thì giảm dần về 0 theo từng nấc.
+        /// Chia nấc để không phải tính lại chỉ số mỗi frame.
+        /// </summary>
+        public float BuffStrength
+        {
+            get
+            {
+                if (!Definition.StatBuffsFade || TotalDuration <= 0f) return 1f;
+
+                float ratio = Math.Min(1f, Math.Max(0f, Remaining / TotalDuration));
+                return (float)Math.Ceiling(ratio * FadeSteps) / FadeSteps;
+            }
+        }
 
         internal StatusInstance(StatusDefinitionSO definition)
         {
@@ -52,6 +70,7 @@ namespace Game.Combat.Domain
             }
 
             existing.Remaining = Math.Max(existing.Remaining, duration);
+            existing.TotalDuration = existing.Remaining;
             existing.TickPower = tickPower;
             existing.Source = source;
             return existing;
@@ -144,6 +163,7 @@ namespace Game.Combat.Domain
             var instance = new StatusInstance(definition)
             {
                 Remaining = duration,
+                TotalDuration = duration,
                 TickPower = tickPower,
                 Source = source,
                 TickTimer = definition.TickInterval

@@ -39,6 +39,25 @@ namespace Game.Combat.Domain.Tests
         }
 
         [Test]
+        public void BuffStrength_FadesOnlyWhenEnabled()
+        {
+            var set = new StatusSet();
+            StatusDefinitionSO fading = CreateStatus();
+            fading.StatBuffsFade = true;
+
+            StatusInstance steadyInstance = set.Apply(CreateStatus(), 2f, 0f, null);
+            StatusInstance fadingInstance = set.Apply(fading, 2f, 0f, null);
+            Assert.That(fadingInstance.BuffStrength, Is.EqualTo(1f).Within(Tolerance));
+
+            set.Tick(1f);
+            Assert.That(steadyInstance.BuffStrength, Is.EqualTo(1f).Within(Tolerance));
+            Assert.That(fadingInstance.BuffStrength, Is.EqualTo(0.5f).Within(Tolerance));
+
+            set.Tick(1f);
+            Assert.That(fadingInstance.BuffStrength, Is.EqualTo(0f).Within(Tolerance));
+        }
+
+        [Test]
         public void Status_ExpiresAfterDuration()
         {
             var set = new StatusSet();

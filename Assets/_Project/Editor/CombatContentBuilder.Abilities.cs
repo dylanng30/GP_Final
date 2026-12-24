@@ -154,22 +154,7 @@ namespace Game.Editor.Combat
                 }
             });
 
-            AbilitySO skill2 = CreateAbility(new AbilitySpec
-            {
-                AssetName = "Wood_Skill2_Entangle",
-                DisplayName = "Quấn Rễ",
-                Description = "Rễ cây trói kẻ địch trong vùng.",
-                Element = GameElement.Wood,
-                Cooldown = 10f,
-                Range = 8f,
-                Radius = 3f,
-                Trigger = SkillTrigger2,
-                Effects = new List<IAbilityEffect>
-                {
-                    Vfx("MagicPillarBlastGreen", EffectOrigin.Point, 1.5f, 2f),
-                    Area(EffectOrigin.Point, 3f, Damage(40f, 0.8f), Status(statuses.Root))
-                }
-            });
+            AbilitySO skill2 = BuildWoodSkill2(statuses.Root);
 
             AbilitySO ultimate = CreateAbility(new AbilitySpec
             {

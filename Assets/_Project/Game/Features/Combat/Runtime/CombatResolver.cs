@@ -91,8 +91,11 @@ namespace Game.Combat
             return healed;
         }
 
-        /// <summary>Áp trạng thái lên mục tiêu, kích hoạt tương khắc nếu có.</summary>
-        public bool ApplyStatus(GameObject source, GameObject target, StatusDefinitionSO status)
+        /// <summary>
+        /// Áp trạng thái lên mục tiêu, kích hoạt tương khắc nếu có.
+        /// baseDuration thay cho thời gian trong asset khi skill tự tính thời gian, ví dụ trói theo quãng đường.
+        /// </summary>
+        public bool ApplyStatus(GameObject source, GameObject target, StatusDefinitionSO status, float? baseDuration = null)
         {
             if (!TryGetLivingTarget(target, out ITargetable targetable) || targetable.IsInvulnerable) return false;
 
@@ -101,7 +104,7 @@ namespace Game.Combat
             StatController sourceStats = GetStats(source);
             float attack = sourceStats != null ? sourceStats.ATK : 0f;
 
-            float duration = status.Duration;
+            float duration = baseDuration ?? status.Duration;
             if (status.IsControl && sourceStats != null)
             {
                 duration *= 1f + sourceStats.GetStatValue(StatType.ControlDurationBonus);
