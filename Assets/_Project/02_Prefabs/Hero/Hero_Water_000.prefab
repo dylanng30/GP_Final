@@ -421,10 +421,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4085550019967420182, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: aef690bf23b82904582aaefc09c94661, type: 2}
     - target: {fileID: 919132149155446097, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
       propertyPath: m_Name
       value: 0313_Water_Rig_Anim
       objectReference: {fileID: 0}
+    - target: {fileID: 3727956284482021115, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: aef690bf23b82904582aaefc09c94661, type: 2}
     - target: {fileID: 5866666021909216657, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
       propertyPath: m_Controller
       value: 

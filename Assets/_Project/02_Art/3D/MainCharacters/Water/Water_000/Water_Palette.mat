@@ -13,10 +13,12 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - ANIME_SOFT
+  - BASE_CONTRAST
   - BASE_SATURATION
   - FOG
   - MATCAP_PERSPECTIVE
   - OUTLINE_PASS_DISABLED
+  - RIM
   - _DETAILBLEND_MULTIPLY
   - _DETAILUV_UV1
   - _HEIGHTCOLORSBLEND_ALPHA_BLEND
@@ -177,13 +179,13 @@ Material:
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BlendOp: 0
-    - _Brightness: 1.4
+    - _Brightness: 1.8
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeStart: 0
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _Contrast: 1
+    - _Contrast: 1.28
     - _Cull: 2
     - _Cutoff: 0.5
     - _Cutout: 0
@@ -274,12 +276,12 @@ Material:
     - _ReflectionAmount: 1
     - _ReflectionRim: 0
     - _ReflectionSpecular: 0
-    - _Rim: 0
+    - _Rim: 1
     - _RimAmount: 1
     - _RimBlend: 1
     - _RimContrast: 5
     - _RimInverse: 0
-    - _Saturation: 1.5
+    - _Saturation: 1.506
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _ShadowOverlayAnimation: 0
@@ -347,7 +349,7 @@ Material:
     - _MatCapRot: {r: 0, g: 0, b: 0, a: 0}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _RimColor: {r: 1, g: 1, b: 1, a: 1}
+    - _RimColor: {r: 0.28408688, g: 0.4528302, b: 0.42119083, a: 1}
     - _RimDirection: {r: 0, g: 0, b: 0, a: 0}
     - _ShadowColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}

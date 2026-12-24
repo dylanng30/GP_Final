@@ -21,6 +21,12 @@ namespace Game.Monster
         // Clip chết của boss ngã xong ở khoảng 75%, phần còn lại nằm yên.
         private const float DeathFallPortion = 0.75f;
 
+        // Xác rơi: dò đất từ trên thân xuống.
+        private const float CorpseGravity = 20f;
+        private const float GroundProbeHeight = 1f;
+        private const float GroundProbeDistance = 30f;
+        private static readonly RaycastHit[] GroundHits = new RaycastHit[8];
+
         [Tooltip("Tên hiện trên thanh máu mục tiêu")]
         [SerializeField] private string displayName;
 
@@ -55,6 +61,8 @@ namespace Game.Monster
 
         private HeroInstance _actor;
         private EnemyBotController _bot;
+        private CharacterController _body;
+        private float _corpseFallSpeed;
         private Vector3 _spawnPosition;
         private Quaternion _spawnRotation;
         private Vector3 _visualPosition;
@@ -73,6 +81,7 @@ namespace Game.Monster
         {
             _actor = GetComponent<HeroInstance>();
             _bot = GetComponent<EnemyBotController>();
+            _body = GetComponent<CharacterController>();
             _spawnPosition = transform.position;
             _spawnRotation = transform.rotation;
 
@@ -120,7 +129,13 @@ namespace Game.Monster
 
         private void Update()
         {
-            if (!healOnReturn || _bot == null || _actor.IsDead) return;
+            if (_actor.IsDead)
+            {
+                UpdateCorpse();
+                return;
+            }
+
+            if (!healOnReturn || _bot == null) return;
 
             if (_bot.CurrentTarget != null)
             {
@@ -137,8 +152,56 @@ namespace Game.Monster
             }
         }
 
+        /// <summary>
+        /// Xác không chặn đường: tắt collider suốt lúc chết. Kiểm tra mỗi frame vì cú nhảy của boss tự bật lại
+        /// CharacterController khi đáp. Collider tắt thì motor ngừng kéo xuống, nên xác đang ở trên không tự rơi ở đây.
+        /// </summary>
+        private void UpdateCorpse()
+        {
+            if (_body == null) return;
+            if (_body.enabled) _body.enabled = false;
+
+            Vector3 position = transform.position;
+            if (!TryFindGround(position, out float ground)) return;
+
+            float restHeight = ground + _body.skinWidth;
+            if (position.y <= restHeight)
+            {
+                _corpseFallSpeed = 0f;
+                if (position.y >= ground) return;
+
+                position.y = ground;
+            }
+            else
+            {
+                _corpseFallSpeed += CorpseGravity * Time.deltaTime;
+                position.y = Mathf.Max(restHeight, position.y - _corpseFallSpeed * Time.deltaTime);
+            }
+            transform.position = position;
+        }
+
+        /// <summary>Mặt đất gần nhất bên dưới, bỏ qua mọi nhân vật.</summary>
+        private static bool TryFindGround(Vector3 position, out float height)
+        {
+            height = 0f;
+            int count = Physics.RaycastNonAlloc(position + Vector3.up * GroundProbeHeight, Vector3.down, GroundHits,
+                GroundProbeDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+
+            float nearest = float.MaxValue;
+            for (int i = 0; i < count; i++)
+            {
+                RaycastHit hit = GroundHits[i];
+                if (hit.distance >= nearest || hit.collider.GetComponentInParent<ITargetable>() != null) continue;
+
+                nearest = hit.distance;
+                height = hit.point.y;
+            }
+            return nearest < float.MaxValue;
+        }
+
         private void OnDied()
         {
+            _corpseFallSpeed = 0f;
             if (_deathRoutine != null) StopCoroutine(_deathRoutine);
             _deathRoutine = StartCoroutine(DeathRoutine());
         }
@@ -193,6 +256,8 @@ namespace Game.Monster
                 visualRoot.localScale = _visualScale * 0.05f;
                 visualRoot.gameObject.SetActive(true);
             }
+
+            if (_body != null) _body.enabled = true;
 
             // Bật lại hình ảnh trước để Animator được rebind khi hồi sinh.
             _actor.Revive(_spawnPosition, _spawnRotation);

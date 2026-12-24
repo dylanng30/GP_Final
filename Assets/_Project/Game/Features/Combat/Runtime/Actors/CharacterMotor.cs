@@ -129,13 +129,19 @@ namespace Game.Combat
 
         private int _scriptedMotionCount;
 
-        /// <summary>Bỏ mọi lượt điều khiển bằng script còn sót, ví dụ hero chết giữa cú nhảy rồi hồi sinh.</summary>
-        public void ClearScriptedMotion() => _scriptedMotionCount = 0;
+        /// <summary>Bỏ mọi chuyển động còn dở (nhảy bằng script, lướt, bị đẩy, đang rơi), ví dụ chết giữa chừng rồi hồi sinh.</summary>
+        public void ClearScriptedMotion()
+        {
+            _scriptedMotionCount = 0;
+            IsDashing = false;
+            _velocityY = 0f;
+        }
 
         public void Tick(float deltaTime, bool canMove)
         {
             if (_invincibleTimer > 0f) _invincibleTimer -= deltaTime;
-            if (_scriptedMotionCount > 0) return;
+            // Controller bị tắt (quái đã chết) thì không di chuyển nữa.
+            if (_scriptedMotionCount > 0 || !_controller.enabled) return;
 
             ApplyGravity(deltaTime);
 
