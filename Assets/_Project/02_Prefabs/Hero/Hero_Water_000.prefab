@@ -425,6 +425,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: 0313_Water_Rig_Anim
       objectReference: {fileID: 0}
+    - target: {fileID: 3727956284482021115, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -8670151273213183110, guid: 96d8e71ee103b2940a7ff46237c57156, type: 3}
+    - target: {fileID: 3727956284482021115, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef4cb16d4eedd724985c83a1f1ad6d5b, type: 2}
     - target: {fileID: 5866666021909216657, guid: bb23a3389d5af7d4b8f36d4c9f7d9973, type: 3}
       propertyPath: m_Controller
       value: 
