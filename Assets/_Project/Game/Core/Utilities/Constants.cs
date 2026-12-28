@@ -4,6 +4,7 @@ namespace Game.Utilities
     {
         // KEYS
         public static string HERO_KEY = "HERO";
+        public static string QUEST_KEY = "QUEST";
         
         public static string HERO_COLLECTION_KEY = "HERO_COLLECTION";
 

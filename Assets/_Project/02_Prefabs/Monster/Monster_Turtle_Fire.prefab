@@ -176,6 +176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Monster.MonsterInstance
   displayName: "R\xF9a H\u1ECFa"
+  enemyId: E_TURTLE
   maxHp: 2200
   attack: 90
   defense: 70
@@ -184,6 +185,7 @@ MonoBehaviour:
   healOnReturn: 1
   returnedDistance: 1.2
   visualRoot: {fileID: 2395148791261139988}
+  deathClipDuration: 0
   flipDuration: 0.35
   deathRotation: {x: 0, y: 0, z: 175}
   flipLift: 1.2

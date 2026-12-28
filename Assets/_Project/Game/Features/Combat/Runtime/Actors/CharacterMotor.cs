@@ -207,6 +207,20 @@ namespace Game.Combat
             return forward * input.y + right * input.x;
         }
 
+        /// <summary>Ngược với ToWorldDirection: input cần đưa vào để hero đi theo một hướng trong thế giới.</summary>
+        public static Vector2 ToViewInput(Vector3 worldDirection)
+        {
+            worldDirection.y = 0f;
+            worldDirection.Normalize();
+
+            Transform view = ResolveViewTransform();
+            if (view == null) return new Vector2(worldDirection.x, worldDirection.z);
+
+            return new Vector2(
+                Vector3.Dot(worldDirection, Flatten(view.right, Vector3.right)),
+                Vector3.Dot(worldDirection, Flatten(view.forward, Vector3.forward)));
+        }
+
         private static Transform ResolveViewTransform()
         {
             if (CameraController.Instance != null) return CameraController.Instance.transform;

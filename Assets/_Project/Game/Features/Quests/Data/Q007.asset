@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: Q007
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: Q007
+  Title: "L\u1EEDa tr\xEAn tuy\u1EBFn \u0111\u01B0\u1EDDng"
+  EnglishTitle: Fire on the Line
+  Category: 0
+  Prerequisites:
+  - Q006
+  StartMode: 1
+  GiverNpcId: 
+  StartLocationIds:
+  - LOC_VOLCANO
+  - LOC_ASHFIELD
+  StartHint: "\u0110i v\xE0o v\xF9ng n\xFAi l\u1EEDa ph\xEDa nam"
+  Objectives:
+  - Description: "T\u1EDBi c\xE1nh \u0111\u1ED3ng tro"
+    Type: 0
+    TargetId: LOC_ASHFIELD
+    LocationId: 
+    Required: 1
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: guest_kael
+    Dialogue:
+    - SpeakerId: G002
+      Text: "\u0110\u1EE9ng l\u1EA1i! \u2026Khoan, kh\xF4ng ph\u1EA3i r\xF9a. Xin l\u1ED7i, t\xF4i b\u1EAFn su\xFDt tr\xFAng m\u1ECDi ng\u01B0\u1EDDi."
+    - SpeakerId: G002
+      Text: "T\xF4i l\xE0 Kael. Cha t\xF4i l\xE0m \u1EDF l\xF2 r\xE8n tr\xEAn kia. Cho t\xF4i \u0111i c\xF9ng nh\xE9."
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 R\xF9a b\u1EB1ng \u0111\xF2n h\u1EC7 Th\u1EE7y ho\u1EB7c Th\u1ED5"
+    Type: 3
+    TargetId: E_TURTLE
+    LocationId: 
+    Required: 5
+    Stage: 1
+    Optional: 0
+    Elements: 0200000005000000i
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "C\xF3 m\u1ED9t li\xEAn k\u1EBFt T\u01B0\u01A1ng Sinh trong \u0111\u1ED9i"
+    Type: 10
+    TargetId: 
+    LocationId: 
+    Required: 1
+    Stage: 2
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "T\u1EDBi hang pha l\xEA"
+    Type: 0
+    TargetId: LOC_CRYSTAL
+    LocationId: 
+    Required: 1
+    Stage: 3
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: 
+  Reward:
+    Exp: 500
+    Gold: 600
+    Items:
+    - ItemId: EQ_ARMOR_UNCOMMON
+      DisplayName: "Gi\xE1p (Uncommon)"
+      Amount: 1
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: LUMI
+    Text: "N\xF3ng qu\xE1! Ti\u1EBFng s\xFAng ph\xE1t ra t\u1EEB c\xE1nh \u0111\u1ED3ng tro ph\xEDa tr\u01B0\u1EDBc, \u0111i th\xF4i."
+  ActiveDialogue: []
+  TurnInDialogue: []

@@ -1,0 +1,16 @@
+{
+    "name": "Game.Quests.Domain",
+    "rootNamespace": "Game.Quests",
+    "references": [
+        "Game.Combat.Domain"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

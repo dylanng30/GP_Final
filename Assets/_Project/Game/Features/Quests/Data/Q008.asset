@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: Q008
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: Q008
+  Title: "Nh\u1EADt k\xFD c\u1EE7a cha"
+  EnglishTitle: A Father's Journal
+  Category: 0
+  Prerequisites:
+  - Q007
+  StartMode: 0
+  GiverNpcId: 
+  StartLocationIds: []
+  StartHint: 
+  Objectives:
+  - Description: "T\xECm trang nh\u1EADt k\xFD"
+    Type: 2
+    TargetId: QI_JOURNAL
+    LocationId: 
+    Required: 2
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 Cinderhusk b\xEAn h\u1ED3 dung nham \u0111\u1EC3 l\u1EA5y trang cu\u1ED1i"
+    Type: 3
+    TargetId: E_ELITE_S2
+    LocationId: 
+    Required: 1
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: 
+  Reward:
+    Exp: 700
+    Gold: 800
+    Items:
+    - ItemId: EQ_WEAPON_RARE
+      DisplayName: "V\u0169 kh\xED (Rare)"
+      Amount: 1
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete:
+  - G5
+  OfferDialogue:
+  - SpeakerId: G002
+    Text: "Khoan \u0111\xE3\u2026 n\xE9t ch\u1EEF n\xE0y l\xE0 c\u1EE7a cha t\xF4i. \xD4ng \u1EA5y x\xE9 nh\u1EADt k\xFD ra, \u0111\u1EC3 l\u1EA1i t\u1EEBng trang."
+  - SpeakerId: G002
+    Text: "Ch\u1EAFc c\xF2n hai trang \u1EDF v\xF2m \u0111\xE1 c\u1ED5 v\xE0 ph\u1EBF t\xEDch h\u1EAFc th\u1EA1ch. Con Cinderhusk b\xEAn h\u1ED3 dung nham c\u0169ng \u0111ang gi\u1EEF m\u1ED9t trang."
+  ActiveDialogue: []
+  TurnInDialogue:
+  - SpeakerId: G002
+    Text: "\"N\u1EBFu con \u0111\u1ECDc \u0111\u01B0\u1EE3c nh\u1EEFng d\xF2ng n\xE0y, \u0111\u1EEBng c\u1ED1 c\u1EE9u cha. H\xE3y d\u1EADp t\u1EAFt l\xF2 r\xE8n tr\u01B0\u1EDBc khi Magmor th\u1EE9c gi\u1EA5c h\u1EB3n.\""
+  - SpeakerId: G002
+    Text: "\u2026Cha bi\u1EBFt tr\u01B0\u1EDBc c\u1EA3 r\u1ED3i. \u0110i th\xF4i. T\xF4i s\u1EBD l\xE0m n\u1ED1t vi\u1EC7c c\u1EE7a \xF4ng \u1EA5y."

@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: SQ006
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: SQ006
+  Title: "H\u1ED9p \u0111\u1ED3 ngh\u1EC1 th\u1EA5t l\u1EA1c"
+  EnglishTitle: Bolt's Lost Toolbox
+  Category: 1
+  Prerequisites:
+  - Q007
+  StartMode: 2
+  GiverNpcId: N005
+  StartLocationIds: []
+  StartHint: 
+  Objectives:
+  - Description: "T\xECm h\u1ED9p \u0111\u1ED3 ngh\u1EC1 \u1EDF hang pha l\xEA"
+    Type: 0
+    TargetId: LOC_CRYSTAL
+    LocationId: 
+    Required: 1
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "\u0110\xE1nh tr\xFAng Cua Kim tinh anh b\u1EB1ng \u0111\xF2n kh\u1EAFc h\u1EC7"
+    Type: 9
+    TargetId: E_CRAB
+    LocationId: LOC_CRYSTAL
+    Required: 1
+    Stage: 1
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 Cua Kim tinh anh"
+    Type: 3
+    TargetId: E_CRAB
+    LocationId: LOC_CRYSTAL
+    Required: 1
+    Stage: 2
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "Nh\u1EB7t h\u1ED9p \u0111\u1ED3 ngh\u1EC1"
+    Type: 2
+    TargetId: QI_TOOLBOX
+    LocationId: 
+    Required: 1
+    Stage: 3
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: N005
+  Reward:
+    Exp: 0
+    Gold: 300
+    Items:
+    - ItemId: MAT_UPGRADE
+      DisplayName: "V\u1EADt li\u1EC7u n\xE2ng c\u1EA5p"
+      Amount: 1
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: 
+    Text: "H\u1ED9p \u0111\u1ED3 ngh\u1EC1 c\u1EE7a ta r\u01A1i \u1EDF hang pha l\xEA! C\xF3 con qu\xE1i v\u1ECF c\u1EE9ng c\u1EE9 \xF4m kh\u01B0 kh\u01B0 l\u1EA5y n\xF3. L\u1EA5y v\u1EC1 \u0111\u01B0\u1EE3c ta h\u1EADu t\u1EA1!"
+  ActiveDialogue:
+  - SpeakerId: 
+    Text: "Hang pha l\xEA \u1EDF ph\xEDa \u0111\xF4ng n\xFAi l\u1EEDa. \u0110\xE1nh v\xE0o ch\u1ED7 n\xF3 s\u1EE3 \u1EA5y!"
+  TurnInDialogue:
+  - SpeakerId: 
+    Text: "C\xE2y b\xFAa c\u1EE7a \xF4ng n\u1ED9i ta v\u1EABn c\xF2n nguy\xEAn! Ng\u01B0\u01A1i c\u1EE9u c\u1EA3 x\u01B0\u1EDFng r\u1ED3i \u0111\u1EA5y!"

@@ -60,7 +60,7 @@ namespace Game.World
                 HeroInstance hero = heroes[i];
                 if (hero == null) continue;
                 if (!hero.IsDead) anyAlive = true;
-                if (hero.transform.position.y < killY) Teleport(hero, GetFormationPosition(i, heroes.Count));
+                if (hero.transform.position.y < killY) Teleport(hero, GetFormationPosition(i, heroes.Count), _respawnRotation);
             }
 
             if (!anyAlive && _wipeRoutine == null) _wipeRoutine = StartCoroutine(ReviveParty(party));
@@ -101,12 +101,13 @@ namespace Game.World
                 formationSpacing, actorRadius, actorHeight);
         }
 
-        private void Teleport(HeroInstance hero, Vector3 position)
+        /// <summary>Dời hero tức thời. CharacterController phải tắt trong lúc đổi vị trí, không thì nó kéo hero về chỗ cũ.</summary>
+        public static void Teleport(HeroInstance hero, Vector3 position, Quaternion rotation)
         {
             var controller = hero.GetComponent<CharacterController>();
             bool wasEnabled = controller != null && controller.enabled;
             if (controller != null) controller.enabled = false;
-            hero.transform.SetPositionAndRotation(position, _respawnRotation);
+            hero.transform.SetPositionAndRotation(position, rotation);
             if (controller != null) controller.enabled = wasEnabled;
             hero.StopMove();
         }

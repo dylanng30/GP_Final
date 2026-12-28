@@ -39,6 +39,8 @@ namespace Game.Combat
 
         public PlayerIntent Read()
         {
+            if (_input.IsGameplayLocked) return new PlayerIntent { SwitchHeroIndex = PlayerIntent.NoHeroSelected };
+
             var intent = new PlayerIntent
             {
                 Move = _input.MovementInput,

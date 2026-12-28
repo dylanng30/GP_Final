@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: SQ005
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: SQ005
+  Title: "Nh\u1EB7t ph\u1EBF li\u1EC7u"
+  EnglishTitle: Scrap Collector
+  Category: 1
+  Prerequisites:
+  - Q007
+  StartMode: 2
+  GiverNpcId: N005
+  StartLocationIds: []
+  StartHint: 
+  Objectives:
+  - Description: "Nh\u1EB7t B\xE1nh r\u0103ng r\u01A1i t\u1EEB R\xF9a"
+    Type: 4
+    TargetId: E_TURTLE
+    LocationId: 
+    Required: 6
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 0.5
+    DropPity: 2
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: N005
+  Reward:
+    Exp: 0
+    Gold: 0
+    Items:
+    - ItemId: EQ_WEAPON_RARE_KAEL
+      DisplayName: "V\u0169 kh\xED (Rare) cho Kael"
+      Amount: 1
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: 
+    Text: "L\u0169 r\xF9a nu\u1ED1t h\u1EBFt b\xE1nh r\u0103ng c\u1EE7a x\u01B0\u1EDFng! \u0110\u1EADp ch\xFAng ra, l\u1EA5y v\u1EC1 s\xE1u c\xE1i, ta r\xE8n cho nh\xF3c Kael m\xF3n \u0111\u1ED3 ra tr\xF2!"
+  ActiveDialogue:
+  - SpeakerId: 
+    Text: "S\xE1u b\xE1nh r\u0103ng! Kh\xF4ng ph\u1EA3i con r\xF9a n\xE0o c\u0169ng c\xF3 \u0111\xE2u!"
+  TurnInDialogue:
+  - SpeakerId: 
+    Text: "\u0110\xFAng lo\u1EA1i ta c\u1EA7n! \u0110\u1EE3i ch\xFAt\u2026 xong! \u0110\u01B0a cho Kael, b\u1EA3o n\xF3 b\u1EAFn cho th\u1EB3ng v\xE0o!"

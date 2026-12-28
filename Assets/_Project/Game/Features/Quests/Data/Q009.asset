@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: Q009
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: Q009
+  Title: "B\u1EA1o ch\xFAa l\xF2 r\xE8n"
+  EnglishTitle: The Forge Tyrant
+  Category: 0
+  Prerequisites:
+  - Q008
+  StartMode: 1
+  GiverNpcId: 
+  StartLocationIds:
+  - LOC_FORGE_SHRINE
+  - LOC_BOSS_ARENA
+  StartHint: "T\u1EDBi ng\xF4i \u0111\u1EC1n tr\u01B0\u1EDBc \u0111\u1EA5u tr\u01B0\u1EDDng dung nham"
+  Objectives:
+  - Description: "Th\u1EAFp \u0111\xE8n l\u1ED3ng c\u1EE7a \u0111\u1EC1n"
+    Type: 2
+    TargetId: INT_FORGE_LANTERN
+    LocationId: 
+    Required: 1
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 tr\xF9m Magmor, B\u1EA1o ch\xFAa l\xF2 r\xE8n"
+    Type: 3
+    TargetId: B002
+    LocationId: 
+    Required: 1
+    Stage: 1
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "K\u1EBFt li\u1EC5u Magmor b\u1EB1ng chi\xEAu cu\u1ED1i"
+    Type: 3
+    TargetId: B002
+    LocationId: 
+    Required: 1
+    Stage: 1
+    Optional: 1
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 1
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items:
+      - ItemId: TITLE_FORGE_QUENCHER
+        DisplayName: "Danh hi\u1EC7u \"K\u1EBB D\u1EADp L\xF2\""
+        Amount: 1
+  - Description: "H\u1EA1 Magmor d\u01B0\u1EDBi 4 ph\xFAt"
+    Type: 11
+    TargetId: 
+    LocationId: 
+    Required: 240
+    Stage: 1
+    Optional: 1
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items:
+      - ItemId: MAT_EPIC
+        DisplayName: "V\u1EADt li\u1EC7u Epic"
+        Amount: 1
+  TimeLimit: 0
+  TurnInNpcId: 
+  Reward:
+    Exp: 1500
+    Gold: 2000
+    Items:
+    - ItemId: MAGMOR_CORE
+      DisplayName: "L\xF5i Dung Nham c\u1EE7a Magmor (Epic)"
+      Amount: 1
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: LUMI
+    Text: "Ch\u1ED7 ngh\u1EC9 cu\u1ED1i c\xF9ng r\u1ED3i \u0111\xF3. Th\u1EAFp \u0111\xE8n l\xEAn, h\xEDt m\u1ED9t h\u01A1i th\u1EADt s\xE2u\u2026 r\u1ED3i m\xECnh v\xE0o."
+  ActiveDialogue: []
+  TurnInDialogue: []

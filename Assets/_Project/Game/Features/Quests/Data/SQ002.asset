@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: SQ002
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: SQ002
+  Title: "S\u0103n cua"
+  EnglishTitle: Crab Hunt
+  Category: 1
+  Prerequisites:
+  - Q001
+  StartMode: 2
+  GiverNpcId: N004
+  StartLocationIds: []
+  StartHint: 
+  Objectives:
+  - Description: "H\u1EA1 Cua \u1EDF r\u1EEBng T\xE2y"
+    Type: 3
+    TargetId: E_CRAB
+    LocationId: ZONE_06
+    Required: 5
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 Cua \u1EDF r\u1EEBng \u0110\xF4ng"
+    Type: 3
+    TargetId: E_CRAB
+    LocationId: ZONE_07
+    Required: 5
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 Cua b\u1EB1ng \u0111\xF2n kh\u1EAFc h\u1EC7"
+    Type: 3
+    TargetId: E_CRAB
+    LocationId: 
+    Required: 3
+    Stage: 0
+    Optional: 1
+    Elements: 
+    RequireOvercoming: 1
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 200
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: N004
+  Reward:
+    Exp: 0
+    Gold: 400
+    Items:
+    - ItemId: MAT_UPGRADE
+      DisplayName: "V\u1EADt li\u1EC7u n\xE2ng c\u1EA5p"
+      Amount: 1
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: 
+    Text: "Cua \u0111\xF4ng qu\xE1. N\u0103m con r\u1EEBng T\xE2y, n\u0103m con r\u1EEBng \u0110\xF4ng. \u0110\u1EE7 th\xEC quay l\u1EA1i \u0111\xE2y."
+  ActiveDialogue:
+  - SpeakerId: 
+    Text: "N\u0103m con m\u1ED7i b\xEAn. \u0110\u1EBFm cho k\u1EF9."
+  TurnInDialogue:
+  - SpeakerId: 
+    Text: "G\u1ECDn g\xE0ng. C\u1EA7m l\u1EA5y."

@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: Q006
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: Q006
+  Title: "Kh\xF3i tr\xEAn h\u1EBBm n\xFAi"
+  EnglishTitle: Smoke over the Canyon
+  Category: 0
+  Prerequisites:
+  - Q005
+  StartMode: 2
+  GiverNpcId: N005
+  StartLocationIds: []
+  StartHint: "G\u1EB7p \u0110\u1ED1c c\xF4ng Bolt \u1EDF tr\u1EA1m ngh\u1EC9 b\xEAn kia c\u1EA7u"
+  Objectives:
+  - Description: "Th\u1EAFp c\u1ED9t hi\u1EC7u l\u1EEDa d\u1ECDc \u0111\u01B0\u1EDDng n\u1ED1i"
+    Type: 2
+    TargetId: INT_BEACON
+    LocationId: 
+    Required: 3
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "L\xEAn \u0111i\u1EC3m ng\u1EAFm n\xFAi Ignis"
+    Type: 0
+    TargetId: LOC_VIEWPOINT
+    LocationId: 
+    Required: 1
+    Stage: 1
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue:
+    - SpeakerId: LUMI
+      Text: "Nh\xECn k\xECa\u2026 c\u1EA3 ng\u1ECDn n\xFAi \u0111\u1ECF r\u1EF1c. C\xF3 ai \u0111\xF3 v\u1EABn \u0111ang b\u1EAFn tr\u1EA3 \u1EDF c\xE1nh \u0111\u1ED3ng tro!"
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: 
+  Reward:
+    Exp: 400
+    Gold: 500
+    Items:
+    - ItemId: POTION_MEDIUM
+      DisplayName: "B\xECnh h\u1ED3i m\xE1u v\u1EEBa"
+      Amount: 2
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: 
+    Text: "L\xF2 r\xE8n Cinderforge t\u1EAFt li\xEAn l\u1EA1c ba ng\xE0y r\u1ED3i! Th\u1EE3 c\u1EE7a ta c\xF2n k\u1EB9t tr\xEAn \u0111\xF3!"
+  - SpeakerId: 
+    Text: "Th\u1EAFp ba c\u1ED9t hi\u1EC7u l\u1EEDa d\u1ECDc \u0111\u01B0\u1EDDng n\xE0y l\xEAn, r\u1ED3i tr\xE8o l\xEAn \u0111i\u1EC3m ng\u1EAFm m\xE0 nh\xECn cho r\xF5. Ng\u01B0\u01A1i l\xE0m \u0111\u01B0\u1EE3c ch\u1EE9?"
+  ActiveDialogue:
+  - SpeakerId: 
+    Text: "Ba c\u1ED9t hi\u1EC7u l\u1EEDa, d\u1ECDc theo \u0111\u01B0\u1EDDng xu\u1ED1ng n\xFAi. Nhanh l\xEAn!"
+  TurnInDialogue: []

@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: Q002
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: Q002
+  Title: "L\u1ED1i m\xF2n th\xEC th\u1EA7m"
+  EnglishTitle: The Whispering Path
+  Category: 0
+  Prerequisites:
+  - Q001
+  StartMode: 0
+  GiverNpcId: N001
+  StartLocationIds: []
+  StartHint: 
+  Objectives:
+  - Description: "Theo d\u1EA5u r\u1EC5 ph\xE1t s\xE1ng t\u1EDBi \u0111\u1EA7m l\u1EA7y"
+    Type: 0
+    TargetId: LOC_MARSH
+    LocationId: 
+    Required: 1
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue:
+    - SpeakerId: G001
+      Text: "K\u1EBB mang \xE1nh s\xE1ng\u2026 \u0111\u1EE9ng c\u1EA1nh ta. Ch\xFAng \u0111ang t\u1EDBi!"
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "Tr\u1EE5 l\u1EA1i \u0111\u1EA7m l\u1EA7y c\xF9ng Elderthorn"
+    Type: 5
+    TargetId: 
+    LocationId: LOC_MARSH
+    Required: 45
+    Stage: 1
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "N\xF3i chuy\u1EC7n v\u1EDBi Elderthorn"
+    Type: 1
+    TargetId: G001
+    LocationId: 
+    Required: 1
+    Stage: 2
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: guest_elderthorn
+    Dialogue:
+    - SpeakerId: 
+      Text: "Ng\u01B0\u01A1i kh\xF4ng b\u1ECF ch\u1EA1y. L\xE2u l\u1EAFm r\u1ED3i ta m\u1EDBi th\u1EA5y m\u1ED9t k\u1EBB nh\u01B0 th\u1EBF."
+    - SpeakerId: 
+      Text: "S\u1EF1 m\u1EE5c ru\u1ED7ng n\xE0y lan ra t\u1EEB s\xE2u trong r\u1EEBng. Ta s\u1EBD \u0111i c\xF9ng ng\u01B0\u01A1i."
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "\u0110\u1ED5i nh\xE2n v\u1EADt khi \u0111ang giao tranh"
+    Type: 7
+    TargetId: 
+    LocationId: 
+    Required: 3
+    Stage: 3
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 qu\xE1i b\u1EB1ng \u0111\xF2n kh\u1EAFc h\u1EC7"
+    Type: 3
+    TargetId: 
+    LocationId: 
+    Required: 3
+    Stage: 1
+    Optional: 1
+    Elements: 
+    RequireOvercoming: 1
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items:
+      - ItemId: POTION_SMALL
+        DisplayName: "B\xECnh h\u1ED3i m\xE1u nh\u1ECF"
+        Amount: 1
+  TimeLimit: 0
+  TurnInNpcId: 
+  Reward:
+    Exp: 300
+    Gold: 300
+    Items:
+    - ItemId: MAT_WOOD
+      DisplayName: "V\u1EADt li\u1EC7u M\u1ED9c"
+      Amount: 1
+  GrantedFlags:
+  - feature_switch
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete:
+  - G2
+  OfferDialogue:
+  - SpeakerId: N001
+    Text: "C\xF2n m\u1ED9t chuy\u1EC7n n\u1EEFa. \u0110\xEAm qua c\xF3 ng\u01B0\u1EDDi th\u1EA5y r\u1EC5 c\xE2y ph\xE1t s\xE1ng, b\xF2 v\u1EC1 ph\xEDa \u0111\u1EA7m l\u1EA7y trong r\u1EEBng."
+  - SpeakerId: N001
+    Text: "Ch\xE1u l\u1EA7n theo d\u1EA5u r\u1EC5 gi\xFAp ta. N\u1EBFu g\u1EB7p m\u1ED9t \xF4ng l\xE3o b\u1EB1ng g\u1ED7 th\xEC \u0111\u1EEBng s\u1EE3, \u0111\xF3 l\xE0 Elderthorn."
+  ActiveDialogue:
+  - SpeakerId: 
+    Text: "D\u1EA5u r\u1EC5 s\xE1ng d\u1EABn v\u1EC1 \u0111\u1EA7m l\u1EA7y ph\xEDa t\xE2y nam \u0111\xF3 ch\xE1u."
+  TurnInDialogue: []

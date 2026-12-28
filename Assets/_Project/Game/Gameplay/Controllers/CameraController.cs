@@ -28,6 +28,8 @@ namespace Game.Gameplay.Controllers
         private const float ShakeDecaySpeed = 6f;
         private const float HitShake = 0.05f;
         private const float CritShake = 0.14f;
+        private const float HeadingTurnSpeed = 1.8f;
+        private const float HeadingResumeDelay = 2f;
 
         [Header("--- TOP DOWN SETTINGS ---")]
         [SerializeField] private Vector3 topDownOffset = new Vector3(0f, 10f, -10f);
@@ -63,8 +65,12 @@ namespace Game.Gameplay.Controllers
         private float _currentPitch = DefaultPitch;
         private float _shakeStrength;
         private int _collisionMask;
+        private float _lastLookTime = -HeadingResumeDelay;
 
         public CameraMode Mode { get; private set; } = CameraMode.ThirdPerson;
+
+        /// <summary>Quay dần ra sau lưng hero, dùng khi hero tự chạy. Người chơi vuốt thì nhường một lúc.</summary>
+        public bool FollowsHeading { get; set; }
 
         protected override void Awake()
         {
@@ -194,6 +200,7 @@ namespace Game.Gameplay.Controllers
 
         private void ApplyLook(Vector2 delta)
         {
+            _lastLookTime = Time.unscaledTime;
             if (_lockOnTarget == null) _currentYaw += delta.x;
 
             _currentPitch = Mathf.Clamp(_currentPitch - delta.y, minPitch, maxPitch);
@@ -212,6 +219,7 @@ namespace Game.Gameplay.Controllers
             if (Instance != this || _target == null || _isTransitioning) return;
 
             UpdateLockOnYaw();
+            UpdateHeadingYaw();
 
             ComputePose(Mode, out Vector3 position, out Quaternion rotation);
 
@@ -235,6 +243,13 @@ namespace Game.Gameplay.Controllers
 
             float desiredYaw = Quaternion.LookRotation(toTarget).eulerAngles.y;
             _currentYaw = Mathf.LerpAngle(_currentYaw, desiredYaw, lockOnTurnSpeed * Time.unscaledDeltaTime);
+        }
+
+        private void UpdateHeadingYaw()
+        {
+            if (!FollowsHeading || _lockOnTarget != null || Time.unscaledTime - _lastLookTime < HeadingResumeDelay) return;
+
+            _currentYaw = Mathf.LerpAngle(_currentYaw, _target.eulerAngles.y, HeadingTurnSpeed * Time.unscaledDeltaTime);
         }
 
         private Vector3 SampleShake()

@@ -30,6 +30,9 @@ namespace Game.Monster
         [Tooltip("Tên hiện trên thanh máu mục tiêu")]
         [SerializeField] private string displayName;
 
+        [Tooltip("Loại quái dùng cho nhiệm vụ, ví dụ E_CRAB, B001")]
+        [SerializeField] private string enemyId;
+
         [Header("--- STATS ---")]
         [SerializeField] private float maxHp = 1500f;
         [SerializeField] private float attack = 80f;
@@ -76,6 +79,11 @@ namespace Game.Monster
 
         public Vector3 SpawnPosition => _spawnPosition;
         public string DisplayName => displayName;
+        public string EnemyId => enemyId;
+
+        /// <summary>Đã chết, xác đã biến mất và không tự hồi sinh.</summary>
+        public bool IsGoneForGood { get; private set; }
+        public bool IsAlive => !_actor.IsDead;
 
         private void Awake()
         {
@@ -238,14 +246,25 @@ namespace Game.Monster
             yield return new WaitForSeconds(sinkDuration);
 
             if (visualRoot != null) visualRoot.gameObject.SetActive(false);
-            if (respawnDelay <= 0f) yield break;
+            if (respawnDelay <= 0f)
+            {
+                IsGoneForGood = true;
+                yield break;
+            }
 
             yield return new WaitForSeconds(Mathf.Max(0f, respawnDelay - FallDuration - corpseDuration - sinkDuration));
             Respawn();
         }
 
+        /// <summary>Dựng lại quái không tự hồi sinh, ví dụ boss mà nhiệm vụ cần.</summary>
+        public void RespawnNow()
+        {
+            if (IsGoneForGood) Respawn();
+        }
+
         private void Respawn()
         {
+            IsGoneForGood = false;
             _deathRoutine = null;
 
             if (visualRoot != null)

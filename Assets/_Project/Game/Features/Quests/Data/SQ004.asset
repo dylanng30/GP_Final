@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: SQ004
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: SQ004
+  Title: "Giao h\xE0ng n\xF3ng h\u1ED5i"
+  EnglishTitle: Hot Delivery
+  Category: 1
+  Prerequisites:
+  - Q005
+  StartMode: 2
+  GiverNpcId: N003
+  StartLocationIds: []
+  StartHint: 
+  Objectives:
+  - Description: "Giao b\xE1nh m\xEC n\xF3ng cho \u0110\u1ED1c c\xF4ng Bolt"
+    Type: 1
+    TargetId: N005
+    LocationId: 
+    Required: 1
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue:
+    - SpeakerId: 
+      Text: "B\xE1nh c\u1EE7a Pell! C\xF2n b\u1ED1c kh\xF3i nghi ng\xFAt! Ng\u01B0\u01A1i ch\u1EA1y kh\u1ECFe \u0111\u1EA5y!"
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "Giao d\u01B0\u1EDBi 80 gi\xE2y"
+    Type: 11
+    TargetId: 
+    LocationId: 
+    Required: 80
+    Stage: 0
+    Optional: 1
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items:
+      - ItemId: TITLE_STAR_SHIPPER
+        DisplayName: "Danh hi\u1EC7u \"Shipper Tinh T\xFA\""
+        Amount: 1
+  TimeLimit: 120
+  TurnInNpcId: 
+  Reward:
+    Exp: 200
+    Gold: 500
+    Items: []
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: 
+    Text: "B\xE1nh cho Bolt \u0111\xE2y, v\u1EEBa ra l\xF2! Hai ph\xFAt n\u1EEFa l\xE0 ngu\u1ED9i, m\xE0 b\xE1nh ngu\u1ED9i th\xEC \xF4ng \u1EA5y m\u1EAFng ta! Ch\u1EA1y \u0111\u01B0\u1EE3c kh\xF4ng?"
+  ActiveDialogue:
+  - SpeakerId: 
+    Text: "C\xF2n \u0111\u1EE9ng \u0111\xE2y \xE0? B\xE1nh ngu\u1ED9i b\xE2y gi\u1EDD! Bolt \u1EDF tr\u1EA1m ngh\u1EC9 b\xEAn kia c\u1EA7u \u1EA5y!"
+  TurnInDialogue: []

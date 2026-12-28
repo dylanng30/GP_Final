@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: Q003
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: Q003
+  Title: "M\u1EE5c ru\u1ED7ng d\u01B0\u1EDBi r\u1EC5 c\xE2y"
+  EnglishTitle: Rot Beneath the Roots
+  Category: 0
+  Prerequisites:
+  - Q002
+  StartMode: 2
+  GiverNpcId: N004
+  StartLocationIds: []
+  StartHint: "G\u1EB7p Th\u1EE3 s\u0103n Rowan tr\xEAn \u0111\u01B0\u1EDDng v\xE0o r\u1EEBng"
+  Objectives:
+  - Description: "Nh\u1EB7t R\u1EC5 H\u1EAFc Th\u1EF1c \u1EDF r\u1EEBng \u0110\xF4ng"
+    Type: 2
+    TargetId: QI_BLIGHT_ROOT
+    LocationId: 
+    Required: 3
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "Nh\u1EAFm m\u1EE5c ti\xEAu v\xE0o tinh anh Rotbark Brute"
+    Type: 8
+    TargetId: E_ELITE_S1
+    LocationId: 
+    Required: 1
+    Stage: 1
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "\u0110\xE1nh tr\xFAng Rotbark Brute b\u1EB1ng \u0111\xF2n kh\u1EAFc h\u1EC7"
+    Type: 9
+    TargetId: E_ELITE_S1
+    LocationId: 
+    Required: 1
+    Stage: 2
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 Rotbark Brute"
+    Type: 3
+    TargetId: E_ELITE_S1
+    LocationId: 
+    Required: 1
+    Stage: 3
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: 
+  Reward:
+    Exp: 400
+    Gold: 500
+    Items:
+    - ItemId: EQ_WEAPON_UNCOMMON
+      DisplayName: "V\u0169 kh\xED (Uncommon)"
+      Amount: 1
+  GrantedFlags:
+  - feature_lockon
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete:
+  - G3
+  OfferDialogue:
+  - SpeakerId: 
+    Text: "R\u1EEBng \u0110\xF4ng c\xF3 r\u1EC5 \u0111en. Con v\u1EADt n\xE0o ch\u1EA1m v\xE0o c\u0169ng h\xF3a \u0111i\xEAn."
+  - SpeakerId: 
+    Text: "Mang v\u1EC1 ba kh\xFAc \u0111\u1EC3 xem n\xF3 l\xE0 g\xEC. V\xE0 coi ch\u1EEBng con to nh\u1EA5t b\u1EA7y, n\xF3 \u0111ang canh \u1EDF h\xF5m r\u1EEBng."
+  ActiveDialogue:
+  - SpeakerId: 
+    Text: "R\u1EC5 \u0111en m\u1ECDc d\u1ECDc \u0111\u01B0\u1EDDng m\xF2n r\u1EEBng \u0110\xF4ng. \u0110i nh\u1EB9 th\xF4i."
+  TurnInDialogue:
+  - SpeakerId: LUMI
+    Text: "N\xF3 g\u1EE5c r\u1ED3i! Nh\u01B0ng r\u1EC5 \u0111en v\u1EABn c\xF2n\u2026 Ch\xFAng \u0111\u1EC1u m\u1ECDc ra t\u1EEB khu r\u1EEBng thi\xEAng ph\xEDa b\u1EAFc."

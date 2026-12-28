@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: Q001
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: Q001
+  Title: "T\xE0n l\u1EEDa gi\u1EEFa ph\u1EBF t\xEDch"
+  EnglishTitle: Embers in the Ruins
+  Category: 0
+  Prerequisites: []
+  StartMode: 0
+  GiverNpcId: 
+  StartLocationIds: []
+  StartHint: 
+  Objectives:
+  - Description: "Ch\u1EA1m v\xE0o c\xE1c \u0111i\u1EC3m s\xE1ng c\u1EE7a Lumi quanh qu\u1EA3ng tr\u01B0\u1EDDng"
+    Type: 2
+    TargetId: INT_PLAZA_LIGHT
+    LocationId: 
+    Required: 3
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "N\xF3i chuy\u1EC7n v\u1EDBi Tr\u01B0\u1EDFng l\xE0ng Bramwell"
+    Type: 1
+    TargetId: N001
+    LocationId: 
+    Required: 1
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue:
+    - SpeakerId: 
+      Text: "Ng\u01B0\u1EDDi c\u1EE7a H\u1ED9i \u0111\xE2y r\u1ED3i! M\u1EA5y h\xF4m nay l\u0169 cua t\u1EEB b\xECa r\u1EEBng c\u1EE9 k\xE9o v\u1EC1 g\u1EA7n l\xE0ng."
+    - SpeakerId: 
+      Text: "Ch\xE1u ra b\xECa r\u1EEBng ph\xEDa t\xE2y d\u1EB9p b\u1EDBt gi\xFAp ta. \u0110i qua ch\u1ED7 Rowan l\xE0 t\u1EDBi."
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "T\u1EDBi b\xECa r\u1EEBng ph\xEDa t\xE2y"
+    Type: 0
+    TargetId: LOC_FORESTEDGE
+    LocationId: 
+    Required: 1
+    Stage: 1
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 Cua \u1EDF r\u1EEBng T\xE2y"
+    Type: 3
+    TargetId: E_CRAB
+    LocationId: ZONE_06
+    Required: 6
+    Stage: 2
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "D\xF9ng chi\xEAu cu\u1ED1i"
+    Type: 6
+    TargetId: 
+    LocationId: 
+    Required: 1
+    Stage: 1
+    Optional: 1
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 100
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: N001
+  Reward:
+    Exp: 200
+    Gold: 300
+    Items:
+    - ItemId: POTION_SMALL
+      DisplayName: "B\xECnh h\u1ED3i m\xE1u nh\u1ECF"
+      Amount: 3
+  GrantedFlags:
+  - feature_skill
+  - feature_ultimate
+  GatesOpenedOnStart:
+  - G1
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: LUMI
+    Text: "T\u1EC9nh r\u1ED3i \xE0? T\u1ED1t qu\xE1! T\u1EDB l\xE0 Lumi. T\u1EDB v\u1EEBa th\u1EA3 ba \u0111i\u1EC3m s\xE1ng quanh qu\u1EA3ng tr\u01B0\u1EDDng, th\u1EED \u0111i t\u1EDBi ch\u1EA1m v\xE0o ch\xFAng xem."
+  - SpeakerId: LUMI
+    Text: "Xong th\xEC t\xECm tr\u01B0\u1EDFng l\xE0ng Bramwell c\u1EA1nh b\u1EA3ng c\xE1o th\u1ECB nh\xE9. \xD4ng \u1EA5y \u0111ang lo l\u1EAFm."
+  ActiveDialogue: []
+  TurnInDialogue:
+  - SpeakerId: 
+    Text: "C\u1EA3 l\xE0ng nghe ti\u1EBFng giao tranh m\xE0 th\xF3t tim. Ch\xE1u kh\xF4ng sao l\xE0 t\u1ED1t r\u1ED3i, c\u1EA7m l\u1EA5y ch\xFAt qu\xE0 n\xE0y."

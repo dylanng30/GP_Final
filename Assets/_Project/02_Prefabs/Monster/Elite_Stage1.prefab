@@ -210,6 +210,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Monster.MonsterInstance
   displayName: "Chi\u1EBFn Binh Goblin"
+  enemyId: E_ELITE_S1
   maxHp: 6000
   attack: 115
   defense: 45

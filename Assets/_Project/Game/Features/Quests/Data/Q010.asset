@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: Q010
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: Q010
+  Title: "T\xE0n l\u1EEDa ngu\u1ED9i d\u1EA7n"
+  EnglishTitle: Cooling Embers
+  Category: 0
+  Prerequisites:
+  - Q009
+  StartMode: 0
+  GiverNpcId: 
+  StartLocationIds: []
+  StartHint: 
+  Objectives:
+  - Description: "N\xF3i chuy\u1EC7n v\u1EDBi Kael t\u1EA1i \u0111\u1EA5u tr\u01B0\u1EDDng"
+    Type: 1
+    TargetId: G002
+    LocationId: 
+    Required: 1
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue:
+    - SpeakerId: 
+      Text: "L\xF2 t\u1EAFt r\u1ED3i. L\u1EA7n \u0111\u1EA7u ti\xEAn t\xF4i nghe \u0111\u01B0\u1EE3c ti\u1EBFng gi\xF3 tr\xEAn ng\u1ECDn n\xFAi n\xE0y."
+    - SpeakerId: 
+      Text: "V\u1EC1 l\xE0ng th\xF4i. Tr\u01B0\u1EDFng l\xE0ng ch\u1EAFc \u0111ang \u0111\u1EE9ng ng\xF3ng \u1EDF qu\u1EA3ng tr\u01B0\u1EDDng."
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: N001
+  Reward:
+    Exp: 500
+    Gold: 0
+    Items: []
+  GrantedFlags:
+  - demo_complete
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue: []
+  ActiveDialogue: []
+  TurnInDialogue:
+  - SpeakerId: 
+    Text: "Kh\xF3i \u0111\xE3 tan. Ch\xE1u nh\xECn xem, b\u1ECDn tr\u1EBB l\u1EA1i ra qu\u1EA3ng tr\u01B0\u1EDDng ch\u01A1i r\u1ED3i."
+  - SpeakerId: 
+    Text: "T\u1EEB nay c\u1EEDa nh\xE0 n\xE0o trong l\xE0ng c\u0169ng l\xE0 c\u1EEDa nh\xE0 ch\xE1u."
+  - SpeakerId: LUMI
+    Text: "H\u1EBFt b\u1EA3n demo r\u1ED3i! C\u1EA3m \u01A1n b\u1EA1n \u0111\xE3 ch\u01A1i. C\u1EE9 thong th\u1EA3 \u0111i d\u1EA1o v\xE0 l\xE0m n\u1ED1t m\u1EA5y vi\u1EC7c c\xF2n dang d\u1EDF nh\xE9."

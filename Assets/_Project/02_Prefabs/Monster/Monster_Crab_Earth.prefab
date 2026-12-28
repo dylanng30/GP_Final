@@ -144,6 +144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Monster.MonsterInstance
   displayName: "Cua Th\u1ED5"
+  enemyId: E_CRAB
   maxHp: 1800
   attack: 70
   defense: 60
@@ -152,6 +153,7 @@ MonoBehaviour:
   healOnReturn: 1
   returnedDistance: 1.2
   visualRoot: {fileID: 8251946645334664030}
+  deathClipDuration: 0
   flipDuration: 0.35
   deathRotation: {x: 0, y: 0, z: 175}
   flipLift: 1.15

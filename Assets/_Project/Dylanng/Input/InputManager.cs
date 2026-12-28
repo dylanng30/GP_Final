@@ -4,7 +4,14 @@ namespace Dylanng
 {
     public class InputManager : ManagerBase, IUpdatable
     {
-        public Vector2 MovementInput { get; private set; }
+        private const float MoveDeadZone = 0.01f;
+
+        private Vector2 _autoMovement;
+
+        /// <summary>Hướng di chuyển của người chơi, hoặc hướng tự chạy khi người chơi không đụng vào.</summary>
+        public Vector2 MovementInput => IsMovingManually ? ManualMovementInput : _autoMovement;
+        public Vector2 ManualMovementInput { get; private set; }
+        public bool IsMovingManually => ManualMovementInput.sqrMagnitude > MoveDeadZone;
         public Vector2 RotationInput { get; private set; }
         public float ZoomInput { get; private set; }
 
@@ -17,6 +24,9 @@ namespace Dylanng
         public bool IsJoystickActive { get; private set; }
 
         public bool UsePCInput { get; private set; } = true;
+
+        /// <summary>Hero đứng yên và không nhận lệnh, ví dụ khi đang đọc hội thoại.</summary>
+        public bool IsGameplayLocked { get; private set; }
 
         public override void Initialize()
         {
@@ -32,7 +42,7 @@ namespace Dylanng
         {
             UsePCInput = usePCInput;
 
-            MovementInput = Vector2.zero;
+            ManualMovementInput = Vector2.zero;
             RotationInput = Vector2.zero;
             ZoomInput = 0f;
             JumpInput = false;
@@ -63,7 +73,7 @@ namespace Dylanng
 
             if (!IsJoystickActive || keyboardMove.sqrMagnitude > 0.01f)
             {
-                MovementInput = keyboardMove;
+                ManualMovementInput = keyboardMove;
             }
 
             JumpInput = Input.GetButton("Jump");
@@ -91,8 +101,13 @@ namespace Dylanng
             ZoomInput = Input.GetAxis("Mouse ScrollWheel");
         }
 
+        /// <summary>Hướng tự chạy theo khung camera, dùng khi hero chạy theo nhiệm vụ. Vector2.zero để dừng.</summary>
+        public void SetAutoMovement(Vector2 input) => _autoMovement = input;
+
+        public void SetGameplayLocked(bool isLocked) => IsGameplayLocked = isLocked;
+
         //UI Mobile
-        public void SetMovementInput(Vector2 input) => MovementInput = input;
+        public void SetMovementInput(Vector2 input) => ManualMovementInput = input;
         public void SetJoystickActive(bool isActive) => IsJoystickActive = isActive;
         public void SetRotationInput(Vector2 input) => RotationInput = input;
         public void SetZoomInput(float input) => ZoomInput = input;

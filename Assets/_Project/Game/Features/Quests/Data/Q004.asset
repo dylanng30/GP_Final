@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: Q004
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: Q004
+  Title: "L\u01B0\u1EE1i h\xE1i gi\u1EEFa r\u1EEBng thi\xEAng"
+  EnglishTitle: Reaper of the Grove
+  Category: 0
+  Prerequisites:
+  - Q003
+  StartMode: 1
+  GiverNpcId: 
+  StartLocationIds:
+  - LOC_GROVE_SHRINE
+  - LOC_GROVE_ARENA
+  StartHint: "T\u1EDBi ng\xF4i \u0111\u1EC1n tr\u01B0\u1EDBc R\u1EEBng Thi\xEAng"
+  Objectives:
+  - Description: "Th\u1EAFp \u0111\xE8n l\u1ED3ng c\u1EE7a \u0111\u1EC1n"
+    Type: 2
+    TargetId: INT_GROVE_LANTERN
+    LocationId: 
+    Required: 2
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "H\u1EA1 tr\xF9m Skarnhul \u1EDF R\u1EEBng Thi\xEAng"
+    Type: 3
+    TargetId: B001
+    LocationId: 
+    Required: 1
+    Stage: 1
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "Kh\xF4ng \u0111\u1EC3 nh\xE2n v\u1EADt n\xE0o g\u1EE5c"
+    Type: 13
+    TargetId: 
+    LocationId: 
+    Required: 1
+    Stage: 1
+    Optional: 1
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items:
+      - ItemId: MAT_RARE
+        DisplayName: "V\u1EADt li\u1EC7u Rare"
+        Amount: 1
+  TimeLimit: 0
+  TurnInNpcId: 
+  Reward:
+    Exp: 800
+    Gold: 1000
+    Items:
+    - ItemId: EQ_ACCESSORY_RARE
+      DisplayName: "Ph\u1EE5 ki\u1EC7n (Rare)"
+      Amount: 1
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: LUMI
+    Text: "Ng\xF4i \u0111\u1EC1n n\xE0y c\xF2n \u1EA5m. Th\u1EAFp hai chi\u1EBFc \u0111\xE8n l\u1ED3ng l\xEAn \u0111i, c\xF3 g\u1EE5c th\xEC m\xECnh c\xF2n ch\u1ED7 m\xE0 quay v\u1EC1."
+  ActiveDialogue: []
+  TurnInDialogue:
+  - SpeakerId: G001
+    Text: "H\u01A1i th\u1EDF c\u1EE7a r\u1EEBng nh\u1EB9 h\u1EB3n r\u1ED3i. H\xE3y b\xE1o tin cho tr\u01B0\u1EDFng l\xE0ng."

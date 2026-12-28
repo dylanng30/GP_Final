@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76e6c2b9b732b084482ae2983fb4eb89, type: 3}
+  m_Name: QuestDatabase
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestDatabaseSO
+  Quests:
+  - {fileID: 11400000, guid: 67ee34a60585dbe4e99a2e8dc0f0f81f, type: 2}
+  - {fileID: 11400000, guid: 06ee5bc59c866154ba658c0bd1c8101b, type: 2}
+  - {fileID: 11400000, guid: a7bdcb04e5e63e24d998514d7993cd70, type: 2}
+  - {fileID: 11400000, guid: dda8078bc143158438c9b6e7d23206f9, type: 2}
+  - {fileID: 11400000, guid: 0f8dfee06ababcd4dac79d44a31116e6, type: 2}
+  - {fileID: 11400000, guid: 33340c640eba59248b30e56297f6b35a, type: 2}
+  - {fileID: 11400000, guid: 0c34b227963c97c418925e0327698b3a, type: 2}
+  - {fileID: 11400000, guid: 6b6eab8d67666b249a3292492563e146, type: 2}
+  - {fileID: 11400000, guid: cf892d3881d4634499d3c25f8231669e, type: 2}
+  - {fileID: 11400000, guid: 252e2e5a2e83a5b40a095745464e4dad, type: 2}
+  - {fileID: 11400000, guid: 95f2e70e3a2c1df41895cf193030f77c, type: 2}
+  - {fileID: 11400000, guid: 330f02cd97dfa964d92ec7d862ec7862, type: 2}
+  - {fileID: 11400000, guid: d67747529f6e6ce45b3888c1841f76bc, type: 2}
+  - {fileID: 11400000, guid: f9efbb172c8177a41b0fc1d947f053c6, type: 2}
+  - {fileID: 11400000, guid: 4f805632de861c24fa1e62be37a1e7a1, type: 2}
+  - {fileID: 11400000, guid: 0cd093b02ab7144408930546bed31468, type: 2}
+  Npcs:
+  - NpcId: N001
+    DisplayName: "Tr\u01B0\u1EDFng l\xE0ng Bramwell"
+    Greeting: "L\xE0ng nh\u1ECF th\xF4i, nh\u01B0ng c\u1EEDa nh\xE0 n\xE0o c\u0169ng m\u1EDF cho ng\u01B0\u1EDDi mang \xE1nh s\xE1ng c\u1EE7a H\u1ED9i."
+  - NpcId: N002
+    DisplayName: "Th\u1EA7y thu\u1ED1c Mirel"
+    Greeting: "B\u1ECB th\u01B0\u01A1ng th\xEC gh\xE9 ta. Nh\u01B0ng t\u1ED1t nh\u1EA5t l\xE0 \u0111\u1EEBng \u0111\u1EC3 b\u1ECB th\u01B0\u01A1ng."
+  - NpcId: N003
+    DisplayName: "Th\u1EE3 b\xE1nh Pell"
+    Greeting: "B\xE1nh v\u1EEBa ra l\xF2! \u0102n m\u1ED9t mi\u1EBFng l\xE0 ch\u1EA1y nhanh g\u1EA5p \u0111\xF4i\u2026 \xEDt nh\u1EA5t l\xE0 ta tin v\u1EADy."
+  - NpcId: N004
+    DisplayName: "Th\u1EE3 s\u0103n Rowan"
+    Greeting: "\u0110\u1EEBng v\xE0o r\u1EEBng tay kh\xF4ng. L\u0169 cua trong \u0111\xF3 kh\xF4ng c\xF2n hi\u1EC1n nh\u01B0 tr\u01B0\u1EDBc."
+  - NpcId: N005
+    DisplayName: "\u0110\u1ED1c c\xF4ng Bolt"
+    Greeting: "\u0110\u01B0\u1EDDng l\xEAn n\xFAi l\u1EEDa gi\u1EDD ch\u1EC9 d\xE0nh cho k\u1EBB li\u1EC1u. Ng\u01B0\u01A1i li\u1EC1u ch\u1EE9?"
+  - NpcId: G001
+    DisplayName: Elderthorn
+    Greeting: "R\u1EEBng \u0111ang \u0111au. Ta nghe th\u1EA5y \u0111i\u1EC1u \u0111\xF3 trong t\u1EEBng chi\u1EBFc r\u1EC5."
+  - NpcId: G002
+    DisplayName: Kael
+    Greeting: "Cha t\xF4i t\u1EEBng r\xE8n \u1EDF \u0111\xE2y."
+  - NpcId: LUMI
+    DisplayName: Lumi
+    Greeting: 
+  Guests:
+  - Flag: guest_elderthorn
+    HeroId: hero_000001
+    DisplayName: Elderthorn
+  - Flag: guest_kael
+    HeroId: hero_000000
+    DisplayName: Kael

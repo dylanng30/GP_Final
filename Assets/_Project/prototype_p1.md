@@ -167,8 +167,8 @@ Thêm dạng biến hình cho hero khác: thêm model con (tắt sẵn, có Anim
 
 - Boss chưa có pha đánh riêng: pha 2 dùng cùng đòn với pha 1.
 - Lava, nước, đầm lầy chưa gây sát thương hay làm chậm.
-- Rương (`TreasureChest_*`) và bảng nhiệm vụ chỉ là mô hình.
-- Chưa có NavMesh. Quái và đồng đội đi thẳng theo hướng tới mục tiêu nên có thể kẹt sau cây, nhà, đá.
+- Rương (`TreasureChest_*`) và bảng cáo thị chỉ là mô hình.
+- NavMesh chỉ dùng cho tự chạy theo nhiệm vụ (xem `quest_system.md`). Quái và đồng đội vẫn đi thẳng theo hướng tới mục tiêu nên có thể kẹt sau cây, nhà, đá.
 - Chưa có UI báo đã qua checkpoint, chỉ ghi log.
 
 ## Đã kiểm tra (2026-11-27, qua Unity MCP)

@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3874feb6db8b94c83271f6dadbd390, type: 3}
+  m_Name: SQ003
+  m_EditorClassIdentifier: Game.Quests.Domain::Game.Quests.QuestSO
+  QuestId: SQ003
+  Title: "M\u1EA7m c\xE2y l\u1EA1c l\u1ED1i"
+  EnglishTitle: The Lost Sapling
+  Category: 1
+  Prerequisites:
+  - Q003
+  StartMode: 2
+  GiverNpcId: N002
+  StartLocationIds: []
+  StartHint: 
+  Objectives:
+  - Description: "Nh\u1EADn m\u1EA7m c\xE2y linh h\u1ED3n \u1EDF \u0111\u1EA7m l\u1EA7y"
+    Type: 2
+    TargetId: QI_SAPLING
+    LocationId: 
+    Required: 1
+    Stage: 0
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  - Description: "Mang m\u1EA7m c\xE2y v\u1EC1 \u0111\u1EC1n R\u1EEBng Thi\xEAng"
+    Type: 0
+    TargetId: LOC_GROVE_SHRINE
+    LocationId: 
+    Required: 1
+    Stage: 1
+    Optional: 0
+    Elements: 
+    RequireOvercoming: 0
+    RequireUltimate: 0
+    DropChance: 1
+    DropPity: 0
+    GrantedFlag: 
+    Dialogue: []
+    Reward:
+      Exp: 0
+      Gold: 0
+      Items: []
+  TimeLimit: 0
+  TurnInNpcId: 
+  Reward:
+    Exp: 0
+    Gold: 0
+    Items:
+    - ItemId: EQ_ACCESSORY_RARE
+      DisplayName: "Ph\u1EE5 ki\u1EC7n (Rare)"
+      Amount: 1
+  GrantedFlags: []
+  GatesOpenedOnStart: []
+  GatesOpenedOnComplete: []
+  OfferDialogue:
+  - SpeakerId: 
+    Text: "C\xF3 m\u1ED9t m\u1EA7m c\xE2y linh h\u1ED3n b\u1ECB l\u1EA1c \u1EDF \u0111\u1EA7m l\u1EA7y. \u0110\u01B0a n\xF3 v\u1EC1 \u0111\u1EC1n R\u1EEBng Thi\xEAng gi\xFAp ta, n\xF3 ch\u1EC9 s\u1ED1ng \u0111\u01B0\u1EE3c \u1EDF \u0111\xF3."
+  ActiveDialogue:
+  - SpeakerId: 
+    Text: "M\u1EA7m c\xE2y \u1EDF gi\u1EEFa \u0111\u1EA7m l\u1EA7y. \u0110\u01B0a n\xF3 v\u1EC1 \u0111\u1EC1n ph\xEDa b\u1EAFc nh\xE9."
+  TurnInDialogue:
+  - SpeakerId: LUMI
+    Text: "N\xF3 b\xE9n r\u1EC5 ngay k\xECa! Ch\u1EAFc Mirel s\u1EBD vui l\u1EAFm."
