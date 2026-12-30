@@ -14,11 +14,12 @@ Material:
   m_ValidKeywords:
   - AMBIENT
   - ANIME_SOFT
-  - DIFFUSE
+  - BASE_CONTRAST
+  - BASE_SATURATION
   - FOG
   - MATCAP_PERSPECTIVE
   - OUTLINE_PASS_DISABLED
-  - SHADOWS_ENABLED
+  - RIM
   - _DETAILBLEND_MULTIPLY
   - _DETAILUV_UV1
   - _HEIGHTCOLORSBLEND_ALPHA_BLEND
@@ -185,7 +186,7 @@ Material:
     - _CameraFadeStart: 0
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _Contrast: 1
+    - _Contrast: 1.1
     - _Cull: 2
     - _Cutoff: 0.5
     - _Cutout: 0
@@ -199,7 +200,7 @@ Material:
     - _DetailNormalMapScale: 1
     - _DetailUV: 0
     - _DetailVertexColors: 0
-    - _Diffuse: 1
+    - _Diffuse: 0
     - _DiffuseBrightness: 1
     - _DiffuseContrast: 1
     - _DiffusePerPixel: 0
@@ -276,12 +277,12 @@ Material:
     - _ReflectionAmount: 1
     - _ReflectionRim: 0
     - _ReflectionSpecular: 0
-    - _Rim: 0
+    - _Rim: 1
     - _RimAmount: 1
     - _RimBlend: 1
     - _RimContrast: 5
     - _RimInverse: 0
-    - _Saturation: 1
+    - _Saturation: 1.31
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _ShadowOverlayAnimation: 0
@@ -289,7 +290,7 @@ Material:
     - _ShadowOverlaySpeedU: 0.1
     - _ShadowOverlaySpeedV: 0.03
     - _ShadowOverlaySwayAmount: 0.01
-    - _ShadowsEnabled: 1
+    - _ShadowsEnabled: 0
     - _Smoothness: 0.44999996
     - _SmoothnessTextureChannel: 0
     - _SourceBlend: 1
@@ -349,7 +350,7 @@ Material:
     - _MatCapRot: {r: 0, g: 0, b: 0, a: 0}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _RimColor: {r: 1, g: 1, b: 1, a: 1}
+    - _RimColor: {r: 0.3160377, g: 1, b: 0.8050395, a: 1}
     - _RimDirection: {r: 0, g: 0, b: 0, a: 0}
     - _ShadowColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}

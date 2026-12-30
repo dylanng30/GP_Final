@@ -29,6 +29,8 @@ namespace Game.Combat.Feedback
             public Matrix4x4 Matrix;
         }
 
+        private const int GhostMeshLod = 4;
+
         private readonly List<Ghost> _ghosts = new List<Ghost>();
         private readonly Stack<Ghost> _ghostPool = new Stack<Ghost>();
         private readonly Stack<Mesh> _meshPool = new Stack<Mesh>();
@@ -117,6 +119,9 @@ namespace Game.Combat.Feedback
                 foreach (Part part in ghost.Parts)
                 {
                     if (part.Mesh == null) continue;
+
+                    // Bóng mờ không cần chi tiết. Không chọn LOD thì mỗi bóng vẽ lại cả hero ở độ chi tiết gốc.
+                    renderParams.forceMeshLod = Mathf.Min(GhostMeshLod, part.Mesh.lodCount - 1);
                     for (int sub = 0; sub < part.SubMeshCount; sub++)
                     {
                         Graphics.RenderMesh(renderParams, part.Mesh, sub, part.Matrix);

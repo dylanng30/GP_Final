@@ -194,6 +194,15 @@ MonoBehaviour:
   sinkDepth: 1.8
   respawnDelay: 10
   respawnGrowDuration: 0.45
+  sounds:
+    AlertKey: 
+    AlertCooldown: 6
+    AttackKey: 
+    HurtKey: 
+    DeathKey: 
+    RespawnKey: 
+    StepKey: 
+    StepDistance: 2.4
 --- !u!1 &8096019040302093786
 GameObject:
   m_ObjectHideFlags: 0
@@ -399,6 +408,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ad0d2bccfc05aba45afd7d922795f1f9, type: 3}
       propertyPath: m_Name
       value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 3076138552580877421, guid: ad0d2bccfc05aba45afd7d922795f1f9, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -167,6 +167,8 @@ namespace Game.Combat.Feedback
         internal static bool IsCharacterRenderer(Renderer candidate)
         {
             if (!candidate.enabled) return false;
+            // Mesh chỉ để đổ bóng không phải phần nhìn thấy của nhân vật.
+            if (candidate.shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly) return false;
             if (!(candidate is SkinnedMeshRenderer) && !(candidate is MeshRenderer)) return false;
             if (candidate.GetComponentInParent<Canvas>() != null) return false;
             if (candidate.GetComponentInParent<ActorHealthBar>() != null) return false;

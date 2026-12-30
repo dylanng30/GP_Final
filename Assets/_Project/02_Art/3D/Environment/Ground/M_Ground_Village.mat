@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Ground_Village
+  m_Shader: {fileID: 4800000, guid: 5b6827ac661b23443898c121494286c9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _DetailMap:
+        m_Texture: {fileID: 2800000, guid: 8f377a78ba7fc8f4ca597cc5f895513b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoadMask:
+        m_Texture: {fileID: 2800000, guid: b1b513edad370074f885c7ab721c5aa7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _DetailScale: 6
+    - _DirtStrength: 0.2
+    - _GrassStrength: 0.42
+    - _MacroScale: 41
+    - _MacroStrength: 0.22
+    - _RoadEdgeNoise: 0.45
+    - _RoadEdgeSoftness: 0.26
+    - _RockStrength: 0.7
+    - _ShadeAmbient: 0.3
+    m_Colors:
+    - _GrassColor: {r: 0.33999997, g: 0.69, b: 0.22999996, a: 1}
+    - _MaskRect: {r: -128.91547, g: 4.2565155, b: 0.00390625, a: 0.00390625}
+    - _RoadColor: {r: 0.78, g: 0.58, b: 0.32999998, a: 1}
+    - _RoadEdgeColor: {r: 0.52, g: 0.45, b: 0.21999997, a: 1}
+    - _RockColor: {r: 0.41999996, g: 0.36999997, b: 0.32999998, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
