@@ -27,17 +27,25 @@ MonoBehaviour:
   TotalCastDuration: 0.8
   AnimationSpeed: 1
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 9
   IndicatorRadius: 6
   IndicatorType: 2
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 0}
   CastVfxAttachPoint: 
   CastVfxScale: 1
   CastVfxLifetime: 0
   CastSoundKey: 
-  ExecuteSoundKey: 
+  ExecuteSoundKey: wood_forest
   CastAfterimage: 0
+  CastEffects: []
   Effects:
   - rid: 4882419973506465845
   - rid: 4882419973506465846
@@ -54,6 +62,12 @@ MonoBehaviour:
         Lifetime: 2
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
     - rid: 4882419973506465846
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:

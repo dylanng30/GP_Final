@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using Dylanng;
+using Game.Audio;
 using Game.Data.Gacha;
 using Game.UIs.Screens.Explore;
 using Game.Utilities;
@@ -18,6 +19,11 @@ namespace Game.UIs.Popups.Shop
         [SerializeField] private RollShopButton singleRollBtn, multiRollBtn;
         
         [SerializeField] private GachaShopItem[] gachaShopItems;
+
+        // Vật phẩm có tỉ lệ rơi từ mức này trở xuống thì dùng tiếng kết quả hiếm. Dữ liệu shop chưa có độ hiếm riêng.
+        private const float RareDropRate = 5f;
+        private const float ResultSoundDelay = 2f;
+        private Coroutine _resultSound;
 
         private PauseSystem _pauseSystem;
         
@@ -140,6 +146,8 @@ namespace Game.UIs.Popups.Shop
         {
             var curGachaShopItem = gachaShopItems[_currentShopIndex];
             var inventory = curGachaShopItem.InstanceRemoteData.Inventory;
+            bool hasResult = false;
+            bool hasRare = false;
 
             for (int i = 0; i < rollCount; i++)
             {
@@ -148,9 +156,23 @@ namespace Game.UIs.Popups.Shop
                     int resultIndex = curGachaShopItem.Weights.GetRandom();
                     var item = inventory[resultIndex];
                     Debug.Log(item.ItemId);
+                    hasResult = true;
+                    hasRare |= item.DropRate <= RareDropRate;
                     // Add item
                 } 
             }
+
+            if (!hasResult) return;
+            if (_resultSound != null) StopCoroutine(_resultSound);
+            _resultSound = StartCoroutine(PlayRollSounds(hasRare));
+        }
+
+        private static IEnumerator PlayRollSounds(bool hasRare)
+        {
+            GameSound.Play2D(SoundKeys.GachaRoll);
+            // Shop tạm dừng game nên phải chờ theo thời gian thực.
+            yield return new WaitForSecondsRealtime(ResultSoundDelay);
+            GameSound.Play2D(hasRare ? SoundKeys.GachaRare : SoundKeys.GachaNormal);
         }
 
         private IEnumerator LoadDataCoroutine()

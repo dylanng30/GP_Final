@@ -27,17 +27,25 @@ MonoBehaviour:
   TotalCastDuration: 0.6
   AnimationSpeed: 1
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 3
   IndicatorRadius: 2
   IndicatorType: 1
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 0}
   CastVfxAttachPoint: 
   CastVfxScale: 1
   CastVfxLifetime: 0
   CastSoundKey: 
-  ExecuteSoundKey: 
+  ExecuteSoundKey: earth_wall
   CastAfterimage: 0
+  CastEffects: []
   Effects:
   - rid: 4882419973506465813
   references:

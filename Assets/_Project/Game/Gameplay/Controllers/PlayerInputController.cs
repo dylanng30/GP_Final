@@ -120,6 +120,12 @@ namespace Game.Gameplay.Controllers
                 return;
             }
 
+            if (_hero.GetAbility(slot) != null && !_hero.CanUseSkill(slot))
+            {
+                Game.Audio.GameSound.Play2D(Game.Audio.SoundKeys.UiError);
+                return;
+            }
+
             ITargetable selected = _targetingSystem != null ? _targetingSystem.CurrentTarget : null;
             AimResult aim = AimResolver.Resolve(_hero, selected, _hero.GetAbility(slot));
 

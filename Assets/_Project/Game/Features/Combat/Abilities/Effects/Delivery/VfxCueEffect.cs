@@ -29,6 +29,8 @@ namespace Game.Combat.Abilities.Effects
         public bool KeepPrefabRotation = false;
         [Tooltip("Tắt sớm nếu skill bị ngắt trước khi kích hoạt. Dùng cho VFX tụ lực")]
         public bool StopWhenInterrupted = false;
+        [Tooltip("Tắt tiếng có sẵn trong prefab, bật khi skill đã có key âm thanh riêng")]
+        public bool MuteBuiltInAudio = false;
 
         private const float GroundProbeUp = 2f;
         private const float GroundProbeDistance = 8f;
@@ -57,6 +59,7 @@ namespace Game.Combat.Abilities.Effects
         private void Present(GameObject vfx, GameObject caster)
         {
             vfx.transform.localScale *= Scale;
+            if (MuteBuiltInAudio) VfxSpawner.MuteBuiltInAudio(vfx);
             if (StopWhenInterrupted) vfx.AddComponent<InterruptibleVfx>().Bind(caster);
             Object.Destroy(vfx, Lifetime);
         }

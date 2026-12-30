@@ -27,17 +27,25 @@ MonoBehaviour:
   TotalCastDuration: 0.6
   AnimationSpeed: 1
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 8
   IndicatorRadius: 2
   IndicatorType: 0
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 0}
   CastVfxAttachPoint: 
   CastVfxScale: 1
   CastVfxLifetime: 0
   CastSoundKey: 
-  ExecuteSoundKey: 
+  ExecuteSoundKey: water_shield
   CastAfterimage: 0
+  CastEffects: []
   Effects:
   - rid: 4882419973506465856
   - rid: 4882419973506465857
@@ -54,6 +62,12 @@ MonoBehaviour:
         Lifetime: 3
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882419973506465857
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Dylanng;
+using Game.Audio;
 using Game.Gameplay.Entities;
 using Game.Managers.Party;
 using UnityEngine;
@@ -77,6 +78,7 @@ namespace Game.World
                 _respawnPosition = checkpoint.Position;
                 _respawnRotation = checkpoint.Rotation;
                 GameLogger.Log($"[WorldRespawnService] Checkpoint: {checkpoint.name}");
+                GameSound.Play2D(SoundKeys.Checkpoint);
                 return;
             }
         }
@@ -92,6 +94,7 @@ namespace Game.World
             }
 
             party.SwitchActiveHero(0);
+            GameSound.Play2D(SoundKeys.HeroRevive);
             _wipeRoutine = null;
         }
 

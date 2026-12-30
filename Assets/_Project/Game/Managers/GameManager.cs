@@ -7,6 +7,7 @@ using Game.Managers.Hero;
 using Game.Managers.Item;
 using Game.Managers.Party;
 using Game.Combat.Abilities.Managers;
+using Game.UIs.Screens.Explore;
 using TCO_CustomSceneController;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -93,6 +94,7 @@ namespace Game.Managers
 
             // 2. Initialize UIManager
             uiManager.Initialize();
+            uiManager.OpenDefaultScreen = () => uiManager.OpenScreen<Screen_ExploreHUD>();
             
             yield return null;
 

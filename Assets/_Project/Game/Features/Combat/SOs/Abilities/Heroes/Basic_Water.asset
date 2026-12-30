@@ -27,6 +27,13 @@ MonoBehaviour:
   TargetLayerMask:
     serializedVersion: 2
     m_Bits: 64
+  MuzzleFlashPrefab: {fileID: 0}
+  MuzzleFlashScale: 1
+  ShootSoundKey: water_shot
+  ShootShake: 0.04
   IsMelee: 0
   Combo: []
   ComboResetTime: 1.5
+  HitsPerAttack: 1
+  SwingVfx: []
+  MoveLockDuration: 0

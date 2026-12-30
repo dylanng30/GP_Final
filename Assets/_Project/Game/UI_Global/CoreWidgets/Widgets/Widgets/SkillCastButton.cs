@@ -155,6 +155,7 @@ namespace Game.UIs.Widgets
             if (activeHero == null || !activeHero.CanUseSkill(skillIndex))
             {
                 eventData.pointerDrag = null; // Prevent drag
+                if (activeHero != null && !activeHero.IsCasting) Game.Audio.GameSound.Play2D(Game.Audio.SoundKeys.UiError);
                 return;
             }
 

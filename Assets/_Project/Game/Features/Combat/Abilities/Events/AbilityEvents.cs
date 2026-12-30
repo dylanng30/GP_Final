@@ -28,10 +28,14 @@ namespace Game.Combat.Abilities.Events
         public string AudioKey;
         public Vector3 Position;
 
-        public PlayAudioEvent(string audioKey, Vector3 position)
+        /// <summary>Lớn hơn 0 thì phát lặp trong chừng này giây.</summary>
+        public float LoopDuration;
+
+        public PlayAudioEvent(string audioKey, Vector3 position, float loopDuration = 0f)
         {
             AudioKey = audioKey;
             Position = position;
+            LoopDuration = loopDuration;
         }
     }
 
@@ -48,6 +52,12 @@ namespace Game.Combat.Abilities.Events
         /// <summary>Sát thương theo nhịp (DoT, vùng). Không gây hitstop hay đẩy lùi.</summary>
         public bool IsPeriodic;
 
+        /// <summary>Phần sát thương khiên đã đỡ.</summary>
+        public float Absorbed;
+
+        /// <summary>Đòn này làm vỡ lớp khiên cuối cùng.</summary>
+        public bool IsShieldBroken;
+
         public DamageDealtEvent(GameObject caster, GameObject target, float damage, GameElement element, Vector3 hitPoint, bool isCritical = false, ElementRelation relation = ElementRelation.Neutral, bool isPeriodic = false)
         {
             Caster = caster;
@@ -58,6 +68,8 @@ namespace Game.Combat.Abilities.Events
             IsCritical = isCritical;
             Relation = relation;
             IsPeriodic = isPeriodic;
+            Absorbed = 0f;
+            IsShieldBroken = false;
         }
     }
 
@@ -162,6 +174,16 @@ namespace Game.Combat.Abilities.Events
             Position = position;
             Rotation = rotation;
             Muzzle = muzzle;
+        }
+    }
+
+    public struct HeroJumpedEvent : IEvent
+    {
+        public GameObject Hero;
+
+        public HeroJumpedEvent(GameObject hero)
+        {
+            Hero = hero;
         }
     }
 

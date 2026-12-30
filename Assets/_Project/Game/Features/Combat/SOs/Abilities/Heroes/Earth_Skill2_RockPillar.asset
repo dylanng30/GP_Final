@@ -27,17 +27,25 @@ MonoBehaviour:
   TotalCastDuration: 0.6
   AnimationSpeed: 1
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 7
   IndicatorRadius: 2.5
   IndicatorType: 2
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 0}
   CastVfxAttachPoint: 
   CastVfxScale: 1
   CastVfxLifetime: 0
   CastSoundKey: 
-  ExecuteSoundKey: 
+  ExecuteSoundKey: earth_pillar_charge
   CastAfterimage: 0
+  CastEffects: []
   Effects:
   - rid: 4882419973506465833
   - rid: 4882419973506465834
@@ -54,11 +62,18 @@ MonoBehaviour:
         Lifetime: 2
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882419973506465834
       type: {class: DelayedEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Delay: 0.5
         Effects:
+        - rid: 7666493941861318879
         - rid: 4882419973506465835
     - rid: 4882419973506465835
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
@@ -119,3 +134,9 @@ MonoBehaviour:
         Status: {fileID: 11400000, guid: 91223463840376a41a5dfd98887d6847, type: 2}
         Chance: 1
         ApplyToCaster: 0
+    - rid: 7666493941861318879
+      type: {class: SoundCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        SoundKey: earth_pillar
+        Origin: 1
+        LoopDuration: 0

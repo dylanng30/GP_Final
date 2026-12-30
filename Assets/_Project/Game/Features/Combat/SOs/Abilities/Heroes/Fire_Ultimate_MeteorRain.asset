@@ -27,21 +27,32 @@ MonoBehaviour:
   TotalCastDuration: 1
   AnimationSpeed: 1.05
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 10
   IndicatorRadius: 5
   IndicatorType: 2
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 0}
   CastVfxAttachPoint: 
   CastVfxScale: 1
   CastVfxLifetime: 0
-  CastSoundKey: 
+  CastSoundKey: fire_meteor_cast
   ExecuteSoundKey: 
   CastAfterimage: 0
+  CastEffects: []
   Effects:
   - rid: 4882419973506465792
   - rid: 4882419973506465793
   - rid: 4882419973506465794
+  - rid: 7666493941861318872
+  - rid: 7666493941861318873
+  - rid: 7666493941861318874
   references:
     version: 2
     RefIds:
@@ -94,6 +105,12 @@ MonoBehaviour:
         Lifetime: 2
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882419973506465799
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -115,6 +132,12 @@ MonoBehaviour:
         Lifetime: 2
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882419973506465801
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -136,6 +159,12 @@ MonoBehaviour:
         Lifetime: 2
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882419973506465803
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -195,3 +224,39 @@ MonoBehaviour:
         Status: {fileID: 11400000, guid: fdf25618021e9a04f935892f09c61e7d, type: 2}
         Chance: 1
         ApplyToCaster: 0
+    - rid: 7666493941861318872
+      type: {class: DelayedEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Delay: 0
+        Effects:
+        - rid: 7666493941861318875
+    - rid: 7666493941861318873
+      type: {class: DelayedEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Delay: 0.25
+        Effects:
+        - rid: 7666493941861318876
+    - rid: 7666493941861318874
+      type: {class: DelayedEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Delay: 0.74999994
+        Effects:
+        - rid: 7666493941861318877
+    - rid: 7666493941861318875
+      type: {class: SoundCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        SoundKey: fire_meteor_fall
+        Origin: 1
+        LoopDuration: 0
+    - rid: 7666493941861318876
+      type: {class: SoundCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        SoundKey: fire_meteor_fall
+        Origin: 1
+        LoopDuration: 0
+    - rid: 7666493941861318877
+      type: {class: SoundCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        SoundKey: fire_meteor_fall
+        Origin: 1
+        LoopDuration: 0

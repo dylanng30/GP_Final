@@ -33,6 +33,8 @@ namespace Game.Combat.Feedback
             public Color AfterimageColor = new Color(1f, 1f, 1f, 0f);
             [Tooltip("Key âm thanh khi trúng đòn hệ này")]
             public string HitSoundKey = "";
+            [Tooltip("Tắt AudioSource có sẵn trong ImpactPrefab, để không chồng lên HitSoundKey")]
+            public bool MuteImpactPrefabAudio;
         }
 
         [Header("Âm thanh (key trong CombatSoundBank)")]
@@ -43,6 +45,15 @@ namespace Game.Combat.Feedback
         public string DeathSoundKey = "death";
         public string DashSoundKey = "dash";
         public string LandSoundKey = "land";
+        public string PlayerHurtSoundKey = "player_hurt";
+        public string ShieldHitSoundKey = "shield_hit";
+        public string ShieldBreakSoundKey = "shield_break";
+        public string HealSoundKey = "heal";
+        public string ReactionSoundKey = "reaction";
+        public string UltimateCastSoundKey = "ultimate_cast";
+        public string HeroDeathSoundKey = "hero_death";
+        [Tooltip("Bước chân của hero đang ở dạng khổng lồ")]
+        public string HeavyStepSoundKey = "step_titan";
 
         [Header("Vệt sáng bám theo lưỡi vũ khí")]
         [Tooltip("Renderer có tên chứa một trong các từ này được coi là lưỡi vũ khí. Hero có lưỡi thì dùng vệt bám kiếm thay cho vệt chém cố định")]

@@ -27,17 +27,25 @@ MonoBehaviour:
   TotalCastDuration: 0.65
   AnimationSpeed: 1.62
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 12
   IndicatorRadius: 0.6
   IndicatorType: 1
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 7143977819720774312, guid: c6b56aede8535c54898cb28941ed9498, type: 3}
   CastVfxAttachPoint: Muzzle
   CastVfxScale: 1
   CastVfxLifetime: 0.44
-  CastSoundKey: 
+  CastSoundKey: fire_charge_small
   ExecuteSoundKey: 
   CastAfterimage: 0
+  CastEffects: []
   Effects:
   - rid: 4882420420411129928
   references:
@@ -64,6 +72,12 @@ MonoBehaviour:
         Lifetime: 2
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882420420411129930
       type: {class: DamageEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:

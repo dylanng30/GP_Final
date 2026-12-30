@@ -15,11 +15,13 @@ MonoBehaviour:
   DisplayName: "Thi\xEAu \u0110\u1ED1t"
   Icon: {fileID: 0}
   Element: 4
+  IsBuff: 0
   Duration: 5
   StackPolicy: 0
   MaxStacks: 1
   ControlFlags: 0
   StatBuffs: []
+  StatBuffsFade: 0
   OutgoingDamageModifiers:
   - Element: 1
     Multiplier: 0.8
@@ -29,3 +31,14 @@ MonoBehaviour:
   ScaleMultiplier: 1
   LoopVfxPrefab: {fileID: 181232, guid: b9cf594d1d8302e4a884738a176ead3a, type: 3}
   VfxOffset: {x: 0, y: 1, z: 0}
+  LoopVfxScale: 1
+  ScaleTweenDuration: 0.35
+  ApplyVfxPrefab: {fileID: 0}
+  ApplyVfxScale: 1
+  RemoveVfxPrefab: {fileID: 0}
+  RemoveVfxScale: 1
+  ApplySoundKey: status_burn
+  RemoveSoundKey: 
+  RimColor: {r: 1, g: 0.8, b: 0.3, a: 0}
+  FootstepShake: 0
+  FootstepInterval: 0.38

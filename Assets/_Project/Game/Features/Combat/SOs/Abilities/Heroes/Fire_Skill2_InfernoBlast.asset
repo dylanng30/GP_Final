@@ -27,17 +27,25 @@ MonoBehaviour:
   TotalCastDuration: 1
   AnimationSpeed: 1.05
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 10
   IndicatorRadius: 3.5
   IndicatorType: 1
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 5845899033461526142, guid: c49ac8aaa785cc6429c8aee8f1aa6135, type: 3}
   CastVfxAttachPoint: ChargePoint
   CastVfxScale: 1
   CastVfxLifetime: 0.8
-  CastSoundKey: 
+  CastSoundKey: fire_charge_big
   ExecuteSoundKey: 
   CastAfterimage: 0
+  CastEffects: []
   Effects:
   - rid: 4882420420411129932
   references:
@@ -66,6 +74,12 @@ MonoBehaviour:
         Lifetime: 2.5
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882420420411129934
       type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -76,6 +90,12 @@ MonoBehaviour:
         Lifetime: 2.5
         FollowCaster: 0
         SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882420420411129935
       type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -86,6 +106,12 @@ MonoBehaviour:
         Lifetime: 3
         FollowCaster: 0
         SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882420420411129936
       type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -96,6 +122,12 @@ MonoBehaviour:
         Lifetime: 4
         FollowCaster: 0
         SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882420420411129937
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:

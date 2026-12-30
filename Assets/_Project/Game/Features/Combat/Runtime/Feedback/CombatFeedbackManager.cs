@@ -82,6 +82,8 @@ namespace Game.Combat.Feedback
             _screenFlash = ScreenFlash.Create(transform);
 
             if (GetComponent<CombatAudioPlayer>() == null) gameObject.AddComponent<CombatAudioPlayer>();
+            GetOrAdd<Game.Audio.PlayerAudio>(gameObject);
+            GetOrAdd<Game.Audio.UiAudio>(gameObject);
         }
 
         private void Start()
@@ -104,6 +106,8 @@ namespace Game.Combat.Feedback
             EventBus.Subscribe<AbilityCastStartedEvent>(OnAbilityCastStarted);
             EventBus.Subscribe<StatusAppliedEvent>(OnStatusApplied);
             EventBus.Subscribe<StatusRemovedEvent>(OnStatusRemoved);
+            EventBus.Subscribe<HealAppliedEvent>(OnHealApplied);
+            EventBus.Subscribe<ReactionTriggeredEvent>(OnReactionTriggered);
         }
 
         private void OnDisable()
@@ -121,6 +125,8 @@ namespace Game.Combat.Feedback
             EventBus.Unsubscribe<AbilityCastStartedEvent>(OnAbilityCastStarted);
             EventBus.Unsubscribe<StatusAppliedEvent>(OnStatusApplied);
             EventBus.Unsubscribe<StatusRemovedEvent>(OnStatusRemoved);
+            EventBus.Unsubscribe<HealAppliedEvent>(OnHealApplied);
+            EventBus.Unsubscribe<ReactionTriggeredEvent>(OnReactionTriggered);
 
             if (_isHitStopped) EndHitStop();
         }
@@ -148,6 +154,7 @@ namespace Game.Combat.Feedback
             Color elementColor = _config.GetColor(evt.Element);
 
             HitReaction reaction = GetOrAdd<HitReaction>(target.Transform.gameObject);
+            if (evt.IsShieldBroken) PlaySound(_config.ShieldBreakSoundKey, evt.Target.transform.position);
 
             if (evt.IsPeriodic)
             {
@@ -160,7 +167,7 @@ namespace Game.Combat.Feedback
             reaction.Squash(evt.IsCritical ? _config.CritSquashAmount : _config.SquashAmount, _config.SquashDuration);
 
             SpawnImpact(evt, target);
-            PlaySound(evt.IsCritical ? _config.CritSoundKey : HitSoundKey(evt.Element), evt.Target.transform.position);
+            PlayHitSound(evt, targetIsPlayer, isKill);
 
             if (!targetIsPlayer) ApplyPush(evt, target);
 
@@ -174,6 +181,30 @@ namespace Game.Combat.Feedback
                 RequestHitStop(_config.PlayerHurtHitStop);
                 Shake(_config.PlayerHurtShake);
             }
+        }
+
+        private void PlayHitSound(DamageDealtEvent evt, bool targetIsPlayer, bool isKill)
+        {
+            Vector3 position = evt.Target.transform.position;
+            bool isFullyAbsorbed = evt.Absorbed > 0f && evt.Absorbed >= evt.Damage - 0.01f;
+            if (isFullyAbsorbed)
+            {
+                if (!evt.IsShieldBroken) PlaySound(_config.ShieldHitSoundKey, position);
+                return;
+            }
+
+            PlaySound(evt.IsCritical ? _config.CritSoundKey : HitSoundKey(evt.Element), position);
+            if (targetIsPlayer && !isKill) PlaySound(_config.PlayerHurtSoundKey, position);
+        }
+
+        private void OnHealApplied(HealAppliedEvent evt)
+        {
+            if (evt.Target != null) PlaySound(_config.HealSoundKey, evt.Target.transform.position);
+        }
+
+        private void OnReactionTriggered(ReactionTriggeredEvent evt)
+        {
+            if (evt.Target != null) PlaySound(_config.ReactionSoundKey, evt.Target.transform.position);
         }
 
         private void SpawnImpact(DamageDealtEvent evt, ITargetable target)
@@ -191,6 +222,7 @@ namespace Game.Combat.Feedback
 
             float scale = _config.ImpactScale * (evt.IsCritical ? 1.25f : 1f);
             SpawnVfx(prefab, position, rotation, scale, _config.ImpactLifetime);
+            if (entry != null && entry.MuteImpactPrefabAudio) MuteLastVfx();
         }
 
         private void ApplyPush(DamageDealtEvent evt, ITargetable target)
@@ -226,12 +258,22 @@ namespace Game.Combat.Feedback
             GameElement element = actor != null ? actor.Element : GameElement.Physical;
             CombatFeedbackSO.ElementFeedback entry = _config.Get(element);
             GameObject prefab = FirstNonNull(entry != null ? entry.DeathPrefab : null, _config.DefaultDeathPrefab);
-            if (prefab == null) return;
 
             Collider body = evt.Actor.GetComponentInChildren<Collider>();
             Vector3 position = body != null ? body.bounds.center : evt.Actor.transform.position + Vector3.up;
+            string ownSoundKey = OwnDeathSoundKey(evt.Actor);
+            PlaySound(string.IsNullOrEmpty(ownSoundKey) ? _config.DeathSoundKey : ownSoundKey, position);
+            if (prefab == null) return;
+
             SpawnVfx(prefab, position, Quaternion.identity, 1f, _config.DeathLifetime);
-            PlaySound(_config.DeathSoundKey, position);
+            if (!string.IsNullOrEmpty(ownSoundKey)) MuteLastVfx();
+        }
+
+        /// <summary>Tiếng chết riêng của hero hoặc của loại quái, rỗng thì dùng tiếng chung.</summary>
+        private string OwnDeathSoundKey(GameObject actor)
+        {
+            if (actor.TryGetComponent(out Game.Monster.MonsterInstance monster)) return monster.Sounds.DeathKey;
+            return actor.TryGetComponent(out HeroInstance hero) && !string.IsNullOrEmpty(hero.HeroId) ? _config.HeroDeathSoundKey : null;
         }
 
         private string HitSoundKey(GameElement element)
@@ -501,6 +543,7 @@ namespace Game.Combat.Feedback
             if (ability.Type != AbilityType.ElementalBurst || evt.Caster != GetActiveHeroObject()) return;
 
             // Ultimate của người chơi: chậm thời gian, chớp màn hình, rung mạnh.
+            PlaySound(_config.UltimateCastSoundKey, caster.position);
             RequestTimeWarp(_config.UltimateSlowMoScale, _config.UltimateSlowMoDuration, true);
             Color flash = Color.Lerp(_config.ScreenFlashColor, color, 0.25f);
             flash.a = _config.ScreenFlashColor.a;
@@ -574,7 +617,7 @@ namespace Game.Combat.Feedback
             {
                 SpawnVfx(_config.LandDustPrefab, position, Quaternion.identity, _config.FootstepDustScale, 1.2f);
             }
-            PlaySound(_config.LandSoundKey, position);
+            PlaySound(_config.HeavyStepSoundKey, position);
         }
 
         #endregion
@@ -664,6 +707,8 @@ namespace Game.Combat.Feedback
 
             _activeVfx.Add(new ActiveVfx { Prefab = prefab, Instance = instance, ReleaseTime = Time.time + lifetime });
         }
+
+        private void MuteLastVfx() => VfxSpawner.MuteBuiltInAudio(_activeVfx[_activeVfx.Count - 1].Instance);
 
         /// <summary>VFX đi theo một xương (ví dụ mũi kiếm). Trả về pool khi hết thời gian.</summary>
         private void SpawnAttachedVfx(GameObject prefab, Transform attach, float scale, float lifetime)

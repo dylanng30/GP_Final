@@ -24,6 +24,8 @@ namespace Game.Combat.Feedback
             public float PitchMax = 1.05f;
             [Tooltip("Thời gian tối thiểu giữa hai lần phát cùng key, tránh chồng tiếng khi nhiều đòn trúng cùng lúc")]
             public float MinInterval = 0.04f;
+            [Tooltip("Phát đều hai tai, không theo vị trí. Dùng cho UI, thông báo, âm của riêng người chơi")]
+            public bool Is2D;
         }
 
         [Range(0f, 1f)] public float MasterVolume = 1f;

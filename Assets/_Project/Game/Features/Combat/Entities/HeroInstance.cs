@@ -448,7 +448,10 @@ namespace Game.Gameplay.Entities
 
         public void Jump()
         {
-            if (Status.CanMove && _motor.TryJump()) animatorController?.PlayJump();
+            if (!Status.CanMove || !_motor.TryJump()) return;
+
+            animatorController?.PlayJump();
+            EventBus.Publish(new HeroJumpedEvent(GameObjectCache));
         }
 
         public void Dash()

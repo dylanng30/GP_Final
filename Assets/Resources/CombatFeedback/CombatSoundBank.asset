@@ -24,6 +24,7 @@ MonoBehaviour:
     PitchMin: 0.9
     PitchMax: 1.1
     MinInterval: 0.04
+    Is2D: 0
   - Key: hit_metal
     Clips:
     - {fileID: 8300000, guid: b68fb8a8662027c49a4aaf5a77b35ad6, type: 3}
@@ -33,6 +34,7 @@ MonoBehaviour:
     PitchMin: 0.95
     PitchMax: 1.1
     MinInterval: 0.04
+    Is2D: 0
   - Key: hit_crit
     Clips:
     - {fileID: 8300000, guid: 321feb9f51af885488e5ed433aecd467, type: 3}
@@ -40,6 +42,7 @@ MonoBehaviour:
     PitchMin: 0.95
     PitchMax: 1.05
     MinInterval: 0.04
+    Is2D: 0
   - Key: swing
     Clips:
     - {fileID: 8300000, guid: 97a93348ae9ec424a9b78f55944f74b0, type: 3}
@@ -47,6 +50,7 @@ MonoBehaviour:
     PitchMin: 1.25
     PitchMax: 1.45
     MinInterval: 0.04
+    Is2D: 0
   - Key: swing_finisher
     Clips:
     - {fileID: 8300000, guid: c149a5b5299974c4183ac0b2ea58a9a0, type: 3}
@@ -54,6 +58,7 @@ MonoBehaviour:
     PitchMin: 1
     PitchMax: 1.1
     MinInterval: 0.04
+    Is2D: 0
   - Key: death
     Clips:
     - {fileID: 8300000, guid: e0f8074327731a947b02c18d90cc7085, type: 3}
@@ -61,6 +66,7 @@ MonoBehaviour:
     PitchMin: 0.95
     PitchMax: 1.05
     MinInterval: 0.04
+    Is2D: 0
   - Key: dash
     Clips:
     - {fileID: 8300000, guid: 96bbf34d7aee725449bb8a5f1a46bfbb, type: 3}
@@ -68,6 +74,7 @@ MonoBehaviour:
     PitchMin: 1.2
     PitchMax: 1.4
     MinInterval: 0.04
+    Is2D: 0
   - Key: land
     Clips:
     - {fileID: 8300000, guid: 96bbf34d7aee725449bb8a5f1a46bfbb, type: 3}
@@ -75,6 +82,7 @@ MonoBehaviour:
     PitchMin: 0.75
     PitchMax: 0.9
     MinInterval: 0.04
+    Is2D: 0
   - Key: lightning_charge
     Clips:
     - {fileID: 8300000, guid: 38fa730ebc563864098b9c9eafe0d34b, type: 3}
@@ -82,6 +90,7 @@ MonoBehaviour:
     PitchMin: 1.2
     PitchMax: 1.3
     MinInterval: 0.04
+    Is2D: 0
   - Key: lightning_bounce
     Clips:
     - {fileID: 8300000, guid: 715780c44280b5a478739a8d5c7221ce, type: 3}
@@ -90,6 +99,7 @@ MonoBehaviour:
     PitchMin: 0.95
     PitchMax: 1.1
     MinInterval: 0.04
+    Is2D: 0
   - Key: blade_wave
     Clips:
     - {fileID: 8300000, guid: 282f2e6fd1d7d854d8e2258943dbdcb1, type: 3}
@@ -97,6 +107,7 @@ MonoBehaviour:
     PitchMin: 0.95
     PitchMax: 1.05
     MinInterval: 0.04
+    Is2D: 0
   - Key: titan_cast
     Clips:
     - {fileID: 8300000, guid: 379861d1be890dc43b0fca641f1a7591, type: 3}
@@ -104,6 +115,7 @@ MonoBehaviour:
     PitchMin: 0.9
     PitchMax: 0.95
     MinInterval: 0.04
+    Is2D: 0
   - Key: titan_apply
     Clips:
     - {fileID: 8300000, guid: 79c3cb7a26813d146b07c293b0324039, type: 3}
@@ -111,6 +123,7 @@ MonoBehaviour:
     PitchMin: 0.8
     PitchMax: 0.85
     MinInterval: 0.04
+    Is2D: 0
   - Key: titan_end
     Clips:
     - {fileID: 8300000, guid: 8b3848d6900879843a1ffd2a0ce93090, type: 3}
@@ -118,3 +131,524 @@ MonoBehaviour:
     PitchMin: 0.9
     PitchMax: 1
     MinInterval: 0.04
+    Is2D: 0
+  - Key: boss_death
+    Clips:
+    - {fileID: 8300000, guid: 30e64da7112c55044970e49819b89d8e, type: 3}
+    Volume: 0.8
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 1
+    Is2D: 0
+  - Key: boss_roar
+    Clips:
+    - {fileID: 8300000, guid: 8a11635d22834fd49b744eb77e6e8ef3, type: 3}
+    Volume: 0.8
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 3
+    Is2D: 0
+  - Key: boss_step
+    Clips:
+    - {fileID: 8300000, guid: 5516f087737f0444b997d67f24fe5e6e, type: 3}
+    - {fileID: 8300000, guid: 707403038f40eb543afe994060e7d37d, type: 3}
+    - {fileID: 8300000, guid: 217c3b8343a60424d9fb9df312aac7c3, type: 3}
+    Volume: 0.45
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: checkpoint
+    Clips:
+    - {fileID: 8300000, guid: 140b129f4e556774bb04b0c8eef1e566, type: 3}
+    Volume: 0.5
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 1
+    Is2D: 1
+  - Key: crab_alert
+    Clips:
+    - {fileID: 8300000, guid: 86d1f6e959c50674687b41d915295869, type: 3}
+    - {fileID: 8300000, guid: ed5c4dc8bf665ff4eb59853e46db378a, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.3
+    Is2D: 0
+  - Key: crab_attack
+    Clips:
+    - {fileID: 8300000, guid: d99bed1e2157dd64aa46115ce6c6b62d, type: 3}
+    - {fileID: 8300000, guid: 341d223380a9cff4da12709e628ce5cb, type: 3}
+    - {fileID: 8300000, guid: 4eaf1861b31f69f4887dbb9a0f5db771, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.08
+    Is2D: 0
+  - Key: crab_death
+    Clips:
+    - {fileID: 8300000, guid: b27a8fb6f6a15cc40a82568f4bc61646, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.1
+    Is2D: 0
+  - Key: crab_hurt
+    Clips:
+    - {fileID: 8300000, guid: 713cff07f9d6b224782304c4ed3a2945, type: 3}
+    - {fileID: 8300000, guid: 18001c55537457841a3964f8d8aeade4, type: 3}
+    - {fileID: 8300000, guid: 1f9b353429adae042b6eb46c1a883af6, type: 3}
+    Volume: 0.4
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.12
+    Is2D: 0
+  - Key: crab_respawn
+    Clips:
+    - {fileID: 8300000, guid: af815afc4fd9bc04392d23ca21310fba, type: 3}
+    Volume: 0.45
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: earth_guard
+    Clips:
+    - {fileID: 8300000, guid: c5853c30b6b590f4c95cbbffd720fb1b, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: earth_pillar
+    Clips:
+    - {fileID: 8300000, guid: f56b1ed14f6770f439ea1d5a64923b64, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: earth_pillar_charge
+    Clips:
+    - {fileID: 8300000, guid: 1a22d4e4ed1024c4f938d8ea97f2733f, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: earth_wall
+    Clips:
+    - {fileID: 8300000, guid: c652f7c831e584d4b87de3ee6f5386cf, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: fire_charge_big
+    Clips:
+    - {fileID: 8300000, guid: b782771e6f7e60e4d8dbd5a4599b2297, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: fire_charge_small
+    Clips:
+    - {fileID: 8300000, guid: 43a9a788838f41546b0754082483992c, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: fire_meteor_cast
+    Clips:
+    - {fileID: 8300000, guid: 1716e84a534a3854695ec4ec89004519, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: fire_meteor_fall
+    Clips:
+    - {fileID: 8300000, guid: cb0b8313d6e26ba4aa8a46d84ce9cb95, type: 3}
+    - {fileID: 8300000, guid: 548198ed6ecb00245a50bb6cf73ef1e9, type: 3}
+    Volume: 0.45
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: gacha_normal
+    Clips:
+    - {fileID: 8300000, guid: a4c00c5cfc75a4247b8ec438910d2637, type: 3}
+    Volume: 0.55
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.1
+    Is2D: 1
+  - Key: gacha_rare
+    Clips:
+    - {fileID: 8300000, guid: 718ea1f9c07c00d46b78cc692ffc07de, type: 3}
+    Volume: 0.6
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.1
+    Is2D: 1
+  - Key: gacha_roll
+    Clips:
+    - {fileID: 8300000, guid: 433b4b6a6a5977f4b9b8105d81fb79c9, type: 3}
+    Volume: 0.55
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.1
+    Is2D: 1
+  - Key: heal
+    Clips:
+    - {fileID: 8300000, guid: 648b3cb80466f5848bb9eda24dcc5503, type: 3}
+    Volume: 0.4
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.8
+    Is2D: 0
+  - Key: hero_death
+    Clips:
+    - {fileID: 8300000, guid: 35f2a798d330d5f4cb412d7e058b616f, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: hero_revive
+    Clips:
+    - {fileID: 8300000, guid: d30b157a52650a34a92b4df15175665a, type: 3}
+    Volume: 0.55
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 1
+    Is2D: 1
+  - Key: hero_swap
+    Clips:
+    - {fileID: 8300000, guid: a4855c6d2e093074fa50bd0aaeb28efb, type: 3}
+    Volume: 0.45
+    PitchMin: 0.98
+    PitchMax: 1.02
+    MinInterval: 0.15
+    Is2D: 1
+  - Key: hit_earth
+    Clips:
+    - {fileID: 8300000, guid: 0c8b466fd26faa1409c4d9df177782d2, type: 3}
+    - {fileID: 8300000, guid: d4d77ed9095eb9e4f8192be691bd4a99, type: 3}
+    - {fileID: 8300000, guid: b44c5e4f3cb15404ea077003fdf97499, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: hit_fire
+    Clips:
+    - {fileID: 8300000, guid: c5a7b21ac251d804189d91c31a87bd80, type: 3}
+    - {fileID: 8300000, guid: 9b706a7257cf037408a8675946aa0f56, type: 3}
+    - {fileID: 8300000, guid: e6e366fc5eb70e14eb10e6f14541fdd8, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: hit_water
+    Clips:
+    - {fileID: 8300000, guid: 6c4a4799745adf04395da5894f0155ea, type: 3}
+    - {fileID: 8300000, guid: 779bc3ce11884a645b323e6f8ae1ad0e, type: 3}
+    - {fileID: 8300000, guid: 3e09dcaad7577e4408249f4e100a5120, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: hit_wood
+    Clips:
+    - {fileID: 8300000, guid: c9d16fc2690dbe548b87572813837f1c, type: 3}
+    - {fileID: 8300000, guid: c9f82c9770fd13c4dae5aa3ad66a7ffa, type: 3}
+    - {fileID: 8300000, guid: 2ac760ab5977cc94b897c4b073ccfa90, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: jump
+    Clips:
+    - {fileID: 8300000, guid: 7540e4ea54ed2a5468aadc621e157649, type: 3}
+    - {fileID: 8300000, guid: d38ca317af7894545a5b2865d5764ed6, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.1
+    Is2D: 0
+  - Key: lock_on
+    Clips:
+    - {fileID: 8300000, guid: 5b5584061b1438f4d9287b6daa811a5b, type: 3}
+    Volume: 0.45
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.1
+    Is2D: 1
+  - Key: player_hurt
+    Clips:
+    - {fileID: 8300000, guid: 432105cba95bcb54e86e267d7c29d280, type: 3}
+    - {fileID: 8300000, guid: 4e5a43a505506364f98363c03c203a8e, type: 3}
+    Volume: 0.4
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.25
+    Is2D: 1
+  - Key: portal
+    Clips:
+    - {fileID: 8300000, guid: 98cf655e87006924ead190b2ad84327e, type: 3}
+    Volume: 0.55
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 1
+    Is2D: 1
+  - Key: reaction
+    Clips:
+    - {fileID: 8300000, guid: 54460dd1fc968ff40be5a56a0d18a4ec, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: shield_break
+    Clips:
+    - {fileID: 8300000, guid: ed87593c1063df147a0453da20d8d319, type: 3}
+    Volume: 0.65
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.3
+    Is2D: 0
+  - Key: shield_hit
+    Clips:
+    - {fileID: 8300000, guid: 2a3e2eb4f3310884f8508cbd255f8626, type: 3}
+    - {fileID: 8300000, guid: a1f2d478e5e959c42b6cdcafc68c48d7, type: 3}
+    - {fileID: 8300000, guid: 6b65e83f5f1efd44d94640de9e355ec2, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.08
+    Is2D: 0
+  - Key: skill_ready
+    Clips:
+    - {fileID: 8300000, guid: 3b6dbcc66810e1b4b80e27247e5d36ff, type: 3}
+    Volume: 0.35
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.2
+    Is2D: 1
+  - Key: status_armor_break
+    Clips:
+    - {fileID: 8300000, guid: 41a647104ea70484796a796852fe4229, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: status_burn
+    Clips:
+    - {fileID: 8300000, guid: 5e4b68330fd0687448b14d2efd262017, type: 3}
+    Volume: 0.45
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: status_petrify
+    Clips:
+    - {fileID: 8300000, guid: 9c5df912392f0ed44a8a126f552ed54d, type: 3}
+    Volume: 0.55
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: status_petrify_break
+    Clips:
+    - {fileID: 8300000, guid: f5a2f8c3b2127f44582d92045caf7812, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: status_root
+    Clips:
+    - {fileID: 8300000, guid: 8dba4826b4512cc4798d0e272c0396a0, type: 3}
+    Volume: 0.5
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: status_stun
+    Clips:
+    - {fileID: 8300000, guid: f6158a30f1db2d04b97ff0a9186dee8f, type: 3}
+    Volume: 0.45
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: status_wet
+    Clips:
+    - {fileID: 8300000, guid: ade4c0af62f17934986128a755d262c3, type: 3}
+    Volume: 0.45
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: step_grass
+    Clips:
+    - {fileID: 8300000, guid: 548ed7ab954e4564b8d8607b5ef031c9, type: 3}
+    - {fileID: 8300000, guid: 43bef89b8bbc0e4469803f160c60a40c, type: 3}
+    - {fileID: 8300000, guid: ab29e2cfb8311a64ebe76ab536d1922e, type: 3}
+    - {fileID: 8300000, guid: d7a69d3980019a04a985d4cdd732573d, type: 3}
+    Volume: 0.55
+    PitchMin: 0.92
+    PitchMax: 1.08
+    MinInterval: 0.12
+    Is2D: 0
+  - Key: step_stone
+    Clips:
+    - {fileID: 8300000, guid: 3ee9ff87e90d5f14cb469f1f5388f704, type: 3}
+    - {fileID: 8300000, guid: 45404a0cfb2c1cc4795231e61ccf71bc, type: 3}
+    - {fileID: 8300000, guid: 4df15dd0e5596014fa7eb046b70d2488, type: 3}
+    - {fileID: 8300000, guid: 326f3c0813e57864394161f03fad1e95, type: 3}
+    Volume: 0.5
+    PitchMin: 0.92
+    PitchMax: 1.08
+    MinInterval: 0.12
+    Is2D: 0
+  - Key: step_titan
+    Clips:
+    - {fileID: 8300000, guid: 8bc811af0de77e445b1b82d2ecc6446e, type: 3}
+    - {fileID: 8300000, guid: a95e65d08a7487443955798bbeb137ac, type: 3}
+    - {fileID: 8300000, guid: 807995edab368064fad07035454a9418, type: 3}
+    Volume: 0.45
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.2
+    Is2D: 0
+  - Key: step_wood
+    Clips:
+    - {fileID: 8300000, guid: d16744249cd210e478df01b7447401cc, type: 3}
+    - {fileID: 8300000, guid: 5d2b694f3cf37b54b8ca57f2e0eace4c, type: 3}
+    - {fileID: 8300000, guid: 7e2554f65c1d66243a9d5247eaaa8796, type: 3}
+    - {fileID: 8300000, guid: 3df37b49b93c2ad4580b90545531e39b, type: 3}
+    Volume: 0.5
+    PitchMin: 0.92
+    PitchMax: 1.08
+    MinInterval: 0.12
+    Is2D: 0
+  - Key: ui_click
+    Clips:
+    - {fileID: 8300000, guid: 880885978af7bc240ad83cc19806fbce, type: 3}
+    Volume: 0.7
+    PitchMin: 0.98
+    PitchMax: 1.02
+    MinInterval: 0.03
+    Is2D: 1
+  - Key: ui_close
+    Clips:
+    - {fileID: 8300000, guid: 0cac575e280f05c4ebebae1e6acdd3c6, type: 3}
+    Volume: 0.45
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.1
+    Is2D: 1
+  - Key: ui_confirm
+    Clips:
+    - {fileID: 8300000, guid: eae5c766f93e4944880fbc4daa42cdb8, type: 3}
+    Volume: 0.55
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.1
+    Is2D: 1
+  - Key: ui_error
+    Clips:
+    - {fileID: 8300000, guid: a94d713a64dc799479979b841256d2cc, type: 3}
+    Volume: 0.4
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.25
+    Is2D: 1
+  - Key: ui_open
+    Clips:
+    - {fileID: 8300000, guid: 89808898062a71d4db4f4559195f2ba3, type: 3}
+    Volume: 0.45
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.1
+    Is2D: 1
+  - Key: ultimate_cast
+    Clips:
+    - {fileID: 8300000, guid: 5628e161fe86e344e8655348f88e0be1, type: 3}
+    Volume: 0.55
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.3
+    Is2D: 1
+  - Key: ultimate_ready
+    Clips:
+    - {fileID: 8300000, guid: e65b5cf2cd3a19c42b749f4c40d07aa0, type: 3}
+    Volume: 0.4
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 1
+    Is2D: 1
+  - Key: water_rain_loop
+    Clips:
+    - {fileID: 8300000, guid: a57fd99d485a96a4f92e78cf4f076f5c, type: 3}
+    Volume: 0.6
+    PitchMin: 1
+    PitchMax: 1
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: water_shield
+    Clips:
+    - {fileID: 8300000, guid: a415120e40d5e29448f028b745ffb77c, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: water_shot
+    Clips:
+    - {fileID: 8300000, guid: 1b1389cc1a29ae74aa0bbe916da22092, type: 3}
+    - {fileID: 8300000, guid: 3204efc44fb47fa4fa7326566d4c5615, type: 3}
+    Volume: 0.4
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: water_tide
+    Clips:
+    - {fileID: 8300000, guid: 1246baf275bbada45ac37519c82da0fc, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: wood_entangle
+    Clips:
+    - {fileID: 8300000, guid: d6af0e9f9db2993409bbb0199423d7b4, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: wood_forest
+    Clips:
+    - {fileID: 8300000, guid: 05159f054dc95334e9efee33d0504ea9, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0
+  - Key: wood_shockwave
+    Clips:
+    - {fileID: 8300000, guid: c59ea1202a0a3cb499b006a101e545c6, type: 3}
+    Volume: 0.6
+    PitchMin: 0.95
+    PitchMax: 1.05
+    MinInterval: 0.05
+    Is2D: 0

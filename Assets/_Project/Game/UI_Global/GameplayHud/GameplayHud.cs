@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Dylanng;
+using Game.Audio;
 using Game.Data.Hero;
 using Game.Events;
 using Game.Gameplay.Entities;
@@ -73,6 +74,10 @@ namespace Game.UIs.Hud
             menuBtn.onClick.AddListener(OnMenuClicked);
             shopBtn.onClick.AddListener(OnShopClicked);
             herosBtn.onClick.AddListener(OnHerosClicked);
+
+            // Nhảy và lướt đã có tiếng riêng.
+            UiClickSound.SetKey(jumpBtn, string.Empty);
+            UiClickSound.SetKey(dashBtn, string.Empty);
 
             EventBus.Subscribe<PartyHeroesSpawnedEvent>(OnPartyHeroesSpawned);
             EventBus.Subscribe<ActiveHeroChangedEvent>(OnActiveHeroChanged);

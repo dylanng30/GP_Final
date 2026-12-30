@@ -36,6 +36,7 @@ namespace Game.UIs.Screens.Hero
             changeHeroesBtn.onClick.AddListener(() => SwitchMode(HeroCollectionMode.ChangeHeroes));
             confirmBtn.onClick.AddListener(() => SwitchMode(HeroCollectionMode.Normal));
             if (closeBtn != null) closeBtn.onClick.AddListener(OnCloseButtonClicked);
+            Game.Audio.UiClickSound.SetKey(confirmBtn, Game.Audio.SoundKeys.UiConfirm);
             
             RefreshCollection();
         }

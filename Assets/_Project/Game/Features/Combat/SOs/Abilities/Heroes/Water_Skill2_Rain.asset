@@ -27,10 +27,17 @@ MonoBehaviour:
   TotalCastDuration: 0.6
   AnimationSpeed: 1
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 9
   IndicatorRadius: 4
   IndicatorType: 2
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 0}
   CastVfxAttachPoint: 
   CastVfxScale: 1
@@ -38,9 +45,11 @@ MonoBehaviour:
   CastSoundKey: 
   ExecuteSoundKey: 
   CastAfterimage: 0
+  CastEffects: []
   Effects:
   - rid: 4882419973506465828
   - rid: 4882419973506465829
+  - rid: 7666493941861318878
   references:
     version: 2
     RefIds:
@@ -54,6 +63,12 @@ MonoBehaviour:
         Lifetime: 5
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 0
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
     - rid: 4882419973506465829
       type: {class: ZoneDamageEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -65,3 +80,9 @@ MonoBehaviour:
         ZoneVFXPrefab: {fileID: 6097375705464894090, guid: 0b6a915f565219f48a7b688b76a04d55, type: 3}
         AppliedStatus: {fileID: 11400000, guid: 01f4dbd10f9142a459cd28b1ad9722e6, type: 2}
         IsAura: 0
+    - rid: 7666493941861318878
+      type: {class: SoundCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        SoundKey: water_rain_loop
+        Origin: 1
+        LoopDuration: 5

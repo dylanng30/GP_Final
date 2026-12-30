@@ -1,0 +1,16 @@
+{
+    "name": "Game.Shaders",
+    "rootNamespace": "Game.Shaders",
+    "references": [
+        "Dylanng"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

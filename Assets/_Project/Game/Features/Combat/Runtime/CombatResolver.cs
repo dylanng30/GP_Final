@@ -16,6 +16,9 @@ namespace Game.Combat
     /// </summary>
     public sealed class CombatResolver : ServiceBase
     {
+        // Tổng khiên cộng trừ số thực nên có thể còn dư một chút sau khi vỡ.
+        private const float ShieldEpsilon = 0.01f;
+
         private readonly CombatRulesSO _rules;
         private readonly DamagePipeline _damagePipeline;
         private readonly List<ReactionRuleSO> _matchedReactions = new List<ReactionRuleSO>();
@@ -67,10 +70,14 @@ namespace Game.Combat
 
             DamageResult result = _damagePipeline.Run(request);
 
-            targetable.Health.TakeDamage(result.Amount);
+            DamageOutcome outcome = targetable.Health.TakeDamage(result.Amount);
 
             EventBus.Publish(new DamageDealtEvent(
-                source, targetable.Transform.gameObject, result.Amount, element, hitPoint, result.IsCritical, result.Relation, isPeriodic));
+                source, targetable.Transform.gameObject, result.Amount, element, hitPoint, result.IsCritical, result.Relation, isPeriodic)
+            {
+                Absorbed = outcome.Absorbed,
+                IsShieldBroken = outcome.Absorbed > 0f && targetable.Health.Shields.Total <= ShieldEpsilon
+            });
 
             return result;
         }

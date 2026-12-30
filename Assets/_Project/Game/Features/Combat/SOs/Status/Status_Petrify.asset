@@ -15,11 +15,13 @@ MonoBehaviour:
   DisplayName: "H\xF3a \u0110\xE1"
   Icon: {fileID: 0}
   Element: 5
+  IsBuff: 0
   Duration: 2
   StackPolicy: 0
   MaxStacks: 1
   ControlFlags: 3
   StatBuffs: []
+  StatBuffsFade: 0
   OutgoingDamageModifiers: []
   TickInterval: 0
   TickDamage: 0
@@ -27,3 +29,14 @@ MonoBehaviour:
   ScaleMultiplier: 1
   LoopVfxPrefab: {fileID: 0}
   VfxOffset: {x: 0, y: 1, z: 0}
+  LoopVfxScale: 1
+  ScaleTweenDuration: 0.35
+  ApplyVfxPrefab: {fileID: 0}
+  ApplyVfxScale: 1
+  RemoveVfxPrefab: {fileID: 0}
+  RemoveVfxScale: 1
+  ApplySoundKey: status_petrify
+  RemoveSoundKey: status_petrify_break
+  RimColor: {r: 1, g: 0.8, b: 0.3, a: 0}
+  FootstepShake: 0
+  FootstepInterval: 0.38

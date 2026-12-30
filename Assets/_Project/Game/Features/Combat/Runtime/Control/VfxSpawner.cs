@@ -20,5 +20,11 @@ namespace Game.Combat
 
             return vfx;
         }
+
+        /// <summary>Tắt tiếng có sẵn trong prefab VFX khi đã có âm riêng trong CombatSoundBank.</summary>
+        public static void MuteBuiltInAudio(GameObject vfx)
+        {
+            foreach (AudioSource source in vfx.GetComponentsInChildren<AudioSource>(true)) source.enabled = false;
+        }
     }
 }

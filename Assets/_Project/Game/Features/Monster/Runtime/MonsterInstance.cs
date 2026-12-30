@@ -62,6 +62,11 @@ namespace Game.Monster
         [SerializeField] private float respawnDelay = 10f;
         [SerializeField] private float respawnGrowDuration = 0.45f;
 
+        [Header("--- SOUND ---")]
+        [SerializeField] private MonsterSounds sounds = new MonsterSounds();
+
+        private float _nextAlertTime;
+        private Game.Audio.StrideCounter _stride;
         private HeroInstance _actor;
         private EnemyBotController _bot;
         private CharacterController _body;
@@ -80,6 +85,7 @@ namespace Game.Monster
         public Vector3 SpawnPosition => _spawnPosition;
         public string DisplayName => displayName;
         public string EnemyId => enemyId;
+        public MonsterSounds Sounds => sounds;
 
         /// <summary>Đã chết, xác đã biến mất và không tự hồi sinh.</summary>
         public bool IsGoneForGood { get; private set; }
@@ -116,18 +122,47 @@ namespace Game.Monster
         {
             _actor.Health.Died += OnDied;
             EventBus.Subscribe<DamageDealtEvent>(OnDamageDealt);
+            EventBus.Subscribe<MeleeAttackStartedEvent>(OnMeleeAttackStarted);
+            if (_bot != null) _bot.TargetAcquired += OnTargetAcquired;
         }
 
         private void OnDisable()
         {
             _actor.Health.Died -= OnDied;
             EventBus.Unsubscribe<DamageDealtEvent>(OnDamageDealt);
+            EventBus.Unsubscribe<MeleeAttackStartedEvent>(OnMeleeAttackStarted);
+            if (_bot != null) _bot.TargetAcquired -= OnTargetAcquired;
             if (visualRoot != null) visualRoot.DOKill();
+        }
+
+        private void PlaySound(string key) => Game.Audio.GameSound.Play(key, transform.position);
+
+        private void OnTargetAcquired()
+        {
+            // Mục tiêu ra vào tầm liên tục thì không kêu lại ngay.
+            if (Time.time < _nextAlertTime) return;
+
+            _nextAlertTime = Time.time + sounds.AlertCooldown;
+            PlaySound(sounds.AlertKey);
+        }
+
+        private void OnMeleeAttackStarted(MeleeAttackStartedEvent evt)
+        {
+            if (evt.Attacker == gameObject) PlaySound(sounds.AttackKey);
+        }
+
+        private void UpdateFootsteps()
+        {
+            if (string.IsNullOrEmpty(sounds.StepKey)) return;
+
+            bool isWalking = _actor.IsGrounded && _actor.Status.CanMove && _actor.CurrentMoveInput.sqrMagnitude > 0.01f;
+            if (_stride.Tick(transform.position, isWalking, sounds.StepDistance)) PlaySound(sounds.StepKey);
         }
 
         /// <summary>Bị đánh từ ngoài tầm phát hiện thì vẫn quay sang đuổi kẻ tấn công.</summary>
         private void OnDamageDealt(DamageDealtEvent evt)
         {
+            if (evt.Target == gameObject && !evt.IsPeriodic && !_actor.IsDead) PlaySound(sounds.HurtKey);
             if (evt.Target != gameObject || evt.Caster == null || _bot == null || !_bot.enabled) return;
             if (_actor.IsDead || _bot.CurrentTarget != null) return;
 
@@ -143,6 +178,7 @@ namespace Game.Monster
                 return;
             }
 
+            UpdateFootsteps();
             if (!healOnReturn || _bot == null) return;
 
             if (_bot.CurrentTarget != null)
@@ -283,6 +319,7 @@ namespace Game.Monster
             if (visualRoot != null) visualRoot.DOScale(_visualScale, respawnGrowDuration).SetEase(Ease.OutBack);
 
             if (_bot != null) _bot.enabled = true;
+            PlaySound(sounds.RespawnKey);
         }
     }
 }

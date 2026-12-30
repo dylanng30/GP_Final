@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Game.UIs.Screens.Explore;
 
 namespace Dylanng
 {
@@ -41,6 +40,19 @@ namespace Dylanng
 
         //------------------------------------------------------------------------------------------------------------//
         
+        /// <summary>
+        /// Mở màn hình mặc định khi load scene mà chưa có screen nào. Tầng Game gán vào,
+        /// để assembly Dylanng không phải tham chiếu ngược lên Game.
+        /// </summary>
+        public Action OpenDefaultScreen { get; set; }
+
+        /// <summary>Vừa tạo xong một màn hình hoặc popup từ prefab.</summary>
+        public event Action<UIBase> UiCreated;
+
+        /// <summary>Người chơi mở, đóng một màn hình hoặc popup. Không báo khi HUD tự đổi qua lại.</summary>
+        public event Action WindowOpened;
+        public event Action WindowClosed;
+
         public override void Initialize()
         {
             ServiceLocator.Register<UIManager>(this);
@@ -58,14 +70,13 @@ namespace Dylanng
         private void OnGameBooted(GameBootedEvent evt)
         {
             // Do not open UI here, wait for SceneLoadedEvent
-            // OpenScreen<Screen_ExploreHUD>();
         }
 
         private void OnSceneLoaded(SceneLoadedEvent evt)
         {
             if (ScreenStack.Count == 0)
             {
-                OpenScreen<Screen_ExploreHUD>();
+                OpenDefaultScreen?.Invoke();
             }
         }
         protected Dictionary<Type, UIBase> BuildPrefabDictionary()
@@ -96,6 +107,7 @@ namespace Dylanng
                     T newInstance = Instantiate(prefab as T, parent);
                     newInstance.Initialize();
                     UIInstances.Add(type, newInstance);
+                    UiCreated?.Invoke(newInstance);
                     return newInstance;
                 }
                 catch (Exception ex)
@@ -123,7 +135,8 @@ namespace Dylanng
             
             if (screen != null)
             {
-                if (ScreenStack.Count > 0)
+                bool isStacked = ScreenStack.Count > 0;
+                if (isStacked)
                 {
                     ScreenStack.Peek().Hide();
                 }
@@ -131,6 +144,7 @@ namespace Dylanng
                 screen.Setup(data);
                 screen.Show();
                 ScreenStack.Push(screen);
+                if (isStacked) WindowOpened?.Invoke();
             }
             
             return screen;
@@ -153,6 +167,7 @@ namespace Dylanng
                 screen.Hide();
 
                 _screenStack.Peek().Show();
+                WindowClosed?.Invoke();
             }
         }
         
@@ -178,6 +193,7 @@ namespace Dylanng
                 popup.Setup(data);
                 popup.Show();
                 PopupStack.Push(popup);
+                WindowOpened?.Invoke();
             }
 
             return popup;
@@ -189,6 +205,7 @@ namespace Dylanng
 
             var popup = _popupStack.Pop();
             popup.Hide();
+            WindowClosed?.Invoke();
             
             if (_popupStack.Count == 0 && _popupQueue != null && _popupQueue.Count > 0)
             {

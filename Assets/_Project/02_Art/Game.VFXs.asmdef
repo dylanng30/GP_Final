@@ -1,0 +1,16 @@
+{
+    "name": "Game.VFXs",
+    "rootNamespace": "Game.VFXs",
+    "references": [
+        "Dylanng"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -59,6 +59,9 @@ namespace Game.Gameplay.AI.Controllers
             set => _worldState = value;
         }
 
+        /// <summary>Vừa phát hiện mục tiêu sau khi đang không có ai.</summary>
+        public event System.Action TargetAcquired;
+
         protected virtual void Awake()
         {
             _spawnPosition = transform.position;
@@ -96,11 +99,13 @@ namespace Game.Gameplay.AI.Controllers
         public bool TrySetTarget(ITargetable newTarget)
         {
             if (newTarget == null || newTarget.IsDead) return false;
+            bool isNewEncounter = _currentTarget == null;
             _currentTarget = newTarget;
             _worldState.SetState(AIWorldStateKey.TargetExists, true);
             bool inMelee = DistanceToTarget <= meleeRange;
             _worldState.SetState(AIWorldStateKey.TargetInMeleeRange, inMelee);
             _worldState.SetState(AIWorldStateKey.TargetInSpellRange, DistanceToTarget <= spellRange);
+            if (isNewEncounter) TargetAcquired?.Invoke();
             return true;
         }
 

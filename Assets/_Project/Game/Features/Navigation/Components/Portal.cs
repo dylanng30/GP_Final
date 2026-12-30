@@ -46,6 +46,7 @@ namespace Game.Navigation.Components
             if (other.TryGetComponent(out HeroInstance hero)) 
             {
                 lastTeleportTime = Time.time;
+                Game.Audio.GameSound.Play2D(Game.Audio.SoundKeys.Portal);
                 string sceneName = targetSceneSO != null ? targetSceneSO.ActiveScene.SceneName : targetScene;
                 Debug.Log($"[Portal {portalId}] Hero {hero.HeroId} entered! Requesting teleport to {sceneName} (Portal: {targetPortalId})");
                 EventBus.Publish(new TeleportRequestEvent(sceneName, targetPortalId, targetSceneSO));
