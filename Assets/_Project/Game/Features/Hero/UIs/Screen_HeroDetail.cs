@@ -26,11 +26,13 @@ namespace Game.UIs.Screens.Hero
     {
         public readonly string HeroId;
         public readonly HeroDetailTab Tab;
+        public readonly EquipmentSlot Slot;
 
-        public HeroDetailRequest(string heroId, HeroDetailTab tab)
+        public HeroDetailRequest(string heroId, HeroDetailTab tab, EquipmentSlot slot = EquipmentSlot.Weapon)
         {
             HeroId = heroId;
             Tab = tab;
+            Slot = slot;
         }
     }
 
@@ -119,6 +121,7 @@ namespace Game.UIs.Screens.Hero
             var request = (HeroDetailRequest)data;
             _heroId = request.HeroId;
             _tab = request.Tab;
+            _slot = request.Slot;
             _skill = 0;
             _bagItemId = null;
         }

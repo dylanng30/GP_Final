@@ -318,8 +318,8 @@ namespace Game.Editor.Menus
             Image panel = Image("Reserve", frame, Sprite("Heros/Khung Char"), 751, 9, 205, 497);
             TMP_Text hint = Text("Hint", panel.transform, Serif, 17, Ink, TextAlignmentOptions.Center, 0, 188, 180, 30);
             var cards = new Object[] { HeroCard(panel.transform, 0, 108, 118), HeroCard(panel.transform, 0, -18, 118) };
-            Button swap = LabelButton("SwapButton", panel.transform, Sprite("Heros/Button choose"), 0, -112, 160, 48, "Đổi hero", Color.white, 17, out _);
-            Button detail = LabelButton("DetailButton", panel.transform, Sprite("Heros/Button choose-1"), 0, -168, 160, 48, "Chi tiết", Ink, 17, out _);
+            Button swap = LabelButton("SwapButton", panel.transform, Sprite("Heros/Button choose-1"), 0, -112, 160, 48, "Đổi hero", Color.white, 17, out _);
+            Button detail = LabelButton("DetailButton", panel.transform, Sprite("Heros/Button choose"), 0, -168, 160, 48, "Chi tiết", Ink, 17, out _);
 
             Assign(screen, ("visuals", _visuals), ("reserveCards", cards), ("closeBtn", close), ("swapBtn", swap), ("detailBtn", detail), ("hintText", hint));
             return screen;
@@ -375,7 +375,7 @@ namespace Game.Editor.Menus
                 ("Tổng quan", "Button-7", "Button-6"), ("Kỹ năng", "Button-4", "Button-5"), ("Trang bị", "Button-2", "Button-3")
             };
 
-            Image nav = Image("Tabs", frame, Sprite("Detail Heros/Nav button/Background Nav"), -812, 34, 125, 480);
+            Image nav = Image("Tabs", frame, Sprite("Detail Heros/Nav button/Background Nav"), -802, 34, 125, 480);
             var serialized = new SerializedObject(screen);
             SerializedProperty tabs = serialized.FindProperty("tabs");
             tabs.arraySize = rows.Length;

@@ -153,7 +153,7 @@ namespace Game.UIs.Screens.Inventory
             if (!_inventory.Equip(_selectedHeroId, _equipping.ItemId)) return;
 
             equipPanel.SetActive(false);
-            ServiceLocator.Get<UIManager>().OpenScreen<Screen_HeroDetail>(new HeroDetailRequest(_selectedHeroId, HeroDetailTab.Equipment));
+            ServiceLocator.Get<UIManager>().OpenScreen<Screen_HeroDetail>(new HeroDetailRequest(_selectedHeroId, HeroDetailTab.Equipment, _equipping.EquipSlot));
         }
         #endregion
     }
