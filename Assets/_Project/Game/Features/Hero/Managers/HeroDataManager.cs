@@ -11,6 +11,9 @@ namespace Game.Managers.Hero
 {
     public class HeroDataManager : ManagerBase
     {
+        // Đội hình khi chưa có save (000000 Fire, 000001 Wood, 000002 Earth, 000003 Metal, 000004 Water). Slot đầu là hero được điều khiển.
+        private static readonly string[] DefaultPartyHeroIds = { "hero_000000", "hero_000003", "hero_000004" };
+
         [SerializeField] private HeroLocalDataSO localData;
         [SerializeField] private HeroRemoteData remoteData;
 
@@ -110,60 +113,41 @@ namespace Game.Managers.Hero
                 SaveData.Heros = new List<HeroDataInstance>();
             }
 
-            bool hasChanged = false;
-            if (remoteData != null && remoteData.HeroData != null)
+            // Hero mới thêm vào dữ liệu thì bổ sung vào save. Cấp, đồ đang mặc và đội hình đã lưu được giữ nguyên.
+            bool hasSavedParty = SaveData.Heros.Exists(hero => hero.IsPartyMemeber);
+            foreach (var baseHero in remoteData.HeroData)
             {
-                // Clear the current heroes list during testing so that changing testPartySize is reflected immediately on restart
-                SaveData.Heros.Clear();
-
-                // <--- ĐỘI HÌNH TEST: hero trong danh sách này vào đội (000000 Fire, 000001 Wood, 000002 Earth, 000003 Mental, 000004 Water).
-                // Thứ tự slot theo thứ tự trong dữ liệu hero, slot đầu là hero được điều khiển khi vào game.
-                string[] testPartyHeroIds = { "hero_000000", "hero_000003", "hero_000004" };
-
-                foreach (var baseHero in remoteData.HeroData)
+                HeroDataInstance saved = SaveData.Heros.Find(hero => hero.HeroId == baseHero.HeroId);
+                if (saved == null)
                 {
-                    /*
-                    // =================================================================================
-                    // --- BỎ COMMENT ĐOẠN NÀY VÀ XOÁ ĐOẠN TEST PHÍA DƯỚI ĐỂ QUAY VỀ LOGIC GAME THỰC TẾ (CHỈ ADD DEFAULT HERO) ---
-                    if (!SaveData.Heros.Exists(x => x.HeroId == baseHero.HeroId))
-                    {
-                        bool isDefault = baseHero.HeroId == Constants.HERO_ID_DEFAULT;
-                        HeroDataInstance heroInstance = new HeroDataInstance()
-                        {
-                            HeroId = baseHero.HeroId,
-                            IsUnlocked = isDefault,
-                            IsPartyMemeber = isDefault,
-                            HeroLevel = 1,
-                            HeroStarLevel = baseHero.HeroStarLevel
-                        };
-                        SaveData.Heros.Add(heroInstance);
-                        hasChanged = true;
-                    }
-                    // =================================================================================
-                    */
-
-                    // --- LOGIC PHỤC VỤ TEST: Cho phép điền số lượng hero bất kỳ vào Party để kiểm tra đội hình ---
-                    bool isMember = System.Array.IndexOf(testPartyHeroIds, baseHero.HeroId) >= 0;
-                    HeroDataInstance heroInstance = new HeroDataInstance()
-                    {
-                        HeroId = baseHero.HeroId,
-                        IsUnlocked = true,
-                        IsPartyMemeber = isMember,
-                        HeroLevel = 1,
-                        HeroStarLevel = baseHero.HeroStarLevel
-                    };
-                    SaveData.Heros.Add(heroInstance);
-                    hasChanged = true;
+                    saved = new HeroDataInstance { HeroId = baseHero.HeroId, HeroLevel = 1 };
+                    SaveData.Heros.Add(saved);
                 }
+
+                // Chưa có cách mở khóa hero trong game nên mọi hero đều dùng được.
+                saved.IsUnlocked = true;
+                saved.HeroStarLevel = baseHero.HeroStarLevel;
+                if (hasSavedParty) continue;
+
+                saved.PartySlot = Array.IndexOf(DefaultPartyHeroIds, baseHero.HeroId);
+                saved.IsPartyMemeber = saved.PartySlot >= 0;
             }
 
-            if (hasChanged || !storageService.HasKey(Constants.HERO_KEY, StorageType.PlayerPrefs))
-            {
-                SaveLocalData();
-            }
+            Save();
         }
 
-        private void SaveLocalData()
+        /// <summary>Lưu đội hình theo thứ tự ô, bỏ qua ô trống.</summary>
+        public void SaveParty(IReadOnlyList<string> heroIds)
+        {
+            foreach (HeroDataInstance hero in SaveData.Heros)
+            {
+                hero.PartySlot = heroIds.ToList().IndexOf(hero.HeroId);
+                hero.IsPartyMemeber = hero.PartySlot >= 0;
+            }
+            Save();
+        }
+
+        public void Save()
         {
             var storageService = ServiceLocator.Get<IDataStorageService>();
             if (SaveData != null && storageService != null)
@@ -174,7 +158,7 @@ namespace Game.Managers.Hero
 
         protected override void OnDestroy()
         {
-            SaveLocalData();
+            Save();
             
             base.OnDestroy();
         }

@@ -18,9 +18,27 @@ namespace Game.UIs.Hud
             [Tooltip("Chân dung tạm cho hero của hệ này, dùng tới khi mỗi hero có ảnh riêng")]
             public Sprite Portrait;
             public Sprite EnergyRing;
+
+            [Header("--- MÀN HEROES ---")]
+            public Sprite Emblem;
+            public Sprite Card;
+            public Sprite CardGray;
+            public Sprite FullBody;
+        }
+
+        [Serializable]
+        public class RoleEntry
+        {
+            public HeroRole Role;
+            public string DisplayName;
+            public Sprite Icon;
         }
 
         [SerializeField] private List<Entry> entries = new List<Entry>();
+
+        [SerializeField] private List<RoleEntry> roles = new List<RoleEntry>();
+
+        public RoleEntry FindRole(HeroRole role) => roles.Find(entry => entry.Role == role);
 
         public Entry Find(GameElement element) => entries.Find(entry => entry.Element == element);
     }

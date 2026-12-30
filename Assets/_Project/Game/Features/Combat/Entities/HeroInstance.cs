@@ -382,6 +382,9 @@ namespace Game.Gameplay.Entities
 
         public AbilitySO GetAbility(int slot) => _abilityRunner.Get(slot);
 
+        /// <summary>Bộ skill gốc, đọc được cả trên prefab chưa vào trận.</summary>
+        public IReadOnlyList<AbilitySO> BaseAbilities => abilities;
+
         /// <summary>Thay tạm skill ở các slot (theo AbilitySlot), null để về bộ skill gốc. Dùng khi biến hình.</summary>
         public void SetAbilityOverrides(IReadOnlyList<AbilitySO> overrides) => _abilityRunner.SetOverrides(overrides);
 

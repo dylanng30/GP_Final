@@ -102,6 +102,7 @@ namespace Game.Managers
             heroDataManager.Initialize();
             itemDataManager.Initialize();
             statDataManager.Initialize();
+            new InventoryService().Initialize();
 
             yield return null;
 

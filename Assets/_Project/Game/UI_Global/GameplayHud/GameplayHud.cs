@@ -12,6 +12,7 @@ using Game.UIs.Screens;
 using Game.UIs.Screens.CombatHUD;
 using Game.UIs.Screens.Explore;
 using Game.UIs.Screens.Hero;
+using Game.UIs.Screens.Inventory;
 using Game.UIs.Widgets;
 using Game.Utilities;
 using TMPro;
@@ -52,6 +53,7 @@ namespace Game.UIs.Hud
         [SerializeField] private GameObject menuPanel;
         [SerializeField] private Button shopBtn;
         [SerializeField] private Button herosBtn;
+        [SerializeField] private Button bagBtn;
 
         private UIManager _uiManager;
         private PartyCombatManager _party;
@@ -74,6 +76,7 @@ namespace Game.UIs.Hud
             menuBtn.onClick.AddListener(OnMenuClicked);
             shopBtn.onClick.AddListener(OnShopClicked);
             herosBtn.onClick.AddListener(OnHerosClicked);
+            bagBtn.onClick.AddListener(OnBagClicked);
 
             // Nhảy và lướt đã có tiếng riêng.
             UiClickSound.SetKey(jumpBtn, string.Empty);
@@ -108,7 +111,7 @@ namespace Game.UIs.Hud
             if (isVisible && _activeHero != null) RefreshActiveHero();
         }
 
-        private static bool IsGameplayScreen(UIScreen screen) => screen is Screen_ExploreHUD || screen is Screen_CombatHUD;
+        public static bool IsGameplayScreen(UIScreen screen) => screen is Screen_ExploreHUD || screen is Screen_CombatHUD;
 
         private void RefreshActiveHero()
         {
@@ -201,6 +204,8 @@ namespace Game.UIs.Hud
         private void OnMenuClicked() => SetMenuOpen(!menuPanel.activeSelf);
 
         private void OnShopClicked() => _uiManager.OpenScreen<Screen_GachaShop>();
+
+        private void OnBagClicked() => _uiManager.OpenScreen<Screen_Inventory>();
 
         private void OnHerosClicked() => _uiManager.OpenScreen<Screen_HeroCollection>();
         #endregion

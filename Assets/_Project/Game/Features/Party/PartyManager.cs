@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Dylanng;
 using Game.Data.Hero;
 using Game.Managers.Hero;
@@ -26,7 +27,7 @@ namespace Game.Managers.Party
             if (heroDataManager != null && heroDataManager.SaveData != null && heroDataManager.SaveData.Heros != null)
             {
                 int slotIndex = 0;
-                foreach (var heroInstance in heroDataManager.SaveData.Heros)
+                foreach (var heroInstance in heroDataManager.SaveData.Heros.OrderBy(saved => saved.PartySlot))
                 {
                     if (heroInstance != null && heroInstance.IsPartyMemeber && slotIndex < PartySize)
                     {
@@ -54,6 +55,17 @@ namespace Game.Managers.Party
             return false;
         }
         
+        /// <summary>Đặt hero vào một ô do người chơi chọn trên màn Heroes và lưu lại đội hình.</summary>
+        public bool TrySetSlot(int slot, string heroId)
+        {
+            if (slot < 0 || slot >= PartySize || string.IsNullOrEmpty(heroId) || HeroIds.Contains(heroId)) return false;
+
+            HeroIds[slot] = heroId;
+            ServiceLocator.Get<HeroDataManager>().SaveParty(HeroIds);
+            OnPartyChanged?.Invoke();
+            return true;
+        }
+
         /// <summary>
         /// Swaps an existing hero in the party roster with a new hero.
         /// </summary>

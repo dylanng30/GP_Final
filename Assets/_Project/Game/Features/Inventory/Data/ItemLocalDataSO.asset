@@ -13,14 +13,148 @@ MonoBehaviour:
   m_Name: ItemLocalDataSO
   m_EditorClassIdentifier: 
   <ItemAssets>k__BackingField:
-  - ItemId: item_000000
+  - ItemId: EQ_WEAPON_UNCOMMON
     ItemPrefab: {fileID: 0}
-    ItemSprite: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: 89ca71483754fa9468c5b66f9c6b3baf, type: 3}
+  - ItemId: EQ_WEAPON_RARE
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: da81dc90e65984247aeb3ed2d292ee12, type: 3}
+  - ItemId: EQ_WEAPON_RARE_KAEL
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: 7a63ccfa27d3a274fae55e1dd57bee16, type: 3}
+  - ItemId: EQ_ARMOR_UNCOMMON
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: a5f1fa261771ea34393b6c5a7c370db7, type: 3}
+  - ItemId: EQ_ACCESSORY_RARE
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: 1cb6c5432f9be0b4ba4d9d82a475c564, type: 3}
+  - ItemId: MAT_WOOD
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: 552c9f1e808a24c40aecac0e00089db1, type: 3}
+  - ItemId: MAT_UPGRADE
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: e60963275097b96429fead188cd4362e, type: 3}
+  - ItemId: MAT_RARE
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: f460d75a8c01e9748ae62e088aa61c87, type: 3}
+  - ItemId: MAT_EPIC
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: 7866f4427ba914f439ddc7b271dec580, type: 3}
+  - ItemId: MAGMOR_CORE
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: 990dee07121b390408c35a2c8a24fa36, type: 3}
+  - ItemId: POTION_SMALL
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: e2c90099c3dac8b42835af0600ae55c9, type: 3}
+  - ItemId: POTION_MEDIUM
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: e2c90099c3dac8b42835af0600ae55c9, type: 3}
+  - ItemId: TITLE_FORGE_QUENCHER
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: 9b2a706bb3e8dee4b938dd3dc2451289, type: 3}
+  - ItemId: TITLE_STAR_SHIPPER
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: 9b2a706bb3e8dee4b938dd3dc2451289, type: 3}
+  - ItemId: CURRENCY_GOLD
+    ItemPrefab: {fileID: 0}
+    ItemSprite: {fileID: 21300000, guid: 986c73b142cc42544b27ae55a2b4eec4, type: 3}
   <LocalItemData>k__BackingField:
     <EquipmentItems>k__BackingField:
-    - ItemId: item_000000
-      ItemName: 
-      Description: 
+    - ItemId: EQ_WEAPON_UNCOMMON
+      ItemName: "V\u0169 kh\xED (Uncommon)"
+      Description: "Trang b\u1ECB nh\u1EADn t\u1EEB nhi\u1EC7m v\u1EE5."
+      Type: 2
+      Rarity: 1
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+      MaxLevel: 80
+      EquipSlot: 1
+      BonusHp: 0
+      BonusAtk: 15
+      BonusDef: 0
+      BonusSpeed: 0
+      BonusCritRate: 0
+      BonusCritDamage: 0
+    - ItemId: EQ_WEAPON_RARE
+      ItemName: "V\u0169 kh\xED (Rare)"
+      Description: "Trang b\u1ECB nh\u1EADn t\u1EEB nhi\u1EC7m v\u1EE5."
+      Type: 2
+      Rarity: 2
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+      MaxLevel: 80
+      EquipSlot: 1
+      BonusHp: 0
+      BonusAtk: 30
+      BonusDef: 0
+      BonusSpeed: 0
+      BonusCritRate: 0.03
+      BonusCritDamage: 0
+    - ItemId: EQ_WEAPON_RARE_KAEL
+      ItemName: "V\u0169 kh\xED (Rare) cho Kael"
+      Description: "Trang b\u1ECB nh\u1EADn t\u1EEB nhi\u1EC7m v\u1EE5."
+      Type: 2
+      Rarity: 2
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+      MaxLevel: 80
+      EquipSlot: 1
+      BonusHp: 0
+      BonusAtk: 35
+      BonusDef: 0
+      BonusSpeed: 0
+      BonusCritRate: 0
+      BonusCritDamage: 0.1
+    - ItemId: EQ_ARMOR_UNCOMMON
+      ItemName: "Gi\xE1p (Uncommon)"
+      Description: "Trang b\u1ECB nh\u1EADn t\u1EEB nhi\u1EC7m v\u1EE5."
+      Type: 2
+      Rarity: 1
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+      MaxLevel: 80
+      EquipSlot: 3
+      BonusHp: 150
+      BonusAtk: 0
+      BonusDef: 10
+      BonusSpeed: 0
+      BonusCritRate: 0
+      BonusCritDamage: 0
+    - ItemId: EQ_ACCESSORY_RARE
+      ItemName: "Ph\u1EE5 ki\u1EC7n (Rare)"
+      Description: "Trang b\u1ECB nh\u1EADn t\u1EEB nhi\u1EC7m v\u1EE5."
+      Type: 2
+      Rarity: 2
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+      MaxLevel: 80
+      EquipSlot: 5
+      BonusHp: 80
+      BonusAtk: 0
+      BonusDef: 0
+      BonusSpeed: 0
+      BonusCritRate: 0.05
+      BonusCritDamage: 0
+    <LuckyBoxItems>k__BackingField: []
+    <GeneralItems>k__BackingField:
+    - ItemId: MAT_WOOD
+      ItemName: "V\u1EADt li\u1EC7u M\u1ED9c"
+      Description: "V\u1EADt li\u1EC7u mang nguy\xEAn t\u1ED1 M\u1ED9c."
       Type: 0
       Rarity: 0
       IsStackable: 1
@@ -28,12 +162,93 @@ MonoBehaviour:
       BuyPrice: 0
       SellPrice: 0
       IsDroppable: 1
-      MaxLevel: 0
-      EquipSlot: 0
-      BonusHp: 0
-      BonusAtk: 0
-      BonusDef: 0
-      BonusSpeed: 0
-      BonusCritRate: 0
-      BonusCritDamage: 0
-    <LuckyBoxItems>k__BackingField: []
+    - ItemId: MAT_UPGRADE
+      ItemName: "V\u1EADt li\u1EC7u n\xE2ng c\u1EA5p"
+      Description: "D\xF9ng \u0111\u1EC3 n\xE2ng c\u1EA5p trang b\u1ECB."
+      Type: 0
+      Rarity: 1
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+    - ItemId: MAT_RARE
+      ItemName: "V\u1EADt li\u1EC7u Rare"
+      Description: "V\u1EADt li\u1EC7u hi\u1EBFm."
+      Type: 0
+      Rarity: 2
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+    - ItemId: MAT_EPIC
+      ItemName: "V\u1EADt li\u1EC7u Epic"
+      Description: "V\u1EADt li\u1EC7u b\u1EADc s\u1EED thi."
+      Type: 0
+      Rarity: 3
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+    - ItemId: MAGMOR_CORE
+      ItemName: "L\xF5i Dung Nham c\u1EE7a Magmor (Epic)"
+      Description: "L\xF5i l\u1EEDa c\xF2n ch\xE1y \xE2m \u1EC9, l\u1EA5y t\u1EEB Magmor."
+      Type: 0
+      Rarity: 3
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+    - ItemId: POTION_SMALL
+      ItemName: "B\xECnh h\u1ED3i m\xE1u nh\u1ECF"
+      Description: "H\u1ED3i m\u1ED9t \xEDt m\xE1u."
+      Type: 1
+      Rarity: 0
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+    - ItemId: POTION_MEDIUM
+      ItemName: "B\xECnh h\u1ED3i m\xE1u v\u1EEBa"
+      Description: "H\u1ED3i m\u1ED9t l\u01B0\u1EE3ng m\xE1u v\u1EEBa."
+      Type: 1
+      Rarity: 1
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+    - ItemId: TITLE_FORGE_QUENCHER
+      ItemName: "Danh hi\u1EC7u \"K\u1EBB D\u1EADp L\xF2\""
+      Description: "Danh hi\u1EC7u nh\u1EADn t\u1EEB nhi\u1EC7m v\u1EE5."
+      Type: 3
+      Rarity: 3
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+    - ItemId: TITLE_STAR_SHIPPER
+      ItemName: "Danh hi\u1EC7u \"Shipper Tinh T\xFA\""
+      Description: "Danh hi\u1EC7u nh\u1EADn t\u1EEB nhi\u1EC7m v\u1EE5."
+      Type: 3
+      Rarity: 2
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1
+    - ItemId: CURRENCY_GOLD
+      ItemName: "V\xE0ng"
+      Description: "Ti\u1EC1n t\u1EC7 nh\u1EADn t\u1EEB nhi\u1EC7m v\u1EE5."
+      Type: 4
+      Rarity: 0
+      IsStackable: 1
+      MaxStackCount: 99
+      BuyPrice: 0
+      SellPrice: 0
+      IsDroppable: 1

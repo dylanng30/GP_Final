@@ -18,6 +18,7 @@ namespace Game.Data.Hero
         public int HeroLevel;
         public int HeroStarLevel;
         public bool IsPartyMemeber;
+        public int PartySlot;
         
         public List<ItemDataInstance> HeroItems;
     }

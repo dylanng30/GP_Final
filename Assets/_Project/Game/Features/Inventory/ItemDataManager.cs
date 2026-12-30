@@ -36,15 +36,20 @@ namespace Game.Managers.Item
                 _localItemDataDic[luckyBoxItem.ItemId] = luckyBoxItem;
             }
 
+            foreach (var generalItem in localData.LocalItemData.GeneralItems)
+            {
+                _localItemDataDic[generalItem.ItemId] = generalItem;
+            }
+
             ServiceLocator.Register<ItemDataManager>(this);
         }
 
         #region ---Assets---
-        public GameObject GetHeroModel(string heroId)
-            => _assetDic.TryGetValue(heroId, out var asset) ? asset.ItemPrefab : null;
+        public GameObject GetItemModel(string itemId)
+            => _assetDic.TryGetValue(itemId, out var asset) ? asset.ItemPrefab : null;
         
-        public Sprite GetHeroSprite(string heroId)
-            => _assetDic.TryGetValue(heroId, out var asset) ? asset.ItemSprite : null;
+        public Sprite GetItemSprite(string itemId)
+            => _assetDic.TryGetValue(itemId, out var asset) ? asset.ItemSprite : null;
         #endregion
 
         #region ---Item Data---
@@ -52,11 +57,9 @@ namespace Game.Managers.Item
         {
             if (_remoteItemDataDic != null && _remoteItemDataDic.TryGetValue(itemId, out var remoteItemData))
             {
-                Debug.Log($"Get remote item data for {itemId}");
                 return remoteItemData;
             }
             
-            Debug.Log($"Get local item data for {itemId}");
             return _localItemDataDic.TryGetValue(itemId, out var localItemData) ? localItemData : null;
         }
         #endregion

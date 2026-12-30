@@ -6,6 +6,7 @@ using Game.Combat;
 using Game.Data.Hero;
 using Game.Gameplay.Entities;
 using Game.Managers.Hero;
+using Game.UIs.Hud;
 using UnityEngine;
 
 namespace Game.Managers.Party
@@ -75,6 +76,8 @@ namespace Game.Managers.Party
             var heroData = ServiceLocator.Get<HeroDataManager>();
             var partyCombat = ServiceLocator.Get<PartyCombatManager>();
             if (heroData == null || partyCombat == null || partyCombat.GetActiveHero() == null) return;
+            // Không vẽ đè lên túi đồ, màn Heroes và shop.
+            if (!GameplayHud.IsGameplayScreen(ServiceLocator.Get<UIManager>().CurrentScreen)) return;
 
             float scale = Screen.height / ReferenceHeight;
             Matrix4x4 previousMatrix = GUI.matrix;

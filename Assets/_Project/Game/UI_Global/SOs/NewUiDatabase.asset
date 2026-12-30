@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ListUI:
   - {fileID: 3017748404763070777, guid: 8f7434dce1615f74ea56cd1caa9c080b, type: 3}
-  - {fileID: 4730764195008097585, guid: d1a12465cf0a46248ad1b67a85f0a05e, type: 3}
   - {fileID: 6064825792356386858, guid: de38d5ea45d61f949bcc67d70bc4a872, type: 3}
   - {fileID: 295980504637310440, guid: 8ae73e32be0a02d44b9fcbad95296c12, type: 3}
   - {fileID: 7053259518165208908, guid: 266393f8bd841d4459dcbb1f2ad415bd, type: 3}
+  - {fileID: 1790024946957687710, guid: 7dfdbf8ae81e88f4e97e511b12674dfc, type: 3}
+  - {fileID: 4730764195008097585, guid: d1a12465cf0a46248ad1b67a85f0a05e, type: 3}
+  - {fileID: 4637574291351462671, guid: 19efbe7b51bbea644bb225e4325c749c, type: 3}

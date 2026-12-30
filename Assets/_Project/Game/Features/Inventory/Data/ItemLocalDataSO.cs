@@ -25,6 +25,7 @@ namespace Game.Data.Item
     {
         [field: SerializeField] public List<EquipmentItemData> EquipmentItems { get; private set; }
         [field: SerializeField] public List<LuckyBoxItemData> LuckyBoxItems { get; private set; }
+        [field: SerializeField] public List<GeneralItemData> GeneralItems { get; private set; }
     }
 
     [Serializable]
@@ -46,6 +47,10 @@ namespace Game.Data.Item
         public bool IsDroppable = true;
     }
     
+    /// <summary>Tiền tệ, vật liệu, vật phẩm nhiệm vụ: chỉ có thông tin chung.</summary>
+    [Serializable]
+    public class GeneralItemData : BaseItemData { }
+
     [Serializable]
     public class EquipmentItemData : BaseItemData
     {

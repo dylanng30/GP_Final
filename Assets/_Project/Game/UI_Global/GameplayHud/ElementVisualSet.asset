@@ -18,23 +18,59 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: 66dc380ab20f82b4bbcfc06daedd29df, type: 3}
     Portrait: {fileID: 21300000, guid: c80a69e48c591af4e8119bb2f2c3a992, type: 3}
     EnergyRing: {fileID: 21300000, guid: 94abe95e5982c544787e9d333438f1e1, type: 3}
+    Emblem: {fileID: 21300000, guid: b8e8142787338414ebae5da2ef9ba008, type: 3}
+    Card: {fileID: 21300000, guid: 684d6049359446c49bc8b4f664ba496d, type: 3}
+    CardGray: {fileID: 21300000, guid: 2895db73f8bfc6343be62e34127370f7, type: 3}
+    FullBody: {fileID: 21300000, guid: 3f45f4ed4600c1e47abca9bca7c6abcc, type: 3}
   - Element: 2
     DisplayName: "Th\u1EE7y"
     Icon: {fileID: 21300000, guid: 3511b7906dcaf44449ede3c84d65516a, type: 3}
     Portrait: {fileID: 21300000, guid: ae7c5e72e46337c44b776ef16e119edf, type: 3}
     EnergyRing: {fileID: 21300000, guid: 04b96c4f59b482d428ec3f2430737b45, type: 3}
+    Emblem: {fileID: 21300000, guid: 3b58f681abdc20d4f97169941136bce5, type: 3}
+    Card: {fileID: 21300000, guid: 09285a9cb0423df40bc312bc118e5152, type: 3}
+    CardGray: {fileID: 21300000, guid: a847ec40d2f1ac144a8ea4d6ba879869, type: 3}
+    FullBody: {fileID: 21300000, guid: 86fffbb3ac425c24090738678696d0f8, type: 3}
   - Element: 3
     DisplayName: "M\u1ED9c"
     Icon: {fileID: 21300000, guid: 91a942f9d2259ca4694972011206242c, type: 3}
     Portrait: {fileID: 21300000, guid: 0f123b35c0e77524fbd342af7d5917c3, type: 3}
     EnergyRing: {fileID: 21300000, guid: f67e7013a17515e45befd2cf1144f358, type: 3}
+    Emblem: {fileID: 21300000, guid: f236247ad64776a4f964d6e9dc64c11d, type: 3}
+    Card: {fileID: 21300000, guid: 4240a0c1d9b256e4ea92494de4cb7c38, type: 3}
+    CardGray: {fileID: 21300000, guid: 5f129c253eded3a4281f02096f0878fa, type: 3}
+    FullBody: {fileID: 21300000, guid: 3b370c17eb00fb345bc5d7a195b29c37, type: 3}
   - Element: 4
     DisplayName: "H\u1ECFa"
     Icon: {fileID: 21300000, guid: a7cb1aea8c6abe245a3b490db782f5a9, type: 3}
     Portrait: {fileID: 21300000, guid: eda88709099e726489361d602a35e50a, type: 3}
     EnergyRing: {fileID: 21300000, guid: b42c1fbcfe819e049949fb8fddb4b187, type: 3}
+    Emblem: {fileID: 21300000, guid: 0424fec904f207c45b935f85114164cc, type: 3}
+    Card: {fileID: 21300000, guid: 3ee158771f0c08b4b9623d56b5723ad2, type: 3}
+    CardGray: {fileID: 21300000, guid: c67a3c241e76bd04496cc964ec1bdd3b, type: 3}
+    FullBody: {fileID: 21300000, guid: b5a5bd2b732cf2c4ebd7171dbbe6808c, type: 3}
   - Element: 5
     DisplayName: "Th\u1ED5"
     Icon: {fileID: 21300000, guid: df30c5b0d18ae3f4b8dee874db46903e, type: 3}
     Portrait: {fileID: 21300000, guid: c9e28766abe5e8545bc4d12f0d5940fa, type: 3}
     EnergyRing: {fileID: 21300000, guid: 9700ae95c13a28e42a388c3904434b6b, type: 3}
+    Emblem: {fileID: 21300000, guid: 70a7f8d4176d345418b09ffaad801f5d, type: 3}
+    Card: {fileID: 21300000, guid: c9f409f42823fdd4ab6ea5804bda2bd0, type: 3}
+    CardGray: {fileID: 21300000, guid: 923210b6de390104086b60af83ceba66, type: 3}
+    FullBody: {fileID: 21300000, guid: 94eea20f8f0562d4dbc7bd5385afa9d7, type: 3}
+  roles:
+  - Role: 0
+    DisplayName: "\u0110\u1EE1 \u0111\xF2n"
+    Icon: {fileID: 21300000, guid: 0d80cba810c4ea24d9a467dffa64975f, type: 3}
+  - Role: 1
+    DisplayName: "H\u1ED7 tr\u1EE3"
+    Icon: {fileID: 21300000, guid: 2a81d1d3d21de524dbc5c6b0a8369c48, type: 3}
+  - Role: 2
+    DisplayName: "Ch\u1EE7 l\u1EF1c"
+    Icon: {fileID: 21300000, guid: cfeb466266106cf459600255adbf11e8, type: 3}
+  - Role: 3
+    DisplayName: "Kh\u1ED1ng ch\u1EBF"
+    Icon: {fileID: 21300000, guid: ca72573e683c97348805d4bd81beea7a, type: 3}
+  - Role: 4
+    DisplayName: "Ph\u1EE5 c\xF4ng"
+    Icon: {fileID: 21300000, guid: cfeb466266106cf459600255adbf11e8, type: 3}

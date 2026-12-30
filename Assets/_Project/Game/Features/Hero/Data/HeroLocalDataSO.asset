@@ -35,32 +35,32 @@ MonoBehaviour:
     AnimationConfig: {fileID: 11400000, guid: 505ce9d814270834988824ff3793b3fc, type: 2}
   <HeroData>k__BackingField:
   - HeroId: hero_000000
-    HeroName: 
+    HeroName: Kael Emberwright
     HeroStarLevel: 1
     BaseRarity: 0
     Faction: 4
-    Role: 0
+    Role: 2
   - HeroId: hero_000001
-    HeroName: 
+    HeroName: Elderthorn
     HeroStarLevel: 1
     BaseRarity: 0
     Faction: 3
-    Role: 0
+    Role: 3
   - HeroId: hero_000002
-    HeroName: 
+    HeroName: Gravok
     HeroStarLevel: 2
     BaseRarity: 0
     Faction: 5
     Role: 0
   - HeroId: hero_000003
-    HeroName: 
+    HeroName: Aurex
     HeroStarLevel: 2
     BaseRarity: 0
     Faction: 1
-    Role: 0
+    Role: 4
   - HeroId: hero_000004
     HeroName: 
     HeroStarLevel: 3
     BaseRarity: 0
     Faction: 2
-    Role: 0
+    Role: 1
