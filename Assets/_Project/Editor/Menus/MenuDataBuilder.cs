@@ -54,6 +54,8 @@ namespace Game.Editor.Menus
             Add(data, "TITLE_FORGE_QUENCHER", "Danh hiệu \"Kẻ Dập Lò\"", ItemType.Quest, ItemRarity.Epic, material + "Material", "Danh hiệu nhận từ nhiệm vụ.");
             Add(data, "TITLE_STAR_SHIPPER", "Danh hiệu \"Shipper Tinh Tú\"", ItemType.Quest, ItemRarity.Rare, material + "Material", "Danh hiệu nhận từ nhiệm vụ.");
             Add(data, InventoryService.GoldId, "Vàng", ItemType.Currency, ItemRarity.Common, "Iventory 4x/Currencies/Gold", "Tiền tệ nhận từ nhiệm vụ.");
+            Add(data, InventoryService.SummonTicketId, "Vé triệu hồi", ItemType.Currency, ItemRarity.Rare, material + "Material", "Dùng để triệu hồi ở Cộng Hưởng Tinh Tú.");
+            Add(data, InventoryService.StarlightId, "Tinh thể ánh sao", ItemType.Currency, ItemRarity.Epic, "Iventory 4x/Currencies/Starlight Crystal", "Thay vé triệu hồi khi hết vé.");
             EditorUtility.SetDirty(data);
         }
 

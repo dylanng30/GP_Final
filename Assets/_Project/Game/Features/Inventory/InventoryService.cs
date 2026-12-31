@@ -26,6 +26,8 @@ namespace Game.Managers.Item
     public sealed class InventoryService : IService
     {
         public const string GoldId = "CURRENCY_GOLD";
+        public const string SummonTicketId = "CURRENCY_SUMMON_TICKET";
+        public const string StarlightId = "CURRENCY_STARLIGHT";
         private const int StartItemLevel = 1;
 
         /// <summary>Có hero vừa mặc hoặc tháo đồ.</summary>
@@ -59,6 +61,55 @@ namespace Game.Managers.Item
 
             if (bag.Gold > 0) entries.Insert(0, new InventoryEntry { Data = GetData(new ItemAmount { ItemId = GoldId, DisplayName = "Vàng" }), Count = bag.Gold });
             return entries;
+        }
+
+        /// <summary>Tổng số đang sở hữu, tính cả món hero đang mặc.</summary>
+        public int GetCount(string itemId) => Bag.Items.Find(item => item.ItemId == itemId)?.Amount ?? 0;
+
+        public void Add(string itemId, int amount)
+        {
+            QuestSaveData bag = Bag;
+            AddTo(bag, itemId, amount);
+            SaveBag(bag);
+        }
+
+        /// <summary>Trừ vật phẩm, trả về false và không trừ gì nếu không đủ.</summary>
+        public bool TrySpend(string itemId, int amount)
+        {
+            QuestSaveData bag = Bag;
+            ItemAmount owned = bag.Items.Find(item => item.ItemId == itemId);
+            if (owned == null || owned.Amount < amount) return false;
+
+            owned.Amount -= amount;
+            if (owned.Amount == 0) bag.Items.Remove(owned);
+            SaveBag(bag);
+            return true;
+        }
+
+        /// <summary>Phát quà một lần cho mỗi save, flag đánh dấu đã phát.</summary>
+        public void GrantOnce(string flag, params (string ItemId, int Amount)[] items)
+        {
+            QuestSaveData bag = Bag;
+            if (bag.Flags.Contains(flag)) return;
+
+            bag.Flags.Add(flag);
+            foreach (var (itemId, amount) in items) AddTo(bag, itemId, amount);
+            SaveBag(bag);
+        }
+
+        private static void AddTo(QuestSaveData bag, string itemId, int amount)
+        {
+            if (amount <= 0) return;
+
+            ItemAmount owned = bag.Items.Find(item => item.ItemId == itemId);
+            if (owned != null) owned.Amount += amount;
+            else bag.Items.Add(new ItemAmount { ItemId = itemId, DisplayName = ServiceLocator.Get<ItemDataManager>().GetItemData(itemId)?.ItemName ?? itemId, Amount = amount });
+        }
+
+        private static void SaveBag(QuestSaveData bag)
+        {
+            if (QuestManager.Current != null && QuestManager.Current.Log != null) QuestManager.Current.Save();
+            else ServiceLocator.Get<IDataStorageService>().Save(Constants.QUEST_KEY, bag, StorageType.PlayerPrefs);
         }
 
         public EquipmentItemData GetEquipped(string heroId, EquipmentSlot slot) =>

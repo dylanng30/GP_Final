@@ -1,0 +1,16 @@
+{
+    "name": "Game.Gacha.Domain",
+    "rootNamespace": "Game.Gacha",
+    "references": [
+
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

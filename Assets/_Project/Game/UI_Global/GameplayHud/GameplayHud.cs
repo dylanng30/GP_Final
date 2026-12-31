@@ -4,10 +4,10 @@ using Dylanng;
 using Game.Audio;
 using Game.Data.Hero;
 using Game.Events;
+using Game.Gacha.UI;
 using Game.Gameplay.Entities;
 using Game.Managers.Hero;
 using Game.Managers.Party;
-using Game.UIs.Popups.Shop;
 using Game.UIs.Screens;
 using Game.UIs.Screens.CombatHUD;
 using Game.UIs.Screens.Explore;
@@ -203,7 +203,7 @@ namespace Game.UIs.Hud
 
         private void OnMenuClicked() => SetMenuOpen(!menuPanel.activeSelf);
 
-        private void OnShopClicked() => _uiManager.OpenScreen<Screen_GachaShop>();
+        private void OnShopClicked() => _uiManager.OpenScreen<Screen_Summon>();
 
         private void OnBagClicked() => _uiManager.OpenScreen<Screen_Inventory>();
 

@@ -46,7 +46,7 @@ namespace Game.Editor.Menus
             Debug.Log("[Menus] Đã dựng túi đồ, màn Heroes và nút trên HUD.");
         }
 
-        private static void Register(UIScreen screen, string path)
+        internal static void Register(UIScreen screen, string path)
         {
             System.Type type = screen.GetType();
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(screen.gameObject, path);

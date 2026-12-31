@@ -186,7 +186,8 @@ namespace Game.Quests
                 : new QuestSaveData();
         }
 
-        private void Save()
+        /// <summary>Ghi save ngay, dùng khi túi đồ đổi mà nhật ký nhiệm vụ không đổi.</summary>
+        public void Save()
         {
             if (useSave) ServiceLocator.Get<IDataStorageService>()?.Save(Constants.QUEST_KEY, Log.Data, StorageType.PlayerPrefs);
         }
