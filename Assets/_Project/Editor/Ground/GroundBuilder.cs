@@ -21,9 +21,9 @@ namespace Game.Editor.Ground
         private const string MapRootName = "ELEMENTIA_MAP";
         internal const string GroundName = "Ground_Smooth";
         private const string ArtFolder = "Assets/_Project/02_Art/3D/Environment/Ground";
-        private const string DetailPath = ArtFolder + "/T_GroundDetail.png";
+        internal const string DetailPath = ArtFolder + "/T_GroundDetail.png";
         internal const string MaterialPath = ArtFolder + "/M_Ground_Village.mat";
-        private const string ShaderName = "Game/Environment/GroundBlend";
+        internal const string ShaderName = "Game/Environment/GroundBlend";
 
         private const string GrassSource = "Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Ground_Grass_Green_01.png";
         private const string DirtSource = "Assets/Polytope Studio/Lowpoly_Environments/Sources/Textures/PT_Ground_Generic_03.png";
@@ -35,7 +35,7 @@ namespace Game.Editor.Ground
         private const float RoadBlurRadius = 0.45f;
 
         // Đá giữ lại chừng này góc cạnh của mặt gốc. Làm mượt hoàn toàn thì vách đá trông như bị nhòe.
-        private const float RockFacet = 0.65f;
+        internal const float RockFacet = 0.65f;
 
         // Màu cỏ ở mép đảo làng chuyển dần sang màu đất rừng trong khoảng này (m).
         private const float SeamBlend = 12f;
@@ -53,7 +53,7 @@ namespace Game.Editor.Ground
         private const float BuriedDistance = 10f;
 
         // Đường cách mặt đất quá mức này là đoạn bắc qua cầu hoặc suối, không tô xuống đất.
-        private const float MaxRoadGap = 0.6f;
+        internal const float MaxRoadGap = 0.6f;
 
         internal static readonly string[] IslandNames = { "Island_Village", "Island_Mainland" };
         private static readonly string[] RoadPrefixes = { "Path_Village_", "Path_Farm_", "Path_Jungle_" };
@@ -360,13 +360,13 @@ namespace Game.Editor.Ground
         internal static bool IsBelowFog(Vector3 a, Vector3 b, Vector3 c) => Mathf.Max(a.y, b.y, c.y) < FogLine;
 
         /// <summary>Điểm được đảo kia phủ kín ở mọi hướng xung quanh.</summary>
-        private static bool IsBuried(Vector3 point, Collider other) =>
+        internal static bool IsBuried(Vector3 point, Collider other) =>
             Enumerable.Range(0, 8).All(i => IsBelow(point + Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward * BuriedDistance, other));
 
-        private static bool IsBelow(Vector3 point, Collider other) =>
+        internal static bool IsBelow(Vector3 point, Collider other) =>
             TryGetHeight(point, other, out float height) && height > point.y + HiddenDepth;
 
-        private static bool TryGetHeight(Vector3 point, Collider ground, out float height)
+        internal static bool TryGetHeight(Vector3 point, Collider ground, out float height)
         {
             bool isHit = ground.Raycast(new Ray(new Vector3(point.x, 100f, point.z), Vector3.down), out RaycastHit hit, 200f);
             height = hit.point.y;
@@ -424,7 +424,7 @@ namespace Game.Editor.Ground
             Vector2 ToPixel(Vector3 p) => (new Vector2(p.x, p.z) - min) * pixelsPerMeter;
         }
 
-        private static void FillTriangle(float[] target, int size, Vector2 a, Vector2 b, Vector2 c)
+        internal static void FillTriangle(float[] target, int size, Vector2 a, Vector2 b, Vector2 c)
         {
             float area = Cross(b - a, c - a);
             if (Mathf.Abs(area) < 1e-6f) return;
@@ -445,7 +445,7 @@ namespace Game.Editor.Ground
         private static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;
 
         /// <summary>Làm mờ một chiều bằng tổng trượt. <paramref name="step"/> là bước giữa hai ô liền nhau, <paramref name="lineStep"/> là bước giữa hai dòng.</summary>
-        private static float[] BoxBlur(float[] source, int size, int radius, int step, int lineStep)
+        internal static float[] BoxBlur(float[] source, int size, int radius, int step, int lineStep)
         {
             var result = new float[source.Length];
             float scale = 1f / (radius * 2 + 1);
@@ -522,7 +522,7 @@ namespace Game.Editor.Ground
             importer.SetPlatformTextureSettings(settings);
         }
 
-        private static Texture2D LoadPixels(string path)
+        internal static Texture2D LoadPixels(string path)
         {
             var texture = new Texture2D(2, 2);
             texture.LoadImage(File.ReadAllBytes(path));

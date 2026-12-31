@@ -35,7 +35,7 @@ Material:
     m_Floats:
     - _Cull: 0
     - _GroundShade: 0
-    - _OcclusionStrength: 0.8
+    - _OcclusionStrength: 0.5
     - _ShadeAmbient: 0.3
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}

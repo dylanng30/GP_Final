@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: dd7985cd1ac8e2b4b9c05f4bc39dbb27, type: 3}
+        m_Texture: {fileID: 2800000, guid: 78bcb9c20fd94fa384ecdfd7a95aea9c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RoadMask:
@@ -36,7 +36,7 @@ Material:
     m_Floats:
     - _Cull: 2
     - _GroundShade: 1
-    - _OcclusionStrength: 0.8
+    - _OcclusionStrength: 0.5
     - _ShadeAmbient: 0.3
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}

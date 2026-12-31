@@ -11,6 +11,7 @@ Nguồn: tài liệu "Đặc tả NPC và Nhiệm vụ" v1.0. Đã làm Q001–Q
 | Setup Scene | Đặt NPC, địa điểm, vật nhiệm vụ, cổng, lối đi vào map rồi dựng NavMesh. Chỉ thêm thứ còn thiếu, không dời thứ đã chỉnh tay |
 | Bake Paths | Chỉ dựng lại NavMesh. Chạy sau mỗi lần sửa địa hình, nhà, đá |
 | Reset Save | Xóa tiến độ để chơi lại từ Q001 |
+| Area Gates Enabled | Bật/tắt chặn khu vực. Đổi khi đang Play thì có tác dụng ngay nhưng chỉ cho lần chơi đó; đổi ngoài Play thì lưu scene để giữ |
 
 Trên `---QUESTS---/QuestManager`: tắt **Gates Enabled** để đi khắp map, tắt **Use Save** để lần Play nào cũng bắt đầu lại.
 

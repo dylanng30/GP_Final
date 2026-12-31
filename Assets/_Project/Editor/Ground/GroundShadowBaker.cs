@@ -32,6 +32,9 @@ namespace Game.Editor.Ground
         private static readonly string[] VegetationRoots = { "Grass_Density", "Bush_Density" };
         private static readonly string[] FlowerPrefixes = { "Flower01", "Flowers01" };
 
+        // Ruộng lúa nhận bóng nhà và cây từ mask này, nên tự nó không được đổ bóng vào mask.
+        private const string RiceFieldPrefix = "RiceField_";
+
         private const int SunSamples = 16;
         private const float SunSpread = 1.1f;
         private const int SkySamples = 48;
@@ -98,7 +101,7 @@ namespace Game.Editor.Ground
             Debug.Log($"[Ground] Đã bake bóng tĩnh từ {casters.Count} mảnh vật chắn. Tắt bóng thời gian thực của {trees} mảnh cây vì bóng đã nằm trên đất.");
         }
 
-        private static IEnumerable<ShadeBaker.Caster> ToCasters(MeshRenderer renderer)
+        internal static IEnumerable<ShadeBaker.Caster> ToCasters(MeshRenderer renderer)
         {
             Mesh mesh = renderer.TryGetComponent(out MeshFilter filter) ? filter.sharedMesh : null;
             if (mesh == null) yield break;
@@ -129,11 +132,11 @@ namespace Game.Editor.Ground
                 .SelectMany(ToCasters).ToList();
         }
 
-        private static bool IsVegetation(Transform item, Transform map)
+        internal static bool IsVegetation(Transform item, Transform map)
         {
             for (Transform t = item; t != null && t != map; t = t.parent)
             {
-                if (VegetationRoots.Contains(t.name) || FlowerPrefixes.Any(t.name.StartsWith)) return true;
+                if (VegetationRoots.Contains(t.name) || t.name.StartsWith(RiceFieldPrefix) || FlowerPrefixes.Any(t.name.StartsWith)) return true;
             }
             return false;
         }

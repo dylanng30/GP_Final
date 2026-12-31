@@ -175,6 +175,9 @@ namespace Game.Editor.Environment
         private static string ApplyIslands(Transform map)
         {
             Transform terrain = map.Find("Terrain");
+            // Đảo núi lửa và dải đảo nối đã có mặt đất riêng, tự chia ô và rút gọn.
+            if (WildsGroundBuilder.IsActive(terrain)) return "  Các đảo ngoài làng: đang dùng mặt đất của Ground > Wilds\n";
+
             MeshRenderer[] islands = terrain.Cast<Transform>()
                 .Where(t => (t.name.StartsWith("Island_") || t.name.StartsWith("Islet_")) && !GroundBuilder.IslandNames.Contains(t.name))
                 .Select(t => t.GetComponent<MeshRenderer>()).Where(r => r != null).ToArray();
