@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 912280752958609879}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 4.2, z: 0}
+  m_LocalPosition: {x: 0, y: 8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -62,6 +62,8 @@ MonoBehaviour:
   growDuration: 0.55
   shrinkDuration: 0.7
   driftHeight: 0.12
+  hiddenCameraDistance: 4.5
+  fullCameraDistance: 6.5
 --- !u!1 &991080160193674794
 GameObject:
   m_ObjectHideFlags: 0
@@ -946,7 +948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 459334, guid: 0234b96f048070749b226cdb99fbf6e0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.8999999
+      value: 7.7
       objectReference: {fileID: 0}
     - target: {fileID: 459334, guid: 0234b96f048070749b226cdb99fbf6e0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1006,7 +1008,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 19824382, guid: 0234b96f048070749b226cdb99fbf6e0, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
-      value: 190
+      value: 260
       objectReference: {fileID: 0}
     - target: {fileID: 19824382, guid: 0234b96f048070749b226cdb99fbf6e0, type: 3}
       propertyPath: InitialModule.startColor.maxColor.a

@@ -27,15 +27,21 @@ Mỗi NPC trong scene giữ khung `NPC_Capsule` (tên, biểu tượng), object 
 | Pell, Bolt | `NPC_Pell`, `NPC_Bolt` | `NPC_Idle_Tool` |
 | Lính canh cầm giáo / tay không | `NPC_Guard_Spear`, `NPC_Guard` | `NPC_Idle_Staff`, `NPC_Idle` |
 | Elderthorn, Kael | Dùng lại model hero Mộc, Hỏa | Idle của hero |
+| Lumi | `NPC_Lumi` (`---QUESTS---/NPC_Lumi`) | `Lumi_Idle`, `Lumi_Talk`, `Lumi_Fly` |
 
 - File nguồn Blender: `NPC.blend`, cạnh `VFX_SKILL.blend`. Rig để làm animation là Auto-Rig Pro (object `rig`), action đặt tên `NPC_ARP_*`. Sửa xong chạy text `EXPORT_UNITY.py` trong Blender: nó bake sang bộ xương game `NPC_Rig` và xuất lại các file `NPC_VN_*.fbx`. Không dùng nút Export của Auto-Rig Pro 3.72, vì bản này chưa chạy được trên Blender 5.1.
 - FBX ở `02_Art/3D/NPC`. Rig Humanoid, Avatar lấy từ `NPC_VN_Guard.fbx`, nên dùng được clip Humanoid như Mixamo.
+- Lumi có rig riêng (Generic, 20 xương), file nguồn `Mission_Assets/Mission_Assets.blend`, FBX và texture ở `02_Art/3D/NPC/Lumi`. Animator đổi clip bằng bool `IsTalking`, `IsFlying`. Chớp mắt bằng cách ép dẹt xương `Eye`, không có mí.
 - `_Old_ChauAu` là bản model cũ, không còn dùng, xóa được.
 - Thêm động tác: thêm state vào `Animation/NPC_Animator.controller`. Ba Override Controller `_Staff`, `_Tool`, `_Bow` chỉ đổi clip Idle.
 - Mỗi NPC tối đa khoảng 10.000 tam giác, tính cả đồ cầm tay. Đầu dùng lưới của `CHR_BaseModel` (D:\Game_Dev\_Calamari), đã chỉnh tỉ lệ cho vừa rig.
 - Mắt, mày, miệng là mesh riêng `*_Face`, ép LOD 0. Đừng bật LOD cho mesh này vì con ngươi sẽ vỡ.
 - Đồ cầm tay là mesh rời trong prefab (ví dụ `NPC_Guard_Spear`), tắt object là bỏ đồ.
 - Xóa NPC rồi chạy Setup Scene thì NPC mới là capsule, phải đặt lại prefab vào `Content/Model`.
+
+## Lumi bay theo hero
+
+`QuestCompanion` trên prefab `NPC_Lumi` cho Lumi bay bên phải hero đang điều khiển, tính theo hướng camera. Hero chạy thì phát `Lumi_Fly`, đứng yên thì `Lumi_Idle`. Khi `Dialogue.SpeakerId` là `LUMI` thì Lumi bay ra trước, quay mặt về camera và phát `Lumi_Talk`. Chỉnh chỗ đứng bằng **Follow Offset** và **Talk Offset** trong Inspector. Sát tường thì tự kéo lại gần hero, cách hero quá 12 m thì hiện ngay cạnh hero.
 
 ## Tự chạy
 

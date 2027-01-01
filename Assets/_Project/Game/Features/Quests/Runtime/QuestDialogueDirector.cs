@@ -27,6 +27,9 @@ namespace Game.Quests
 
         public bool IsOpen { get; private set; }
 
+        /// <summary>Người đang nói câu hiện trên hộp thoại, null nếu không có thoại.</summary>
+        public string SpeakerId { get; private set; }
+
         /// <summary>Frame vừa đóng thoại, để phím F đóng thoại không mở lại ngay.</summary>
         public int LastClosedFrame { get; private set; } = -1;
 
@@ -146,6 +149,9 @@ namespace Game.Quests
             SetOpen(true);
         }
 
+        /// <summary>Popup gọi mỗi khi hiện một câu, để nhân vật trong scene biết tới lượt mình.</summary>
+        public void ShowSpeaker(string speakerId) => SpeakerId = speakerId;
+
         /// <summary>Popup gọi khi người chơi đọc xong hoặc chọn nút.</summary>
         public void Finish(DialogueRequest request, bool isConfirmed)
         {
@@ -164,6 +170,7 @@ namespace Game.Quests
         private void SetOpen(bool isOpen)
         {
             IsOpen = isOpen;
+            if (!isOpen) SpeakerId = null;
             ServiceLocator.Get<InputManager>()?.SetGameplayLocked(isOpen);
         }
     }

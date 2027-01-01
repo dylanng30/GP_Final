@@ -340,7 +340,8 @@ namespace Game.Editor.Combat
         /// <summary>Mây tụ trước, sau rainDelay giây thì mưa rơi, gợn sóng và vũng nước hiện trên đất.</summary>
         private static GameObject BuildRainfall(float radius, float rainDelay)
         {
-            const float cloudHeight = 4.2f;
+            // Đủ cao để ở góc nhìn Auto (camera cao 10m) mây nằm sát mép trên màn hình, không che hero và quái.
+            const float cloudHeight = 8f;
             var root = new GameObject("Rainfall");
 
             AddClouds(root.transform, cloudHeight, radius);
@@ -354,7 +355,7 @@ namespace Game.Editor.Combat
             rainMain.maxParticles = 600;
             rainMain.startColor = new ParticleSystem.MinMaxGradient(new Color(0.62f, 0.86f, 1f, 0.9f), new Color(0.92f, 0.98f, 1f, 0.95f));
             ParticleSystem.EmissionModule rainEmission = rainParticles.emission;
-            rainEmission.rateOverTime = 190f;
+            rainEmission.rateOverTime = 260f;
 
             GameObject ripples = AddVfxChild(root.transform, "WaterRainRipples", Vector3.up * 0.1f, radius / 2f);
             DelayStart(ripples, rainDelay + 0.2f);

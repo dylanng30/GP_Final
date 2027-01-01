@@ -67,6 +67,7 @@ namespace Game.UIs.Popups.Quests
             DialogueLine line = _request.Lines[_lineIndex];
             string speakerId = string.IsNullOrEmpty(line.SpeakerId) ? _request.DefaultSpeakerId : line.SpeakerId;
 
+            QuestManager.Current.Dialogue.ShowSpeaker(speakerId);
             speakerText.text = QuestManager.Current.Database.GetNpcName(speakerId);
             bodyText.text = line.Text;
             choicePanel.SetActive(IsAsking);
