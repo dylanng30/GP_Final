@@ -33,10 +33,10 @@ MonoBehaviour:
   ScaleTweenDuration: 0.35
   ApplyVfxPrefab: {fileID: 0}
   ApplyVfxScale: 1
-  RemoveVfxPrefab: {fileID: 0}
-  RemoveVfxScale: 1
+  RemoveVfxPrefab: {fileID: 6784349706326094856, guid: dd1a7be48c0ff9d4282a59f860aa5fd7, type: 3}
+  RemoveVfxScale: 0.5
   ApplySoundKey: status_petrify
   RemoveSoundKey: status_petrify_break
-  RimColor: {r: 1, g: 0.8, b: 0.3, a: 0}
+  RimColor: {r: 0.35, g: 0.8, b: 0.82, a: 0.8}
   FootstepShake: 0
   FootstepInterval: 0.38

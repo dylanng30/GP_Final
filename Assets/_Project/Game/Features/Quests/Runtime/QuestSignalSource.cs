@@ -18,7 +18,8 @@ namespace Game.Quests
     /// <summary>Dịch sự kiện của combat và đội hình thành <see cref="QuestSignal"/>.</summary>
     public sealed class QuestSignalSource : IDisposable
     {
-        // Sát thương của Ultimate có thể tới sau lúc tung một chút (bay, nổ chậm, nhiều nhịp).
+        // Nhiệm vụ gọi chiêu mạnh nhất của hero là "chiêu cuối", tức Kỹ năng 2.
+        // Sát thương của nó có thể tới sau lúc tung một chút (bay, nổ chậm, nhiều nhịp).
         private const float UltimateKillWindow = 4f;
 
         private readonly QuestManager _quests;
@@ -91,7 +92,7 @@ namespace Game.Quests
 
         private void OnAbilityExecuted(AbilityExecutedEvent evt)
         {
-            if (!IsPartyHero(evt.Caster) || evt.Ability != evt.Caster.GetComponent<HeroInstance>().GetAbility(AbilitySlot.Ultimate)) return;
+            if (!IsPartyHero(evt.Caster) || evt.Ability != evt.Caster.GetComponent<HeroInstance>().GetAbility(AbilitySlot.Skill2)) return;
 
             _ultimateTimes[evt.Caster] = Time.time;
             _quests.Log.Raise(new QuestSignal(QuestSignalType.UseUltimate));

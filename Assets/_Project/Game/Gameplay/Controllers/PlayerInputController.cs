@@ -12,7 +12,7 @@ namespace Game.Gameplay.Controllers
         private const float MoveDeadZone = 0.01f;
         private const float SkillBufferWindow = 0.8f;
         private const int NoBufferedSkill = -1;
-        private static readonly int[] SkillSlots = { AbilitySlot.Skill1, AbilitySlot.Skill2, AbilitySlot.Ultimate };
+        private static readonly int[] SkillSlots = { AbilitySlot.Skill1, AbilitySlot.Skill2, AbilitySlot.Transform };
 
         private HeroInstance _hero;
         private HeroAIController _aiController;
@@ -97,7 +97,7 @@ namespace Game.Gameplay.Controllers
 
             if (intent.Skill1) UseSkill(SkillSlots[0]);
             if (intent.Skill2) UseSkill(SkillSlots[1]);
-            if (intent.Ultimate) UseSkill(SkillSlots[2]);
+            if (intent.Transform) UseSkill(SkillSlots[2]);
         }
 
         private void ConsumeBufferedSkill()

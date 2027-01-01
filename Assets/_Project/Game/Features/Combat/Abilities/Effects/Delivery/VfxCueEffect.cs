@@ -15,6 +15,8 @@ namespace Game.Combat.Abilities.Effects
         public Vector3 Offset;
         public float Scale = 1f;
         public float Lifetime = 2f;
+        [Tooltip("Ngừng phát hạt trước khi hết Lifetime chừng này giây để VFX lặp tan dần. 0 là tắt")]
+        public float FadeOut = 0f;
         [Tooltip("Gắn VFX vào người thi triển để đi theo")]
         public bool FollowCaster = false;
         [Tooltip("Hạ VFX xuống mặt đất bên dưới vị trí (vòng sóng xung kích, vết cháy)")]
@@ -27,6 +29,8 @@ namespace Game.Combat.Abilities.Effects
         public bool FollowAttachPoint = false;
         [Tooltip("Nhân thêm góc xoay có sẵn của prefab. Bật cho prefab đã xoay sẵn để nằm trên mặt đất")]
         public bool KeepPrefabRotation = false;
+        [Tooltip("Xoay thêm (độ) theo hướng ra đòn, ví dụ nghiêng vệt chém quanh trục z")]
+        public Vector3 RotationOffset;
         [Tooltip("Tắt sớm nếu skill bị ngắt trước khi kích hoạt. Dùng cho VFX tụ lực")]
         public bool StopWhenInterrupted = false;
         [Tooltip("Tắt tiếng có sẵn trong prefab, bật khi skill đã có key âm thanh riêng")]
@@ -50,6 +54,7 @@ namespace Game.Combat.Abilities.Effects
             Vector3 position = (bone != null ? bone.position : ResolvePosition(context)) + rotation * LocalOffset;
             if (SnapToGround) position = FindGround(position);
             position += Offset;
+            rotation *= Quaternion.Euler(RotationOffset);
             if (KeepPrefabRotation) rotation *= Prefab.transform.rotation;
             Transform parent = FollowCaster ? context.Caster.transform : null;
 
@@ -61,6 +66,7 @@ namespace Game.Combat.Abilities.Effects
             vfx.transform.localScale *= Scale;
             if (MuteBuiltInAudio) VfxSpawner.MuteBuiltInAudio(vfx);
             if (StopWhenInterrupted) vfx.AddComponent<InterruptibleVfx>().Bind(caster);
+            if (FadeOut > 0f) vfx.AddComponent<FadingVfx>().StopAfter(Lifetime - FadeOut);
             Object.Destroy(vfx, Lifetime);
         }
 

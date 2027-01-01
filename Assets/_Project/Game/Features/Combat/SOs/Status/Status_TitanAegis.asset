@@ -24,6 +24,7 @@ MonoBehaviour:
   - StatType: 2
     Value: 0.4
     ModifierType: 200
+  StatBuffsFade: 0
   OutgoingDamageModifiers: []
   TickInterval: 0
   TickDamage: 0
@@ -39,6 +40,6 @@ MonoBehaviour:
   RemoveVfxScale: 1.2
   ApplySoundKey: 
   RemoveSoundKey: 
-  RimColor: {r: 1, g: 0.45, b: 0.08, a: 0.9}
+  RimColor: {r: 1, g: 0.45, b: 0.08, a: 0.5}
   FootstepShake: 0
   FootstepInterval: 0.38

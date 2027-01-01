@@ -31,7 +31,7 @@ namespace Game.Editor.Combat
             List<ReactionRuleSO> reactions = BuildReactions(statuses);
             List<ElementSynergySO> synergies = BuildSynergies();
             UpdateCombatRules(reactions, synergies);
-            BuildAbilities(statuses);
+            BuildHeroSkills();
             BuildHud();
             BuildHealthBar();
             BuildPlayerControls();

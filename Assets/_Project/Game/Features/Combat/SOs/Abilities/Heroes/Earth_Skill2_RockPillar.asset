@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Earth_Skill2_RockPillar
   m_EditorClassIdentifier: 
   AbilityID: Earth_Skill2_RockPillar
-  AbilityName: "C\u1ED9t \u0110\xE1"
-  Description: "C\u1ED9t \u0111\xE1 tr\u1ED3i l\xEAn h\u1EA5t tung v\xE0 h\xF3a \u0111\xE1 k\u1EBB \u0111\u1ECBch."
+  AbilityName: "\u0110\u1ECBa Ch\u1EA5n Th\u1EA1ch Tr\u1EE5"
+  Description: "D\u1ED3n n\u0103ng l\u01B0\u1EE3ng Th\u1ED5 xu\u1ED1ng \u0111\u1EA5t, c\u1ED9t \u0111\xE1 tr\u1ED3i l\xEAn ngay d\u01B0\u1EDBi ch\xE2n k\u1EBB \u0111\u1ECBch, g\xE2y s\xE1t th\u01B0\u01A1ng, h\u1EA5t tung v\xE0 h\xF3a \u0111\xE1."
   Icon: {fileID: 21300000, guid: 1abdcab2355ec3146adaff22d66d9b42, type: 3}
   Type: 1
   Element: 5
@@ -47,35 +47,144 @@ MonoBehaviour:
   CastAfterimage: 0
   CastEffects: []
   Effects:
-  - rid: 4882419973506465833
-  - rid: 4882419973506465834
+  - rid: 6763859109979095933
+  - rid: 6763859109979095934
+  - rid: 6763859109979095935
   references:
     version: 2
     RefIds:
-    - rid: 4882419973506465833
+    - rid: 6763859109979095933
       type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
-        Prefab: {fileID: 183926, guid: 96d8221c1bb8b404fb8cd7080f372017, type: 3}
+        Prefab: {fileID: 187952, guid: c05e92eaee7a00844867e5edc8e0dde1, type: 3}
         Origin: 1
-        Offset: {x: 0, y: 0, z: 0}
-        Scale: 1.5
-        Lifetime: 2
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 1.6
+        Lifetime: 1.5
+        FadeOut: 0
         FollowCaster: 0
-        SnapToGround: 0
+        SnapToGround: 1
         LocalOffset: {x: 0, y: 0, z: 0}
         AttachPoint: 
         FollowAttachPoint: 0
-        KeepPrefabRotation: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
         StopWhenInterrupted: 0
-        MuteBuiltInAudio: 0
-    - rid: 4882419973506465834
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095934
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 1486123758399518, guid: c211cd63eef717741a0578bda14552a9, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 0.8
+        Lifetime: 1
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095935
       type: {class: DelayedEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
-        Delay: 0.5
+        Delay: 0.4
         Effects:
-        - rid: 7666493941861318879
-        - rid: 4882419973506465835
-    - rid: 4882419973506465835
+        - rid: 6763859109979095936
+        - rid: 6763859109979095937
+        - rid: 6763859109979095938
+        - rid: 6763859109979095939
+        - rid: 6763859109979095940
+        - rid: 6763859109979095941
+        - rid: 6763859109979095942
+    - rid: 6763859109979095936
+      type: {class: SoundCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        SoundKey: earth_pillar
+        Origin: 1
+        LoopDuration: 0
+    - rid: 6763859109979095937
+      type: {class: GroundEruptionEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Origin: 1
+        Variants:
+        - {fileID: 3643744076087598988, guid: a6ef367eeaabbea42a8448916aa34711, type: 3}
+        - {fileID: 564715854250825117, guid: 9df6b1dc25492fe49927fe4e67dbbafa, type: 3}
+        RingCount: 0
+        FirstRingRadius: 1.2
+        RingSpacing: 1.3
+        DensityPerMeter: 1
+        SpreadSpeed: 14
+        ScaleRange: {x: 0.8, y: 1.1}
+        OuterScale: 1
+        OutwardLean: 20
+        TargetRadius: 2.5
+        TargetScale: 1
+        CenterWhenEmpty: 1
+    - rid: 6763859109979095938
+      type: {class: GroundEruptionEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Origin: 1
+        Variants:
+        - {fileID: 3100254417152448751, guid: 6360defc6633df645986686296f74373, type: 3}
+        - {fileID: 5757770503800527116, guid: eb56a93f9630f3e42bdeadf809e59bd1, type: 3}
+        RingCount: 2
+        FirstRingRadius: 1.3
+        RingSpacing: 0.95
+        DensityPerMeter: 0.8
+        SpreadSpeed: 16
+        ScaleRange: {x: 0.7, y: 1.3}
+        OuterScale: 0.7
+        OutwardLean: 24
+        TargetRadius: 0
+        TargetScale: 1.4
+        CenterWhenEmpty: 1
+    - rid: 6763859109979095939
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 2837609728858217907, guid: 30538aa757d5768459b127b9b70d4362, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 1.8
+        Lifetime: 2
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095940
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 1471140406605954, guid: 65764dc3d99d1d4439ff6535f1533f92, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 1.2
+        Lifetime: 3
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095941
+      type: {class: CameraShakeEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Strength: 0.35
+        Radius: 14
+    - rid: 6763859109979095942
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Origin: 1
@@ -84,10 +193,10 @@ MonoBehaviour:
         ArcAngle: 360
         IncludeCaster: 1
         HitEffects:
-        - rid: 4882419973506465836
-        - rid: 4882419973506465837
-        - rid: 4882419973506465838
-    - rid: 4882419973506465836
+        - rid: 6763859109979095943
+        - rid: 6763859109979095944
+        - rid: 6763859109979095945
+    - rid: 6763859109979095943
       type: {class: DamageEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Element: 0
@@ -97,7 +206,7 @@ MonoBehaviour:
         FalloffRadius: 3
         MinDamagePercent: 0.3
         MissingHealthBonus: 0
-    - rid: 4882419973506465837
+    - rid: 6763859109979095944
       type: {class: DisplacementEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Type: 2
@@ -128,15 +237,9 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         Chance: 1
-    - rid: 4882419973506465838
+    - rid: 6763859109979095945
       type: {class: ApplyStatusEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Status: {fileID: 11400000, guid: 91223463840376a41a5dfd98887d6847, type: 2}
         Chance: 1
         ApplyToCaster: 0
-    - rid: 7666493941861318879
-      type: {class: SoundCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        SoundKey: earth_pillar
-        Origin: 1
-        LoopDuration: 0

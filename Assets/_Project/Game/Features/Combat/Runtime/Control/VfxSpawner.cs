@@ -21,6 +21,15 @@ namespace Game.Combat
             return vfx;
         }
 
+        /// <summary>Kết thúc VFX gắn trên nhân vật: có phần kết riêng thì chạy phần kết, không thì hủy ngay.</summary>
+        public static void Release(GameObject vfx)
+        {
+            if (vfx == null) return;
+
+            if (vfx.TryGetComponent(out Abilities.Effects.IReleasableVfx releasable)) releasable.Release();
+            else Object.Destroy(vfx);
+        }
+
         /// <summary>Tắt tiếng có sẵn trong prefab VFX khi đã có âm riêng trong CombatSoundBank.</summary>
         public static void MuteBuiltInAudio(GameObject vfx)
         {

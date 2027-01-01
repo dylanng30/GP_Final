@@ -24,6 +24,16 @@ namespace Game.Combat.Domain
             Total += amount;
         }
 
+        /// <summary>Lớp khiên của nguồn này còn không, hay đã bị đánh vỡ.</summary>
+        public bool Contains(object source)
+        {
+            foreach (Layer layer in _layers)
+            {
+                if (ReferenceEquals(layer.Source, source)) return true;
+            }
+            return false;
+        }
+
         public void RemoveSource(object source)
         {
             for (int i = _layers.Count - 1; i >= 0; i--)

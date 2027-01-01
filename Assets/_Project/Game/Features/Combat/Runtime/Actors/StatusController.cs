@@ -79,7 +79,7 @@ namespace Game.Combat
             if (_vfxInstances.TryGetValue(instance, out GameObject vfx))
             {
                 _vfxInstances.Remove(instance);
-                if (vfx != null) Object.Destroy(vfx);
+                VfxSpawner.Release(vfx);
             }
 
             EventBus.Publish(new StatusRemovedEvent(_owner.Transform.gameObject, instance.Definition));
@@ -146,7 +146,8 @@ namespace Game.Combat
             StatusDefinitionSO definition = instance.Definition;
             if (definition.LoopVfxPrefab == null) return;
 
-            GameObject vfx = VfxSpawner.Spawn(definition.LoopVfxPrefab, _owner.Transform.position, _owner.Transform.rotation, _owner.Transform);
+            GameObject vfx = VfxSpawner.Spawn(definition.LoopVfxPrefab, _owner.Transform.position,
+                _owner.Transform.rotation * definition.LoopVfxPrefab.transform.rotation, _owner.Transform);
             vfx.transform.localPosition = definition.VfxOffset;
             if (!Mathf.Approximately(definition.LoopVfxScale, 1f)) vfx.transform.localScale *= definition.LoopVfxScale;
             _vfxInstances[instance] = vfx;

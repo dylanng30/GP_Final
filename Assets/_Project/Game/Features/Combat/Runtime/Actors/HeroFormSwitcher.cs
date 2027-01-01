@@ -34,7 +34,7 @@ namespace Game.Combat
             public GameObject ExitVfx;
             public float ExitVfxScale = 1f;
 
-            [Header("Skill thay thế theo slot (Skill1, Skill2, Ultimate). Để trống = giữ skill gốc")]
+            [Header("Skill thay thế theo slot (Skill1, Skill2, Transform). Để trống = giữ skill gốc")]
             public List<Abilities.AbilitySO> AbilityOverrides = new List<Abilities.AbilitySO>();
         }
 
@@ -61,6 +61,24 @@ namespace Game.Combat
         private Form _current;
 
         public bool IsTransformed => _current != null;
+
+        /// <summary>Phần thời gian còn lại của dạng hiện tại, từ 1 về 0. Ở dạng thường thì bằng 0.</summary>
+        public float RemainingRatio
+        {
+            get
+            {
+                if (_current == null) return 0f;
+
+                foreach (StatusInstance instance in _hero.Status.Set.Active)
+                {
+                    if (instance.Definition == _current.Status && instance.TotalDuration > 0f)
+                    {
+                        return Mathf.Clamp01(instance.Remaining / instance.TotalDuration);
+                    }
+                }
+                return 0f;
+            }
+        }
 
         private void Awake()
         {

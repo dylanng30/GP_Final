@@ -135,5 +135,23 @@ namespace Game.Combat.Domain.Tests
             Assert.That(energy.TrySpend(30f), Is.True);
             Assert.That(energy.Current, Is.Zero);
         }
+
+        [Test]
+        public void ShieldContains_TurnsFalse_WhenLayerIsBroken()
+        {
+            var shields = new ShieldPool();
+            object first = new object();
+            object second = new object();
+            shields.Add(first, 50f);
+            shields.Add(second, 30f);
+
+            shields.Absorb(30f);
+
+            Assert.That(shields.Contains(second), Is.False, "Lớp thêm sau bị trừ trước nên đã vỡ");
+            Assert.That(shields.Contains(first), Is.True);
+
+            shields.RemoveSource(first);
+            Assert.That(shields.Contains(first), Is.False);
+        }
     }
 }

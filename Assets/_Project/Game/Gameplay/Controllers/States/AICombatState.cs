@@ -5,13 +5,13 @@ using UnityEngine;
 
 namespace Game.Gameplay.Controllers.States
 {
-    /// <summary>Đuổi mục tiêu, giữ tầm đánh, ưu tiên ultimate rồi đến skill, cuối cùng là đánh thường.</summary>
+    /// <summary>Đuổi mục tiêu, giữ tầm đánh, ưu tiên biến hình rồi đến skill, cuối cùng là đánh thường.</summary>
     public class AICombatState : StateBase
     {
         private const float TurnSpeed = 15f;
 
-        // Ultimate đứng đầu vì chỉ dùng được khi đủ Nộ.
-        private static readonly int[] SkillPriority = { AbilitySlot.Ultimate, AbilitySlot.Skill2, AbilitySlot.Skill1 };
+        // Biến hình trước để hai chiêu sau đó ra ở dạng lớn. Hero không có slot này thì bỏ qua.
+        private static readonly int[] SkillPriority = { AbilitySlot.Transform, AbilitySlot.Skill2, AbilitySlot.Skill1 };
 
         private readonly IEntityController _entityController;
         private readonly HeroInstance _heroInstance;

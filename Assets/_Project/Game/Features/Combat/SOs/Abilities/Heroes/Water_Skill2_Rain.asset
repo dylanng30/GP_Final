@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Water_Skill2_Rain
   m_EditorClassIdentifier: 
   AbilityID: Water_Skill2_Rain
-  AbilityName: "M\u01B0a L\u1EA1nh"
-  Description: "T\u1EA1o v\xF9ng m\u01B0a l\xE0m \u01B0\u1EDBt v\xE0 l\xE0m ch\u1EADm k\u1EBB \u0111\u1ECBch."
+  AbilityName: "M\u01B0a Th\u1EE7y Nguy\xEAn"
+  Description: "G\u1ECDi m\xE2y n\u01B0\u1EDBc ph\xEDa tr\xEAn khu v\u1EF1c ch\u1EC9 \u0111\u1ECBnh. Sau gi\xE2y l\xE1t m\u01B0a \u0111\u1ED5 xu\u1ED1ng, g\xE2y s\xE1t th\u01B0\u01A1ng theo t\u1EEBng \u0111\u1EE3t, l\xE0m \u01B0\u1EDBt v\xE0 l\xE0m ch\u1EADm k\u1EBB \u0111\u1ECBch."
   Icon: {fileID: 21300000, guid: 4b37a85afe8c96a469f6de433c1b5b81, type: 3}
   Type: 1
   Element: 2
@@ -38,38 +38,46 @@ MonoBehaviour:
     Width: 0
     Angle: 0
     ImpactDelay: 0
-  CastVfxPrefab: {fileID: 0}
+  CastVfxPrefab: {fileID: 147226, guid: 4d496338295339f4ab150256f9d9f4b7, type: 3}
   CastVfxAttachPoint: 
-  CastVfxScale: 1
+  CastVfxScale: 0.8
   CastVfxLifetime: 0
   CastSoundKey: 
   ExecuteSoundKey: 
   CastAfterimage: 0
   CastEffects: []
   Effects:
-  - rid: 4882419973506465828
-  - rid: 4882419973506465829
-  - rid: 7666493941861318878
+  - rid: 6763859109979095922
+  - rid: 6763859109979095923
   references:
     version: 2
     RefIds:
-    - rid: 4882419973506465828
+    - rid: 6763859109979095922
       type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
-        Prefab: {fileID: 152868, guid: 73e794e55cdc3994f8a2e74b109cbdbd, type: 3}
+        Prefab: {fileID: 3131508433123799252, guid: a88bd87bb53f3ff4e987bfbeb6b31e71, type: 3}
         Origin: 1
         Offset: {x: 0, y: 0, z: 0}
-        Scale: 1.5
-        Lifetime: 5
+        Scale: 1
+        Lifetime: 6.6
+        FadeOut: 0.9
         FollowCaster: 0
-        SnapToGround: 0
+        SnapToGround: 1
         LocalOffset: {x: 0, y: 0, z: 0}
         AttachPoint: 
         FollowAttachPoint: 0
         KeepPrefabRotation: 0
+        RotationOffset: {x: 0, y: 0, z: 0}
         StopWhenInterrupted: 0
         MuteBuiltInAudio: 0
-    - rid: 4882419973506465829
+    - rid: 6763859109979095923
+      type: {class: DelayedEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Delay: 0.7
+        Effects:
+        - rid: 6763859109979095924
+        - rid: 6763859109979095925
+    - rid: 6763859109979095924
       type: {class: ZoneDamageEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Radius: 4
@@ -80,7 +88,7 @@ MonoBehaviour:
         ZoneVFXPrefab: {fileID: 6097375705464894090, guid: 0b6a915f565219f48a7b688b76a04d55, type: 3}
         AppliedStatus: {fileID: 11400000, guid: 01f4dbd10f9142a459cd28b1ad9722e6, type: 2}
         IsAura: 0
-    - rid: 7666493941861318878
+    - rid: 6763859109979095925
       type: {class: SoundCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         SoundKey: water_rain_loop

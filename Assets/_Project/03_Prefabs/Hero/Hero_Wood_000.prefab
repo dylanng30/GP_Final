@@ -62,7 +62,6 @@ MonoBehaviour:
   abilities:
   - {fileID: 11400000, guid: ab6117250bd051640b0e02ab284832eb, type: 2}
   - {fileID: 11400000, guid: b79d81aa8827e17418e9929cb70705e7, type: 2}
-  - {fileID: 11400000, guid: f0db1442ddec62b40b52294585aee005, type: 2}
   jumpForce: 8
   dashDistance: 5
   dashDuration: 0.25

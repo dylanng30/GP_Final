@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Water_Skill1_AquaShield
   m_EditorClassIdentifier: 
   AbilityID: Water_Skill1_AquaShield
-  AbilityName: "Gi\xE1p N\u01B0\u1EDBc"
-  Description: "T\u1EA1o l\u1EDBp gi\xE1p cho \u0111\u1ED3ng minh xung quanh."
+  AbilityName: "Th\u1EE7y H\u1ED9 Thu\u1EABn"
+  Description: "G\u1ECDi d\xF2ng n\u01B0\u1EDBc xo\xE1y quanh b\u1EA3n th\xE2n v\xE0 \u0111\u1ED3ng minh g\u1EA7n \u0111\xF3, t\u1EA1o l\u1EDBp khi\xEAn h\u1EA5p th\u1EE5 s\xE1t th\u01B0\u01A1ng. Khi\xEAn v\u1EE1 ho\u1EB7c h\u1EBFt th\u1EDDi gian th\xEC l\u1EDBp n\u01B0\u1EDBc tan ra."
   Icon: {fileID: 21300000, guid: ec696d48473512c46b9c74ffdb85e4ff, type: 3}
   Type: 1
   Element: 2
@@ -38,37 +38,77 @@ MonoBehaviour:
     Width: 0
     Angle: 0
     ImpactDelay: 0
-  CastVfxPrefab: {fileID: 0}
+  CastVfxPrefab: {fileID: 147226, guid: 4d496338295339f4ab150256f9d9f4b7, type: 3}
   CastVfxAttachPoint: 
-  CastVfxScale: 1
+  CastVfxScale: 0.8
   CastVfxLifetime: 0
   CastSoundKey: 
   ExecuteSoundKey: water_shield
   CastAfterimage: 0
   CastEffects: []
   Effects:
-  - rid: 4882419973506465856
-  - rid: 4882419973506465857
+  - rid: 6763859109979095955
+  - rid: 6763859109979095956
+  - rid: 6763859109979095957
+  - rid: 6763859109979095958
   references:
     version: 2
     RefIds:
-    - rid: 4882419973506465856
+    - rid: 6763859109979095955
       type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
-        Prefab: {fileID: 106386, guid: 831c85159903ac84399ac3c3e1d5c5ad, type: 3}
+        Prefab: {fileID: 195608, guid: 24e29d528f11acf42974643bee14a607, type: 3}
         Origin: 0
-        Offset: {x: 0, y: 0, z: 0}
-        Scale: 1.5
-        Lifetime: 3
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 0.8
+        Lifetime: 1.6
+        FadeOut: 0
         FollowCaster: 0
-        SnapToGround: 0
+        SnapToGround: 1
         LocalOffset: {x: 0, y: 0, z: 0}
         AttachPoint: 
         FollowAttachPoint: 0
-        KeepPrefabRotation: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
         StopWhenInterrupted: 0
-        MuteBuiltInAudio: 0
-    - rid: 4882419973506465857
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095956
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 194966, guid: 644ecb149bc651142a6637ca6bb47dd6, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 0.6
+        Lifetime: 1.6
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095957
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 1346672427745970, guid: cdc64e98df4cda941820127aa8b9eb37, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 1.2
+        Lifetime: 1.5
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095958
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Origin: 0
@@ -77,8 +117,8 @@ MonoBehaviour:
         ArcAngle: 360
         IncludeCaster: 1
         HitEffects:
-        - rid: 4882419973506465858
-    - rid: 4882419973506465858
+        - rid: 6763859109979095959
+    - rid: 6763859109979095959
       type: {class: ShieldEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         ShieldAmount: 150
@@ -86,3 +126,5 @@ MonoBehaviour:
         Duration: 6
         ShieldVFXPrefab: {fileID: 0}
         ShieldSelf: 0
+        BodyVfxPrefab: {fileID: 8283846874582836338, guid: 4d04cb53a72902140ba0054789a47eb6, type: 3}
+        BodyVfxOffset: {x: 0, y: 1, z: 0}

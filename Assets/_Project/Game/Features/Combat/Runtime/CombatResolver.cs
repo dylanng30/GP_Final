@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Dylanng;
+using Game.Combat.Abilities.Effects;
 using Game.Combat.Abilities.Events;
 using Game.Combat.Stats;
 using Game.Combat.Domain;
@@ -53,6 +54,9 @@ namespace Game.Combat
                 return DamageResult.None;
             }
 
+            // Sát thương theo nhịp (cháy, mưa) không phải đòn bay tới nên tường không cản.
+            if (!isPeriodic && StoneWallStructure.TryBlock(source, targetable.Transform)) return DamageResult.None;
+
             StatController sourceStats = GetStats(source);
             StatController targetStats = targetable.Stats;
             ITargetable sourceActor = source != null ? source.GetComponent<ITargetable>() : null;
@@ -105,6 +109,7 @@ namespace Game.Combat
         public bool ApplyStatus(GameObject source, GameObject target, StatusDefinitionSO status, float? baseDuration = null)
         {
             if (!TryGetLivingTarget(target, out ITargetable targetable) || targetable.IsInvulnerable) return false;
+            if (StoneWallStructure.TryBlock(source, targetable.Transform)) return false;
 
             ResolveReactions(source, targetable, status);
 

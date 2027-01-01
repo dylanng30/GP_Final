@@ -12,7 +12,7 @@ namespace Game.Combat
         public bool Attack;
         public bool Skill1;
         public bool Skill2;
-        public bool Ultimate;
+        public bool Transform;
         public bool Dash;
         public bool Jump;
         public bool LockOn;
@@ -58,7 +58,7 @@ namespace Game.Combat
             intent.LockOn = Input.GetMouseButtonDown(2);
             intent.Skill1 = Input.GetKeyDown(KeyCode.E);
             intent.Skill2 = Input.GetKeyDown(KeyCode.R);
-            intent.Ultimate = Input.GetKeyDown(KeyCode.Q);
+            intent.Transform = Input.GetKeyDown(KeyCode.Q);
             intent.Dash = Input.GetKeyDown(KeyCode.LeftShift);
             intent.Regroup = Input.GetKeyDown(KeyCode.G);
 

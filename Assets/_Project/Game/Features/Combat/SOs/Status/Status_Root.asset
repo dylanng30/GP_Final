@@ -19,7 +19,7 @@ MonoBehaviour:
   Duration: 2.5
   StackPolicy: 0
   MaxStacks: 1
-  ControlFlags: 1
+  ControlFlags: 3
   StatBuffs: []
   StatBuffsFade: 0
   OutgoingDamageModifiers: []
@@ -27,8 +27,8 @@ MonoBehaviour:
   TickDamage: 0
   TickAttackRatio: 0
   ScaleMultiplier: 1
-  LoopVfxPrefab: {fileID: 166724, guid: 254ac81d69ffe6342ad05aa1f459477e, type: 3}
-  VfxOffset: {x: 0, y: 1, z: 0}
+  LoopVfxPrefab: {fileID: 7638660931445479465, guid: 245cd6533a8e80449ab83ce3eec5dc82, type: 3}
+  VfxOffset: {x: 0, y: 0, z: 0}
   LoopVfxScale: 1
   ScaleTweenDuration: 0.35
   ApplyVfxPrefab: {fileID: 0}

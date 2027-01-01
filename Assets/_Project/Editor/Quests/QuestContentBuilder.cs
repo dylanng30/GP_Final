@@ -84,7 +84,7 @@ namespace Game.Editor.Quests
                         (null, "Cháu ra bìa rừng phía tây dẹp bớt giúp ta. Đi qua chỗ Rowan là tới."))),
                 Goal(ObjectiveType.Reach, 1, "Tới bìa rừng phía tây", "LOC_FORESTEDGE"),
                 Goal(ObjectiveType.Kill, 2, "Hạ Cua ở rừng Tây", Crab, "ZONE_06", 6),
-                Option(ObjectiveType.UseUltimate, 1, "Dùng chiêu cuối", reward: Reward(gold: 100)));
+                Option(ObjectiveType.UseUltimate, 1, "Dùng Kỹ năng 2", reward: Reward(gold: 100)));
             q.TurnInNpcId = Bramwell;
             q.TurnInDialogue = Lines((null, "Cả làng nghe tiếng giao tranh mà thót tim. Cháu không sao là tốt rồi, cầm lấy chút quà này."));
             q.Reward = Reward(200, 300, PotionSmall(3));
@@ -208,7 +208,7 @@ namespace Game.Editor.Quests
             q.Objectives = List(
                 Goal(ObjectiveType.Interact, 0, "Thắp đèn lồng của đền", "INT_FORGE_LANTERN"),
                 Goal(ObjectiveType.Kill, 1, "Hạ trùm Magmor, Bạo chúa lò rèn", Boss2),
-                Option(ObjectiveType.Kill, 1, "Kết liễu Magmor bằng chiêu cuối", Boss2, ultimate: true,
+                Option(ObjectiveType.Kill, 1, "Kết liễu Magmor bằng Kỹ năng 2", Boss2, ultimate: true,
                     reward: Reward(items: Item("TITLE_FORGE_QUENCHER", "Danh hiệu \"Kẻ Dập Lò\""))),
                 Option(ObjectiveType.WithinTime, 1, "Hạ Magmor dưới 4 phút", required: 240,
                     reward: Reward(items: Item("MAT_EPIC", "Vật liệu Epic"))));

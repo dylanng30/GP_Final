@@ -17,6 +17,10 @@ namespace Game.Combat.Abilities.Effects
         public PoolableObject ShieldVFXPrefab;
         public bool ShieldSelf = false;
 
+        [Tooltip("VFX bao quanh người nhận, giữ tới khi lớp khiên này bị đánh vỡ hoặc hết giờ")]
+        public GameObject BodyVfxPrefab;
+        public Vector3 BodyVfxOffset = Vector3.up;
+
         public void Execute(in AbilityContext context)
         {
             if (context.Caster == null) return;
@@ -36,16 +40,31 @@ namespace Game.Combat.Abilities.Effects
             target.Health.Shields.Add(shieldSource, ShieldAmount + MaxHealthRatio * target.Health.Max);
 
             PoolableObject vfx = SpawnVfx(target.Transform, out string vfxKey);
+            GameObject bodyVfx = SpawnBodyVfx(target.Transform);
 
-            yield return new WaitForSeconds(Duration);
+            float elapsed = 0f;
+            while (elapsed < Duration && target.Health.Shields.Contains(shieldSource))
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
 
             target.Health.Shields.RemoveSource(shieldSource);
+            VfxSpawner.Release(bodyVfx);
 
             if (vfx != null)
             {
                 vfx.transform.SetParent(null);
                 ServiceLocator.Get<PoolManager>()?.Despawn(vfxKey, vfx);
             }
+        }
+
+        private GameObject SpawnBodyVfx(Transform target)
+        {
+            if (BodyVfxPrefab == null) return null;
+
+            GameObject vfx = VfxSpawner.Spawn(BodyVfxPrefab, target.position + BodyVfxOffset, BodyVfxPrefab.transform.rotation, target);
+            return vfx;
         }
 
         private PoolableObject SpawnVfx(Transform target, out string vfxKey)

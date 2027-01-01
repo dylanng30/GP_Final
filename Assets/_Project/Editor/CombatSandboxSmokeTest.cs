@@ -126,6 +126,7 @@ namespace Game.Editor.Combat
         private static List<HeroInstance> _swapPartyBefore;
         private static double _metalCastTime = -1d;
         private static List<GameObject> _metalVictims;
+        private static GameObject _metalAimed;
         private static Vector3 _metalCastOrigin;
         private static Vector3 _metalCastDirection;
         private static bool _hasCapturedMetalSkill;
@@ -428,14 +429,14 @@ namespace Game.Editor.Combat
                 },
                 new Step
                 {
-                    Name = "Kim skill 1: tia sét nảy qua nhiều mục tiêu",
+                    Name = "Kim chiêu 1: tia sét nảy qua nhiều mục tiêu",
                     Timeout = 15d,
                     Begin = BeginMetalSkillTest,
                     Verify = VerifyChainLightning
                 },
                 new Step
                 {
-                    Name = "Kim skill 2: sóng quạt chỉ trúng phía trước",
+                    Name = "Kim chiêu 2: sóng quạt chỉ trúng phía trước",
                     Timeout = 15d,
                     Begin = () => _metalCastTime = -1d,
                     Verify = VerifyBladeWave,
@@ -450,7 +451,7 @@ namespace Game.Editor.Combat
                 },
                 new Step
                 {
-                    Name = "Đánh quái thì HUD chiến đấu tự mở và có nút Ultimate",
+                    Name = "HUD chiến đấu tự mở, mỗi hero 2 nút chiêu, chỉ Kim có nút biến hình",
                     Timeout = 4d,
                     Verify = VerifyCombatHud,
                     End = () => CaptureCamera("sandbox_end.png")
@@ -892,10 +893,10 @@ namespace Game.Editor.Combat
         {
             foreach (HeroInstance hero in _party.ActiveHeroes)
             {
-                for (int slot = 0; slot < AbilitySlot.Count; slot++)
-                {
-                    if (hero.GetAbility(slot) == null) return $"{hero.HeroId} thiếu skill slot {slot}";
-                }
+                if (hero.GetAbility(AbilitySlot.Skill1) == null || hero.GetAbility(AbilitySlot.Skill2) == null) return $"{hero.HeroId} thiếu chiêu";
+
+                bool canTransform = hero.GetAbility(AbilitySlot.Transform) != null;
+                if (canTransform != (hero.Element == GameElement.Metal)) return $"{hero.HeroId} sai slot biến hình";
             }
 
             int links = ServiceLocator.Get<PartySynergyService>().ActiveLinks.Count;
@@ -950,6 +951,8 @@ namespace Game.Editor.Combat
                 }
 
                 _metalVictims = new List<GameObject>();
+                // Dummy có thể gục ngay trong lúc quan sát, nên nhớ con đã nhắm thay vì chọn lại.
+                _metalAimed = target != null ? target : RowCenterDummy.gameObject;
                 _metalCastOrigin = metal.transform.position;
                 _metalCastDirection = Vector3.ProjectOnPlane(point - _metalCastOrigin, Vector3.up).normalized;
                 metal.UseSkill(slot, target, point);
@@ -983,7 +986,7 @@ namespace Game.Editor.Combat
             if (!TryCastMetalSkill(AbilitySlot.Skill1, first.gameObject, first.transform.position, out string waiting)) return waiting;
 
             int distinctTargets = _metalVictims.Distinct().Count();
-            if (!_metalVictims.Contains(first.gameObject)) return "Tia sét không trúng mục tiêu đầu";
+            if (!_metalVictims.Contains(_metalAimed)) return "Tia sét không trúng mục tiêu đầu";
             return distinctTargets >= MinimumChainTargets ? null : $"Tia sét chỉ trúng {distinctTargets} mục tiêu";
         }
 
@@ -992,7 +995,7 @@ namespace Game.Editor.Combat
             DummyBotInstance aimed = RowCenterDummy;
 
             if (!TryCastMetalSkill(AbilitySlot.Skill2, null, aimed.transform.position, out string waiting)) return waiting;
-            if (!_metalVictims.Contains(aimed.gameObject)) return "Sóng kiếm không trúng dummy ngay phía trước";
+            if (!_metalVictims.Contains(_metalAimed)) return "Sóng kiếm không trúng dummy ngay phía trước";
 
             foreach (GameObject victim in _metalVictims.Distinct())
             {
@@ -1060,6 +1063,12 @@ namespace Game.Editor.Combat
             HeroInstance hero = _party.ActiveHeroes[_castCursor / AbilitySlot.Count];
             int slot = _castCursor % AbilitySlot.Count;
 
+            if (hero.GetAbility(slot) == null)
+            {
+                _castCursor++;
+                return "Bỏ qua slot trống";
+            }
+
             hero.GainEnergy(FullEnergy);
 
             // AI của đồng đội có thể đã dùng skill này trước, vẫn tính là skill hoạt động.
@@ -1095,10 +1104,11 @@ namespace Game.Editor.Combat
             if (hud == null) return "Chưa mở HUD";
             if (hud.GetComponentInChildren<Game.UIs.Screens.CombatHUD.TargetHealthBar>() == null) return "Thiếu thanh máu mục tiêu";
 
-            bool hasUltimateButton = Object.FindAnyObjectByType<Game.UIs.Hud.GameplayHud>()
+            int shownButtons = Object.FindAnyObjectByType<Game.UIs.Hud.GameplayHud>()
                 .GetComponentsInChildren<Game.UIs.Widgets.SkillCastButton>(true)
-                .Any(button => button.name == "UltimateCastButton");
-            return hasUltimateButton ? null : "Thiếu nút Ultimate";
+                .Count(button => button.gameObject.activeSelf);
+            int expectedButtons = ActiveHero.Element == GameElement.Metal ? 3 : 2;
+            return shownButtons == expectedButtons ? null : $"Hero {ActiveHero.Element} hiện {shownButtons} nút, đúng ra là {expectedButtons}";
         }
 
         private static void ReportConsoleErrors()

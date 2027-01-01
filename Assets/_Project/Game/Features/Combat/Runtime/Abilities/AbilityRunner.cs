@@ -7,12 +7,15 @@ using UnityEngine;
 
 namespace Game.Combat
 {
-    /// <summary>Thứ tự slot trong danh sách skill của hero.</summary>
+    /// <summary>
+    /// Thứ tự slot trong danh sách skill của hero. Mỗi hero có 2 chiêu, slot thứ ba là nút biến hình,
+    /// chỉ hero Kim có. Hero khác để trống slot này, UI tự ẩn nút.
+    /// </summary>
     public static class AbilitySlot
     {
         public const int Skill1 = 0;
         public const int Skill2 = 1;
-        public const int Ultimate = 2;
+        public const int Transform = 2;
         public const int Count = 3;
     }
 

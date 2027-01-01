@@ -27,6 +27,7 @@ MonoBehaviour:
   - StatType: 2
     Value: 0.3
     ModifierType: 200
+  StatBuffsFade: 0
   OutgoingDamageModifiers: []
   TickInterval: 0
   TickDamage: 0
@@ -34,7 +35,7 @@ MonoBehaviour:
   ScaleMultiplier: 1
   LoopVfxPrefab: {fileID: 181232, guid: b9cf594d1d8302e4a884738a176ead3a, type: 3}
   VfxOffset: {x: 0, y: 0.05, z: 0}
-  LoopVfxScale: 1.6
+  LoopVfxScale: 0.8
   ScaleTweenDuration: 0.45
   ApplyVfxPrefab: {fileID: 134696, guid: b7e5be8cde65c7c42915ee6e2273d19b, type: 3}
   ApplyVfxScale: 1.5
@@ -42,6 +43,6 @@ MonoBehaviour:
   RemoveVfxScale: 1.6
   ApplySoundKey: titan_apply
   RemoveSoundKey: titan_end
-  RimColor: {r: 1, g: 0.78, b: 0.3, a: 1}
+  RimColor: {r: 1, g: 0.78, b: 0.3, a: 0.45}
   FootstepShake: 0.06
   FootstepInterval: 0.38

@@ -29,9 +29,9 @@ MonoBehaviour:
   TickDamage: 0
   TickAttackRatio: 0.2
   ScaleMultiplier: 1
-  LoopVfxPrefab: {fileID: 181232, guid: b9cf594d1d8302e4a884738a176ead3a, type: 3}
-  VfxOffset: {x: 0, y: 1, z: 0}
-  LoopVfxScale: 1
+  LoopVfxPrefab: {fileID: 115116, guid: 402cfc0892ef54047b74d53d5a560238, type: 3}
+  VfxOffset: {x: 0, y: 0.3, z: 0}
+  LoopVfxScale: 1.2
   ScaleTweenDuration: 0.35
   ApplyVfxPrefab: {fileID: 0}
   ApplyVfxScale: 1

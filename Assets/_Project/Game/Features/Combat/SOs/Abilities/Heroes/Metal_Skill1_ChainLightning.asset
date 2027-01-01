@@ -27,10 +27,17 @@ MonoBehaviour:
   TotalCastDuration: 0.4
   AnimationSpeed: 1
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 9
   IndicatorRadius: 3
   IndicatorType: 2
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 162722, guid: 1fc71432c1bd537489e1be6246b56973, type: 3}
   CastVfxAttachPoint: shoulder_R.003_end
   CastVfxScale: 0.35
@@ -38,22 +45,16 @@ MonoBehaviour:
   CastSoundKey: lightning_charge
   ExecuteSoundKey: 
   CastAfterimage: 0
+  CastEffects:
+  - rid: 6763859109979095950
+  - rid: 6763859109979095951
   Effects:
-  - rid: 4882420197032198203
+  - rid: 6763859109979095952
   - rid: 4882420197032198204
+  - rid: 6763859109979095953
   references:
     version: 2
     RefIds:
-    - rid: 4882420197032198203
-      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Prefab: {fileID: 173556, guid: 2b51c58abe6c8a9448349f2b39e25bb8, type: 3}
-        Origin: 0
-        Offset: {x: 0, y: 0, z: 0}
-        Scale: 1
-        Lifetime: 1
-        FollowCaster: 0
-        SnapToGround: 0
     - rid: 4882420197032198204
       type: {class: ChainEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -64,9 +65,9 @@ MonoBehaviour:
         FalloffPerBounce: 0.15
         MinimumPotency: 0.4
         ArcPrefab: {fileID: 8986182393819900572, guid: b540c2fc462aef24daa3167a70121130, type: 3}
-        ArcLifetime: 0.3
+        ArcLifetime: 0.38
         ImpactVfx: {fileID: 1938031414114752, guid: d616c4de34d1bda439766b6dab9b9609, type: 3}
-        ImpactScale: 0.5
+        ImpactScale: 0.65
         ImpactLifetime: 1
         OriginPointName: shoulder_R.003_end
         BounceSoundKey: lightning_bounce
@@ -74,6 +75,7 @@ MonoBehaviour:
         - rid: 4882420197032198205
         - rid: 4882420197032198206
         - rid: 4882420197032198207
+        - rid: 6763859109979095954
     - rid: 4882420197032198205
       type: {class: DamageEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -93,3 +95,68 @@ MonoBehaviour:
         Status: {fileID: 11400000, guid: 27c092c39e8526c4b82736bad9d2a7a0, type: 2}
         Chance: 1
         ApplyToCaster: 0
+    - rid: 6763859109979095950
+      type: {class: WeaponGlowEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        NameContains: Sword
+        GlowMaterial: {fileID: 2100000, guid: b08d841058a6bf34a96258ced060154c, type: 2}
+        Duration: 0.9
+    - rid: 6763859109979095951
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 1981590522052008, guid: 3652379d21b4c824686891f8f3830088, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0, z: 0}
+        Scale: 9
+        Lifetime: 0.70000005
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 0
+        LocalOffset: {x: 0, y: 7, z: 0}
+        AttachPoint: Sword_low
+        FollowAttachPoint: 1
+        KeepPrefabRotation: 0
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 1
+        MuteBuiltInAudio: 0
+    - rid: 6763859109979095952
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 173556, guid: 2b51c58abe6c8a9448349f2b39e25bb8, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0, z: 0}
+        Scale: 1.4
+        Lifetime: 1
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 0
+        LocalOffset: {x: 0, y: 0.9, z: 0.9}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859109979095953
+      type: {class: CameraShakeEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Strength: 0.14
+        Radius: 14
+    - rid: 6763859109979095954
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 134696, guid: b7e5be8cde65c7c42915ee6e2273d19b, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 0.35
+        Lifetime: 1.2
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1

@@ -2,6 +2,7 @@ using Game.Combat;
 using Game.Shaders.WorldProgressBar;
 using Game.UIs.Hud;
 using Game.UIs.Widgets;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,14 +13,16 @@ namespace Game.Editor.Combat
     public static partial class CombatContentBuilder
     {
         private const string GameplayHudPrefabPath = "Assets/_Project/Game/UI_Global/GameplayHud/GameplayHud.prefab";
-        private const string UltimateButtonName = "UltimateCastButton";
-        private const int UltimateSlotIndex = 2;
-        private static readonly Vector2 UltimateButtonOffset = new Vector2(-170f, 90f);
+        private const string TransformButtonName = "TransformCastButton";
+        private const string FormTimerSpritePath = "Assets/_Project/Game/UI_Global/GameplayHud/FormTimerRing.png";
+        private const float TransformButtonScale = 0.82f;
+        private static readonly Vector2 TransformButtonPosition = new Vector2(-640f, 318f);
+        private static readonly Color TransformAccent = new Color(1f, 0.8f, 0.32f);
 
         private const string HealthBarName = "ActorHealthBar";
-        private const string HealthBarPrefabPath = "Assets/_Project/02_Prefabs/Combat/ActorHealthBar.prefab";
-        private const string HealthBarMaterialPath = "Assets/_Project/03_Shaders/WorldProgressBar/WorldProgressBar_Material.mat";
-        private const string DummyBotPrefabPath = "Assets/_Project/02_Prefabs/Hero/DummyBot.prefab";
+        private const string HealthBarPrefabPath = "Assets/_Project/03_Prefabs/Combat/ActorHealthBar.prefab";
+        private const string HealthBarMaterialPath = "Assets/_Project/04_Shaders/WorldProgressBar/WorldProgressBar_Material.mat";
+        private const string DummyBotPrefabPath = "Assets/_Project/03_Prefabs/Hero/DummyBot.prefab";
         private static readonly Vector3 HealthBarScale = new Vector3(1.2f, 0.12f, 1f);
         private static readonly Vector3 DummyHealthBarPosition = new Vector3(0f, 2.45f, 0f);
         private static readonly Color HealthBarFillColor = new Color(0.9f, 0.15f, 0.15f);
@@ -28,8 +31,13 @@ namespace Game.Editor.Combat
         private const string UiManagerPrefabPath = "Assets/_Project/Game/UI_Global/CoreWidgets/UI_Manager.prefab";
         private const string LookSwipeAreaName = "LookSwipeArea";
 
-        /// <summary>Nhân bản nút skill 2 thành nút Ultimate trên HUD nếu prefab chưa có.</summary>
-        private static void BuildHud()
+        private static void BuildHud() => BuildTransformButton();
+
+        /// <summary>
+        /// Nút biến hình, chỉ hiện với hero có skill ở slot Transform (Kim). Nhỏ hơn hai nút chiêu, có nhãn
+        /// và vòng đếm thời gian dạng lớn để không lẫn với chiêu.
+        /// </summary>
+        private static void BuildTransformButton()
         {
             using (var scope = new PrefabUtility.EditPrefabContentsScope(GameplayHudPrefabPath))
             {
@@ -37,23 +45,63 @@ namespace Game.Editor.Combat
                 var hud = new SerializedObject(root.GetComponent<GameplayHud>());
                 SerializedProperty skillButtons = hud.FindProperty("skillButtons");
 
-                if (skillButtons.arraySize > UltimateSlotIndex) return;
+                var button = (SkillCastButton)skillButtons.GetArrayElementAtIndex(AbilitySlot.Transform).objectReferenceValue;
+                button.name = TransformButtonName;
 
-                var skill2 = (SkillCastButton)skillButtons.GetArrayElementAtIndex(UltimateSlotIndex - 1).objectReferenceValue;
-                SkillCastButton ultimate = Object.Instantiate(skill2, skill2.transform.parent);
-                ultimate.name = UltimateButtonName;
+                var rect = (RectTransform)button.transform;
+                rect.anchoredPosition = TransformButtonPosition;
+                rect.localScale = Vector3.one * TransformButtonScale;
 
-                var ultimateRect = (RectTransform)ultimate.transform;
-                ultimateRect.anchoredPosition = ((RectTransform)skill2.transform).anchoredPosition + UltimateButtonOffset;
+                ImportAsSprite(FormTimerSpritePath);
+                Image ring = GetOrAddChild<Image>(rect, "FormTimer");
+                ring.rectTransform.sizeDelta = Vector2.one * 176f;
+                ring.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(FormTimerSpritePath);
+                ring.color = TransformAccent;
+                ring.type = Image.Type.Filled;
+                ring.fillMethod = Image.FillMethod.Radial360;
+                ring.fillOrigin = (int)Image.Origin360.Top;
+                ring.raycastTarget = false;
+                ring.transform.SetAsFirstSibling();
 
-                var serializedButton = new SerializedObject(ultimate);
-                serializedButton.FindProperty("skillIndex").intValue = UltimateSlotIndex;
-                serializedButton.ApplyModifiedPropertiesWithoutUndo();
+                TextMeshProUGUI cooldown = button.GetComponentInChildren<TextMeshProUGUI>(true);
+                TextMeshProUGUI label = GetOrAddChild<TextMeshProUGUI>(rect, "Label");
+                label.font = cooldown.font;
+                label.fontSharedMaterial = cooldown.fontSharedMaterial;
+                label.text = "Biến hình";
+                label.fontSize = 28f;
+                label.color = TransformAccent;
+                label.alignment = TextAlignmentOptions.Center;
+                label.textWrappingMode = TextWrappingModes.NoWrap;
+                label.raycastTarget = false;
+                label.rectTransform.sizeDelta = new Vector2(180f, 36f);
+                label.rectTransform.anchoredPosition = new Vector2(0f, -98f);
 
-                skillButtons.arraySize = UltimateSlotIndex + 1;
-                skillButtons.GetArrayElementAtIndex(UltimateSlotIndex).objectReferenceValue = ultimate;
-                hud.ApplyModifiedPropertiesWithoutUndo();
+                if (!button.TryGetComponent(out TransformButtonState state)) state = button.gameObject.AddComponent<TransformButtonState>();
+                var serializedState = new SerializedObject(state);
+                serializedState.FindProperty("timerRing").objectReferenceValue = ring;
+                serializedState.ApplyModifiedPropertiesWithoutUndo();
             }
+        }
+
+        private static void ImportAsSprite(string path)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            if (importer.textureType == TextureImporterType.Sprite) return;
+
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.mipmapEnabled = true;
+            importer.SaveAndReimport();
+        }
+
+        private static T GetOrAddChild<T>(Transform parent, string childName) where T : Component
+        {
+            Transform existing = parent.Find(childName);
+            if (existing != null) return existing.GetComponent<T>();
+
+            var child = new GameObject(childName, typeof(RectTransform), typeof(CanvasRenderer), typeof(T)) { layer = parent.gameObject.layer };
+            child.transform.SetParent(parent, false);
+            return child.GetComponent<T>();
         }
 
         /// <summary>Dựng prefab thanh máu từ shader WorldProgressBar rồi gắn vào DummyBot nếu chưa có.</summary>

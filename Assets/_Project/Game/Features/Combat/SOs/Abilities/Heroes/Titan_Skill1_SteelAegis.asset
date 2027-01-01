@@ -27,10 +27,17 @@ MonoBehaviour:
   TotalCastDuration: 0.55
   AnimationSpeed: 1
   LocksMovement: 1
+  RecoveryDuration: 0
   Range: 8
   IndicatorRadius: 2
   IndicatorType: 0
   RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
   CastVfxPrefab: {fileID: 162722, guid: 1fc71432c1bd537489e1be6246b56973, type: 3}
   CastVfxAttachPoint: 
   CastVfxScale: 0.7
@@ -38,34 +45,76 @@ MonoBehaviour:
   CastSoundKey: 
   ExecuteSoundKey: 
   CastAfterimage: 0
+  CastEffects: []
   Effects:
-  - rid: 7666493374614995055
-  - rid: 7666493374614995056
   - rid: 7666493374614995057
   - rid: 7666493374614995058
+  - rid: 6763859109979095891
+  - rid: 6763859109979095892
+  - rid: 6763859109979095893
+  - rid: 6763859109979095894
   references:
     version: 2
     RefIds:
-    - rid: 7666493374614995055
+    - rid: 6763859109979095891
       type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Prefab: {fileID: 115286, guid: ec1c5863f61e8ff4a84dbdb8a282a7ac, type: 3}
         Origin: 0
-        Offset: {x: 0, y: 0.05, z: 0}
+        Offset: {x: 0, y: 0.06, z: 0}
         Scale: 0.8
         Lifetime: 2
+        FadeOut: 0
         FollowCaster: 0
         SnapToGround: 1
-    - rid: 7666493374614995056
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095892
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 134696, guid: b7e5be8cde65c7c42915ee6e2273d19b, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 0.7
+        Lifetime: 1.5
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095893
       type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Prefab: {fileID: 4106976724461375026, guid: 06abd9172e6f68442a224aa828d1d5c8, type: 3}
         Origin: 0
-        Offset: {x: 0, y: 1.2, z: 0}
+        Offset: {x: 0, y: 0, z: 0}
         Scale: 1
         Lifetime: 2
+        FadeOut: 0
         FollowCaster: 0
         SnapToGround: 0
+        LocalOffset: {x: 0, y: 1.2, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859109979095894
+      type: {class: CameraShakeEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Strength: 0.15
+        Radius: 14
     - rid: 7666493374614995057
       type: {class: ApplyStatusEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -80,3 +129,5 @@ MonoBehaviour:
         Duration: 6
         ShieldVFXPrefab: {fileID: 0}
         ShieldSelf: 1
+        BodyVfxPrefab: {fileID: 0}
+        BodyVfxOffset: {x: 0, y: 1, z: 0}

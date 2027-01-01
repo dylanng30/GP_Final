@@ -80,7 +80,7 @@ namespace Game.Audio
                 bool isSameAbility = ability == _trackedAbilities[slot];
                 if (isSameAbility && isReady && !_wasReady[slot] && !_hero.IsDead)
                 {
-                    GameSound.Play2D(slot == AbilitySlot.Ultimate ? SoundKeys.UltimateReady : SoundKeys.SkillReady);
+                    GameSound.Play2D(slot == AbilitySlot.Transform ? SoundKeys.UltimateReady : SoundKeys.SkillReady);
                 }
 
                 _trackedAbilities[slot] = ability;

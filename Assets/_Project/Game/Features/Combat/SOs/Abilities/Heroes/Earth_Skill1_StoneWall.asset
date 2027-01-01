@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityID: Earth_Skill1_StoneWall
   AbilityName: "T\u01B0\u1EDDng \u0110\xE1"
-  Description: "D\u1EF1ng t\u01B0\u1EDDng ch\u1EB7n \u0111\u01B0\u1EDDng v\xE0 ch\u1EB7n \u0111\u1EA1n."
+  Description: "\u0110\u1EADp tay xu\u1ED1ng \u0111\u1EA5t, d\u1EF1ng b\u1EE9c t\u01B0\u1EDDng \u0111\xE1 ph\xEDa tr\u01B0\u1EDBc ch\u1EB7n m\u1ECDi \u0111\xF2n \u0111\xE1nh v\xE0 \u0111\u1EA1n c\u1EE7a k\u1EBB \u0111\u1ECBch. H\u1EBFt th\u1EDDi gian t\u01B0\u1EDDng n\u1EE9t r\u1ED3i v\u1EE1 th\xE0nh nhi\u1EC1u m\u1EA3nh."
   Icon: {fileID: 21300000, guid: 943b624dec9fb6c46b9fc8ba84820be0, type: 3}
   Type: 1
   Element: 5
@@ -47,13 +47,38 @@ MonoBehaviour:
   CastAfterimage: 0
   CastEffects: []
   Effects:
-  - rid: 4882419973506465813
+  - rid: 6763859109979095897
+  - rid: 6763859109979095898
+  - rid: 6763859109979095899
   references:
     version: 2
     RefIds:
-    - rid: 4882419973506465813
+    - rid: 6763859109979095897
       type: {class: SpawnStructureEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
         Prefab: {fileID: 1778527038189596753, guid: aedbfd2da9be2de4cb763df048f162de, type: 3}
         ForwardDistance: 3
-        Lifetime: 5
+        Lifetime: 6
+    - rid: 6763859109979095898
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 2837609728858217907, guid: 30538aa757d5768459b127b9b70d4362, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 1.1
+        Lifetime: 2
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859109979095899
+      type: {class: CameraShakeEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Strength: 0.25
+        Radius: 14

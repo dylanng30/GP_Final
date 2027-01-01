@@ -208,6 +208,9 @@ namespace Game.UIs.Screens.Hero
         private void RefreshSkills()
         {
             IReadOnlyList<AbilitySO> abilities = ServiceLocator.Get<HeroDataManager>().GetHeroModel(_heroId).BaseAbilities;
+            // Kim có thêm dòng biến hình, hero khác chỉ có hai: đổi hero thì dòng đang chọn có thể không còn.
+            if (_skill >= abilities.Count || abilities[_skill] == null) _skill = 0;
+
             for (int i = 0; i < skillRows.Length; i++)
             {
                 AbilitySO ability = i < abilities.Count ? abilities[i] : null;
@@ -217,7 +220,7 @@ namespace Game.UIs.Screens.Hero
                 skillRows[i].Button.image.sprite = i == _skill ? skillSelected : skillNormal;
                 skillRows[i].Icon.sprite = ability.Icon != null ? ability.Icon : _hero.Element.Emblem;
                 skillRows[i].Name.text = ability.AbilityName;
-                skillRows[i].Info.text = i == AbilitySlot.Ultimate ? "Tuyệt kỹ" : $"Kỹ năng {i + 1}";
+                skillRows[i].Info.text = i == AbilitySlot.Transform ? "Biến hình" : $"Kỹ năng {i + 1}";
             }
 
             AbilitySO selected = abilities[_skill];
