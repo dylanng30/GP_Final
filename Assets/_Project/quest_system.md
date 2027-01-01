@@ -15,9 +15,27 @@ Nguồn: tài liệu "Đặc tả NPC và Nhiệm vụ" v1.0. Đã làm Q001–Q
 
 Trên `---QUESTS---/QuestManager`: tắt **Gates Enabled** để đi khắp map, tắt **Use Save** để lần Play nào cũng bắt đầu lại.
 
-## Thay capsule bằng model
+## Model NPC
 
-Mở `02_Prefabs/NPC/NPC_Capsule.prefab` hoặc NPC trong scene, thay object con `Content/Model`. Giữ `IconAnchor` và `NameLabel`.
+Mỗi NPC trong scene giữ khung `NPC_Capsule` (tên, biểu tượng), object con `Content/Model` là prefab trong `03_Prefabs/NPC`.
+
+| NPC | Prefab | Idle |
+|---|---|---|
+| Bramwell | `NPC_Bramwell` | `NPC_Idle_Staff` |
+| Mirel | `NPC_Mirel` | `NPC_Idle` |
+| Rowan | `NPC_Rowan` | `NPC_Idle_Bow` (cung ở tay trái) |
+| Pell, Bolt | `NPC_Pell`, `NPC_Bolt` | `NPC_Idle_Tool` |
+| Lính canh cầm giáo / tay không | `NPC_Guard_Spear`, `NPC_Guard` | `NPC_Idle_Staff`, `NPC_Idle` |
+| Elderthorn, Kael | Dùng lại model hero Mộc, Hỏa | Idle của hero |
+
+- File nguồn Blender: `NPC.blend`, cạnh `VFX_SKILL.blend`. Rig để làm animation là Auto-Rig Pro (object `rig`), action đặt tên `NPC_ARP_*`. Sửa xong chạy text `EXPORT_UNITY.py` trong Blender: nó bake sang bộ xương game `NPC_Rig` và xuất lại các file `NPC_VN_*.fbx`. Không dùng nút Export của Auto-Rig Pro 3.72, vì bản này chưa chạy được trên Blender 5.1.
+- FBX ở `02_Art/3D/NPC`. Rig Humanoid, Avatar lấy từ `NPC_VN_Guard.fbx`, nên dùng được clip Humanoid như Mixamo.
+- `_Old_ChauAu` là bản model cũ, không còn dùng, xóa được.
+- Thêm động tác: thêm state vào `Animation/NPC_Animator.controller`. Ba Override Controller `_Staff`, `_Tool`, `_Bow` chỉ đổi clip Idle.
+- Mỗi NPC tối đa khoảng 10.000 tam giác, tính cả đồ cầm tay. Đầu dùng lưới của `CHR_BaseModel` (D:\Game_Dev\_Calamari), đã chỉnh tỉ lệ cho vừa rig.
+- Mắt, mày, miệng là mesh riêng `*_Face`, ép LOD 0. Đừng bật LOD cho mesh này vì con ngươi sẽ vỡ.
+- Đồ cầm tay là mesh rời trong prefab (ví dụ `NPC_Guard_Spear`), tắt object là bỏ đồ.
+- Xóa NPC rồi chạy Setup Scene thì NPC mới là capsule, phải đặt lại prefab vào `Content/Model`.
 
 ## Tự chạy
 
