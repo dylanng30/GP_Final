@@ -108,6 +108,6 @@ MonoBehaviour:
   trailLength: 2.6
   heightOffset: 0.15
   fadeDuration: 0.25
-  edgeColor: {r: 1, g: 0.90099996, b: 0.7075, a: 1}
-  bodyColor: {r: 1, g: 0.78, b: 0.35, a: 0.6}
-  tailColor: {r: 1, g: 0.78, b: 0.35, a: 0}
+  edgeColor: {r: 1, g: 0.81, b: 0.56, a: 1}
+  bodyColor: {r: 1, g: 0.62, b: 0.12, a: 0.5}
+  tailColor: {r: 1, g: 0.62, b: 0.12, a: 0}

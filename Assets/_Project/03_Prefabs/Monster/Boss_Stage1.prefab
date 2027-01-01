@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 5669941552618742617}
   - component: {fileID: 6786510202881625380}
   - component: {fileID: 9252693756297200}
+  - component: {fileID: 3052332931209366444}
   m_Layer: 6
   m_Name: Boss_Stage1
   m_TagString: Untagged
@@ -215,6 +216,152 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f652e825273979440ba440a58d2c9802, type: 2}
   - {fileID: 11400000, guid: 2bb63c0973e6030479932f2ac5dcc6d6, type: 2}
   phase2HealthThreshold: 0.5
+--- !u!114 &3052332931209366444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5580421007468536783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a0bca1276313f74bb0ec4616e063965, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Monster.BossRage
+  overlayMaterial: {fileID: 2100000, guid: edfddd5be46cb5144ac937b95283f138, type: 2}
+  angryIntensity: 0.5
+  enragedIntensity: 0.85
+  moodBlendSpeed: 1.6
+  attachments:
+  - Prefab: {fileID: 1800317132350821958, guid: 41a76cf358f5b7b48a8425f2d25e8005, type: 3}
+    Bone: head.x
+    Offset: {x: 0.155, y: 0.43, z: 0.62}
+    Scale: 1
+    From: 1
+    To: 1
+    Upright: 1
+  - Prefab: {fileID: 1800317132350821958, guid: 41a76cf358f5b7b48a8425f2d25e8005, type: 3}
+    Bone: head.x
+    Offset: {x: -0.155, y: 0.43, z: 0.62}
+    Scale: 1
+    From: 1
+    To: 1
+    Upright: 1
+  - Prefab: {fileID: 3692690627875792463, guid: ff8dd76c531412449ad056798b7b2adc, type: 3}
+    Bone: head.x
+    Offset: {x: 0.155, y: 0.43, z: 0.62}
+    Scale: 1
+    From: 2
+    To: 2
+    Upright: 1
+  - Prefab: {fileID: 3692690627875792463, guid: ff8dd76c531412449ad056798b7b2adc, type: 3}
+    Bone: head.x
+    Offset: {x: -0.155, y: 0.43, z: 0.62}
+    Scale: 1
+    From: 2
+    To: 2
+    Upright: 1
+  - Prefab: {fileID: 589937816728060077, guid: b513dae404bd9304094798248c697f8b, type: 3}
+    Bone: head.x
+    Offset: {x: 0, y: 0.05, z: 0.62}
+    Scale: 0.8
+    From: 1
+    To: 2
+    Upright: 1
+  - Prefab: {fileID: 8808249352077272429, guid: 05e49bd98c6415f449a236d17cd2ee6e, type: 3}
+    Bone: 
+    Offset: {x: 0, y: 0.2, z: 0}
+    Scale: 0.8
+    From: 1
+    To: 1
+    Upright: 1
+  - Prefab: {fileID: 145048, guid: 4e84120dab5fa4342b13417a3ff8964c, type: 3}
+    Bone: cc_sword.l
+    Offset: {x: 0, y: 0.7, z: 0}
+    Scale: 0.3
+    From: 1
+    To: 1
+    Upright: 1
+  - Prefab: {fileID: 145048, guid: 4e84120dab5fa4342b13417a3ff8964c, type: 3}
+    Bone: cc_sword.r
+    Offset: {x: 0, y: 0.7, z: 0}
+    Scale: 0.3
+    From: 1
+    To: 1
+    Upright: 1
+  - Prefab: {fileID: 145048, guid: 4e84120dab5fa4342b13417a3ff8964c, type: 3}
+    Bone: spine_02.x
+    Offset: {x: 0, y: 0.05, z: 0.05}
+    Scale: 1
+    From: 2
+    To: 2
+    Upright: 1
+  - Prefab: {fileID: 16450483669016308, guid: 7d186d3c1f617234ab74d10bd23cfc75, type: 3}
+    Bone: cc_sword.l
+    Offset: {x: 0, y: 0.9, z: 0}
+    Scale: 1
+    From: 2
+    To: 2
+    Upright: 0
+  - Prefab: {fileID: 16450483669016308, guid: 7d186d3c1f617234ab74d10bd23cfc75, type: 3}
+    Bone: cc_sword.r
+    Offset: {x: 0, y: 0.9, z: 0}
+    Scale: 1
+    From: 2
+    To: 2
+    Upright: 0
+  - Prefab: {fileID: 145048, guid: 4e84120dab5fa4342b13417a3ff8964c, type: 3}
+    Bone: cc_sword.l
+    Offset: {x: 0, y: 0.7, z: 0}
+    Scale: 0.6
+    From: 2
+    To: 2
+    Upright: 1
+  - Prefab: {fileID: 145048, guid: 4e84120dab5fa4342b13417a3ff8964c, type: 3}
+    Bone: cc_sword.r
+    Offset: {x: 0, y: 0.7, z: 0}
+    Scale: 0.6
+    From: 2
+    To: 2
+    Upright: 1
+  - Prefab: {fileID: 3622799727744237467, guid: f7e19338e1a878645bef0c1e966777ff, type: 3}
+    Bone: 
+    Offset: {x: 0, y: 1.5, z: 0}
+    Scale: 1
+    From: 2
+    To: 2
+    Upright: 1
+  - Prefab: {fileID: 8808249352077272429, guid: 05e49bd98c6415f449a236d17cd2ee6e, type: 3}
+    Bone: 
+    Offset: {x: 0, y: 0.2, z: 0}
+    Scale: 1
+    From: 2
+    To: 2
+    Upright: 1
+  - Prefab: {fileID: 4966166074030156480, guid: 2f2627eb9015dbd40b4bab1de266eba9, type: 3}
+    Bone: 
+    Offset: {x: 0, y: 0.07, z: 0}
+    Scale: 1
+    From: 2
+    To: 2
+    Upright: 1
+  fadeDuration: 0.8
+  headBone: head.x
+  spineBone: spine_02.x
+  leftArmBone: arm_stretch.l
+  rightArmBone: arm_stretch.r
+  hunch: {x: 6, y: 11}
+  breathing: {x: 2, y: 4.5}
+  breathsPerSecond: {x: 0.7, y: 1.5}
+  alertRoarDuration: 1
+  alertRoarCooldown: 15
+  enrageRoarDuration: 1.9
+  roarSoundKey: boss_roar
+  roarStatus: {fileID: 11400000, guid: cdcb9bb863ff01740ab8bb6e5d72be10, type: 2}
+  enrageRoar: {fileID: 11400000, guid: 54d49654ddb8ba04a8fe16dca163b0ce, type: 2}
+  rageStatus: {fileID: 11400000, guid: 0be9df42ae8dbbb4e80ccadd68058557, type: 2}
+  rageAbilities:
+  - {fileID: 11400000, guid: 3209a69974074ee49be6f9c85b7f0e52, type: 2}
 --- !u!1 &7813074989277518172
 GameObject:
   m_ObjectHideFlags: 0

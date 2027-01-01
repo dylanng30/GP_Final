@@ -71,9 +71,14 @@ namespace Game.Gameplay.AI.Controllers
             _statController = GetComponent<StatController>() ?? GetComponentInChildren<StatController>();
         }
 
-        protected virtual void OnEnable()
+        protected virtual void OnEnable() => InitializeDefaultBrain();
+
+        /// <summary>Nạp bộ luật và hành động gốc của con quái.</summary>
+        protected void InitializeDefaultBrain() => InitializeBrain(gambitRules, goapGoals, availableActions);
+
+        protected void InitializeBrain(List<GambitRuleSO> rules, List<GOAPGoalSO> goals, List<GOAPActionBase> actions)
         {
-            _aiBrain.Initialize(this, gambitRules, goapGoals, availableActions);
+            _aiBrain.Initialize(this, rules, goals, actions);
         }
 
         protected virtual void OnDisable()

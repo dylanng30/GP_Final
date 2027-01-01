@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aae3868b9d7c63f4b880c7250a4d2574, type: 3}
+  m_Name: Boss_Roar_SkeletonKing
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Combat.Abilities.AbilitySO
+  AbilityID: Boss_Roar_SkeletonKing
+  AbilityName: "Ti\u1EBFng G\u1EA7m Cu\u1ED3ng N\u1ED9"
+  Description: "Boss xu\u1ED1ng d\u01B0\u1EDBi n\u1EEDa m\xE1u th\xEC g\u1EA7m l\xEAn, \u0111\u1EA9y l\xF9i m\u1ECDi k\u1EBB \u0111\u1ECBch \u1EDF g\u1EA7n v\xE0 chuy\u1EC3n sang tr\u1EA1ng th\xE1i cu\u1ED3ng n\u1ED9."
+  Icon: {fileID: 0}
+  Type: 1
+  Element: 0
+  Cooldown: 0
+  EnergyCost: 0
+  StaminaCost: 0
+  UnlockLevel: 1
+  AnimationTriggerName: 
+  AnimationTriggerHash: 0
+  TotalCastDuration: 0.6
+  AnimationSpeed: 1
+  LocksMovement: 1
+  RecoveryDuration: 0
+  Range: 7
+  IndicatorRadius: 7
+  IndicatorType: 0
+  RequiresTarget: 0
+  Telegraph:
+    Shape: 0
+    Length: 0
+    Width: 0
+    Angle: 0
+    ImpactDelay: 0
+  CastVfxPrefab: {fileID: 0}
+  CastVfxAttachPoint: 
+  CastVfxScale: 1
+  CastVfxLifetime: 0
+  CastSoundKey: 
+  ExecuteSoundKey: 
+  CastAfterimage: 0
+  CastEffects:
+  - rid: 6763859112132346133
+  - rid: 6763859112132346134
+  Effects:
+  - rid: 6763859112132346135
+  - rid: 6763859112132346136
+  - rid: 6763859112132346137
+  - rid: 6763859112132346138
+  - rid: 6763859112132346139
+  - rid: 6763859112132346140
+  references:
+    version: 2
+    RefIds:
+    - rid: 6763859112132346133
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 162722, guid: 1fc71432c1bd537489e1be6246b56973, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0, z: 0}
+        Scale: 2
+        Lifetime: 0.7
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 0
+        LocalOffset: {x: 0, y: 2, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859112132346134
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 187952, guid: c05e92eaee7a00844867e5edc8e0dde1, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 2.4
+        Lifetime: 1.5
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859112132346135
+      type: {class: GroundEruptionEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Origin: 0
+        Variants:
+        - {fileID: 3161935787186021747, guid: 220fd54ad5bbec74c960af066178598a, type: 3}
+        - {fileID: 2872625439401334872, guid: c4e96c030876f1245906fbf791d00c60, type: 3}
+        RingCount: 2
+        FirstRingRadius: 2.4
+        RingSpacing: 1.5
+        DensityPerMeter: 0.6
+        SpreadSpeed: 14
+        ScaleRange: {x: 0.7, y: 1.1}
+        OuterScale: 1
+        OutwardLean: 16
+        TargetRadius: 0
+        TargetScale: 1.4
+        CenterWhenEmpty: 1
+    - rid: 6763859112132346136
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 8618248334685836528, guid: 15cc9c523b738fc40a8c0743785b9646, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 1.6
+        Lifetime: 2.5
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859112132346137
+      type: {class: ShockwaveVisualEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        VisualPrefab: {fileID: 4782446643536433930, guid: 2498619919e8b1840a06893da842ab89, type: 3}
+        Origin: 0
+        Range: 8
+        ArcAngle: 360
+        Speed: 15
+    - rid: 6763859112132346138
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 2837609728858217907, guid: 30538aa757d5768459b127b9b70d4362, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 3.2
+        Lifetime: 2
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859112132346139
+      type: {class: CameraShakeEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Strength: 0.6
+        Radius: 30
+    - rid: 6763859112132346140
+      type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Origin: 0
+        Team: 0
+        Radius: 7
+        ArcAngle: 360
+        IncludeCaster: 1
+        HitEffects:
+        - rid: 6763859112132346141
+    - rid: 6763859112132346141
+      type: {class: DisplacementEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Type: 0
+        Distance: 3.5
+        Duration: 0.3
+        Curve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        Chance: 1

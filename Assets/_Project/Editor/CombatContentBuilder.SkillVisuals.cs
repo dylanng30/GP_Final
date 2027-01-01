@@ -74,21 +74,37 @@ namespace Game.Editor.Combat
 
             for (int i = 0; i < 2; i++)
             {
-                pillars.Add(BuildSpikePrefab(isSmall ? $"RockShard_{i}" : $"RockPillar_{i}", isSmall ? 0.95f : 2.4f, spike =>
+                if (isSmall)
                 {
-                    spike.FindProperty("ending").enumValueIndex = isSmall ? 0 : 1;
-                    spike.FindProperty("riseDuration").floatValue = isSmall ? 0.14f : 0.17f;
+                    pillars.Add(BuildSpikePrefab($"RockShard_{i}", 0.95f, ConfigureRockShard));
+                    continue;
+                }
+
+                pillars.Add(BuildSpikePrefab($"RockPillar_{i}", 2.4f, spike =>
+                {
+                    spike.FindProperty("ending").enumValueIndex = 1;
+                    spike.FindProperty("riseDuration").floatValue = 0.17f;
                     spike.FindProperty("overshoot").floatValue = 1.5f;
-                    spike.FindProperty("holdDuration").floatValue = isSmall ? 0.85f : 0.75f;
+                    spike.FindProperty("holdDuration").floatValue = 0.75f;
                     spike.FindProperty("endDuration").floatValue = 0.45f;
                     spike.FindProperty("crackShake").floatValue = 0.05f;
-                    spike.FindProperty("eruptVfx").objectReferenceValue = isSmall ? null : LoadVfx("GibletExplodeDirt");
+                    spike.FindProperty("eruptVfx").objectReferenceValue = LoadVfx("GibletExplodeDirt");
                     spike.FindProperty("eruptVfxScale").floatValue = 0.9f;
-                    spike.FindProperty("shatterVfx").objectReferenceValue = isSmall ? null : debris;
+                    spike.FindProperty("shatterVfx").objectReferenceValue = debris;
                     spike.FindProperty("shatterVfxScale").floatValue = 1f;
                 }));
             }
             return pillars;
+        }
+
+        /// <summary>Mảnh đá nhỏ trồi lên rồi rút xuống, dùng chung cho Thổ, cú dập của Kim và đá núi lửa của boss.</summary>
+        private static void ConfigureRockShard(SerializedObject spike)
+        {
+            spike.FindProperty("ending").enumValueIndex = 0;
+            spike.FindProperty("riseDuration").floatValue = 0.14f;
+            spike.FindProperty("overshoot").floatValue = 1.5f;
+            spike.FindProperty("holdDuration").floatValue = 0.85f;
+            spike.FindProperty("endDuration").floatValue = 0.45f;
         }
 
         /// <summary>Mảnh đá thật (mesh) văng ra rồi nảy trên mặt đất, kèm bụi.</summary>

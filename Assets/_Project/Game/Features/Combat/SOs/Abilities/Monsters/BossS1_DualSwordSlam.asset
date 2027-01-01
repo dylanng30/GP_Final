@@ -51,6 +51,173 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 6763859112132346079
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 2837609728858217907, guid: 30538aa757d5768459b127b9b70d4362, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 1.8
+        Lifetime: 2
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859112132346080
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 1477782971762948, guid: 8e2edb2a8a19e674f80d0fb19fe5c051, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 1.4
+        Lifetime: 2
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859112132346081
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 7582479933830330393, guid: 382288bc3a115e94fa22bcd623fbe85b, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0, z: 0}
+        Scale: 1
+        Lifetime: 0.98333335
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 0
+        LocalOffset: {x: 0, y: 0.55, z: 0}
+        AttachPoint: cc_sword.l
+        FollowAttachPoint: 1
+        KeepPrefabRotation: 0
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859112132346082
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 7582479933830330393, guid: 382288bc3a115e94fa22bcd623fbe85b, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0, z: 0}
+        Scale: 1
+        Lifetime: 0.98333335
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 0
+        LocalOffset: {x: 0, y: 0.55, z: 0}
+        AttachPoint: cc_sword.r
+        FollowAttachPoint: 1
+        KeepPrefabRotation: 0
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859112132346083
+      type: {class: GroundEruptionEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Origin: 1
+        Variants:
+        - {fileID: 3161935787186021747, guid: 220fd54ad5bbec74c960af066178598a, type: 3}
+        - {fileID: 2872625439401334872, guid: c4e96c030876f1245906fbf791d00c60, type: 3}
+        RingCount: 2
+        FirstRingRadius: 2.1
+        RingSpacing: 1.3
+        DensityPerMeter: 0.62
+        SpreadSpeed: 15
+        ScaleRange: {x: 0.6, y: 1}
+        OuterScale: 0.75
+        OutwardLean: 20
+        TargetRadius: 0
+        TargetScale: 1.4
+        CenterWhenEmpty: 1
+    - rid: 6763859112132346084
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 152628, guid: 4e42a2081531c814fa4774bd0d6b45df, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.3, z: 0}
+        Scale: 2.4
+        Lifetime: 1.5
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0.8, y: 0, z: 0.6}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859112132346085
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 152628, guid: 4e42a2081531c814fa4774bd0d6b45df, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.3, z: 0}
+        Scale: 2.4
+        Lifetime: 1.5
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: -0.8, y: 0, z: 0.6}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859112132346086
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 2837609728858217907, guid: 30538aa757d5768459b127b9b70d4362, type: 3}
+        Origin: 0
+        Offset: {x: 0, y: 0.05, z: 0}
+        Scale: 2.6
+        Lifetime: 2
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0.6}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 0
+    - rid: 6763859112132346087
+      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Prefab: {fileID: 8618248334685836528, guid: 15cc9c523b738fc40a8c0743785b9646, type: 3}
+        Origin: 1
+        Offset: {x: 0, y: 0.06, z: 0}
+        Scale: 1.2
+        Lifetime: 2.5
+        FadeOut: 0
+        FollowCaster: 0
+        SnapToGround: 1
+        LocalOffset: {x: 0, y: 0, z: 0}
+        AttachPoint: 
+        FollowAttachPoint: 0
+        KeepPrefabRotation: 1
+        RotationOffset: {x: 0, y: 0, z: 0}
+        StopWhenInterrupted: 0
+        MuteBuiltInAudio: 1
+    - rid: 6763859112132346088
+      type: {class: CameraShakeEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
+      data:
+        Strength: 0.35
+        Radius: 16
     - rid: 7666493816341528723
       type: {class: LeapSlamEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -87,62 +254,19 @@ MonoBehaviour:
         LandingShake: 0
         LandingSoundKey: land
         TakeoffEffects:
-        - rid: 7666493816341528724
-        - rid: 7666493816341528725
-        - rid: 7666493816341528726
+        - rid: 6763859112132346079
+        - rid: 6763859112132346080
+        - rid: 6763859112132346081
+        - rid: 6763859112132346082
         LandingEffects:
         - rid: 7666493816341528727
         - rid: 7666493816341528728
-        - rid: 7666493816341528729
-        - rid: 7666493816341528730
-        - rid: 7666493816341528731
-        - rid: 7666493816341528732
-        - rid: 7666493816341528733
-    - rid: 7666493816341528724
-      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Prefab: {fileID: 2837609728858217907, guid: 30538aa757d5768459b127b9b70d4362, type: 3}
-        Origin: 0
-        Offset: {x: 0, y: 0.05, z: 0}
-        Scale: 1.5
-        Lifetime: 2
-        FollowCaster: 0
-        SnapToGround: 1
-        LocalOffset: {x: 0, y: 0, z: 0}
-        AttachPoint: 
-        FollowAttachPoint: 0
-        KeepPrefabRotation: 1
-        StopWhenInterrupted: 0
-    - rid: 7666493816341528725
-      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Prefab: {fileID: 7582479933830330393, guid: 382288bc3a115e94fa22bcd623fbe85b, type: 3}
-        Origin: 1
-        Offset: {x: 0, y: 0, z: 0}
-        Scale: 1
-        Lifetime: 0.98333335
-        FollowCaster: 0
-        SnapToGround: 0
-        LocalOffset: {x: 0, y: 0.55, z: 0}
-        AttachPoint: cc_sword.l
-        FollowAttachPoint: 1
-        KeepPrefabRotation: 0
-        StopWhenInterrupted: 0
-    - rid: 7666493816341528726
-      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Prefab: {fileID: 7582479933830330393, guid: 382288bc3a115e94fa22bcd623fbe85b, type: 3}
-        Origin: 1
-        Offset: {x: 0, y: 0, z: 0}
-        Scale: 1
-        Lifetime: 0.98333335
-        FollowCaster: 0
-        SnapToGround: 0
-        LocalOffset: {x: 0, y: 0.55, z: 0}
-        AttachPoint: cc_sword.r
-        FollowAttachPoint: 1
-        KeepPrefabRotation: 0
-        StopWhenInterrupted: 0
+        - rid: 6763859112132346083
+        - rid: 6763859112132346084
+        - rid: 6763859112132346085
+        - rid: 6763859112132346086
+        - rid: 6763859112132346087
+        - rid: 6763859112132346088
     - rid: 7666493816341528727
       type: {class: AreaEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:
@@ -161,71 +285,6 @@ MonoBehaviour:
         Range: 4.2
         ArcAngle: 360
         Speed: 16
-    - rid: 7666493816341528729
-      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Prefab: {fileID: 1471140406605954, guid: 65764dc3d99d1d4439ff6535f1533f92, type: 3}
-        Origin: 0
-        Offset: {x: 0, y: 0.2, z: 0}
-        Scale: 1.8
-        Lifetime: 2.5
-        FollowCaster: 0
-        SnapToGround: 1
-        LocalOffset: {x: 0, y: 0, z: 1}
-        AttachPoint: 
-        FollowAttachPoint: 0
-        KeepPrefabRotation: 1
-        StopWhenInterrupted: 0
-    - rid: 7666493816341528730
-      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Prefab: {fileID: 152628, guid: 4e42a2081531c814fa4774bd0d6b45df, type: 3}
-        Origin: 0
-        Offset: {x: 0, y: 0.3, z: 0}
-        Scale: 2.2
-        Lifetime: 1.5
-        FollowCaster: 0
-        SnapToGround: 1
-        LocalOffset: {x: 0.8, y: 0, z: 0.6}
-        AttachPoint: 
-        FollowAttachPoint: 0
-        KeepPrefabRotation: 1
-        StopWhenInterrupted: 0
-    - rid: 7666493816341528731
-      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Prefab: {fileID: 152628, guid: 4e42a2081531c814fa4774bd0d6b45df, type: 3}
-        Origin: 0
-        Offset: {x: 0, y: 0.3, z: 0}
-        Scale: 2.2
-        Lifetime: 1.5
-        FollowCaster: 0
-        SnapToGround: 1
-        LocalOffset: {x: -0.8, y: 0, z: 0.6}
-        AttachPoint: 
-        FollowAttachPoint: 0
-        KeepPrefabRotation: 1
-        StopWhenInterrupted: 0
-    - rid: 7666493816341528732
-      type: {class: VfxCueEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Prefab: {fileID: 2837609728858217907, guid: 30538aa757d5768459b127b9b70d4362, type: 3}
-        Origin: 0
-        Offset: {x: 0, y: 0.05, z: 0}
-        Scale: 2.4
-        Lifetime: 2
-        FollowCaster: 0
-        SnapToGround: 1
-        LocalOffset: {x: 0, y: 0, z: 0.6}
-        AttachPoint: 
-        FollowAttachPoint: 0
-        KeepPrefabRotation: 1
-        StopWhenInterrupted: 0
-    - rid: 7666493816341528733
-      type: {class: CameraShakeEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
-      data:
-        Strength: 0.35
-        Radius: 16
     - rid: 7666493816341528734
       type: {class: DamageEffect, ns: Game.Combat.Abilities.Effects, asm: Assembly-CSharp}
       data:

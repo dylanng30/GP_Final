@@ -26,7 +26,7 @@ namespace Game.Editor.Combat
     public static partial class CombatContentBuilder
     {
         private const string MonsterKitFolder = AbilityFolder + "/Monsters";
-        private const string MonsterPrefabFolder = "Assets/_Project/02_Prefabs/Monster";
+        private const string MonsterPrefabFolder = "Assets/_Project/03_Prefabs/Monster";
         private const string MonsterVfxFolder = CombatPrefabFolder + "/Monsters";
         private const string MonsterAnimationFolder = "Assets/_Project/Game/Features/Monster/Animation";
         private const string AiActionFolder = "Assets/_Project/Game/Features/AI/_Actions";

@@ -143,6 +143,8 @@ namespace Game.Gameplay.Entities
             base.Start();
 
             if (Stats != null && Stats.MaxHP <= 0f) InitializeFallbackStats();
+            // Quái chỉ khai báo _moveSpeed: không có chỉ số Speed thì làm chậm và tăng tốc đều không có tác dụng.
+            if (Stats != null && Stats.Speed <= 0f) Stats.InitializeStat(StatType.Speed, _moveSpeed / SpeedStatToMoveSpeed);
             if (Health.Max <= 0f) Health.Restore(Stats != null ? Stats.MaxHP : 0f);
 
             _basicAttack.PrewarmPool();

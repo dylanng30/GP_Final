@@ -109,8 +109,8 @@ MonoBehaviour:
   overshoot: 1.5
   holdDuration: 0.85
   endDuration: 0.45
-  crackShake: 0.05
+  crackShake: 0.04
   eruptVfx: {fileID: 0}
-  eruptVfxScale: 0.9
+  eruptVfxScale: 0.6
   shatterVfx: {fileID: 0}
   shatterVfxScale: 1
