@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Game.Data.Hero;
 using Game.Gacha;
 using Game.Gacha.UI;
 using Game.Managers.Item;
@@ -30,12 +31,14 @@ namespace Game.Editor.Menus
         /// <summary>Theo thứ tự GachaTier.</summary>
         private static readonly string[] CardBacks = { "Card_Back_Silver", "Card_Back_Blue", "Card_Back_Gold" };
 
-        private static readonly Color Gold = new Color(0.79f, 0.6f, 0.2f);
-        private static readonly Vector2 CardSize = new Vector2(190f, 315f);
+        private static readonly Color NavyInk = new Color(0.1f, 0.2f, 0.45f);
+        private const float CardSize = 160f;
+
+        // Bản thiết kế cao 886, canvas cao 1080.
+        private const float ResultScale = 1080f / 886f;
 
         private static Material _additive;
         private static Material _bright;
-        private static Sprite _frame;
         private static Sprite _pill;
 
         [MenuItem("Tools/Elementia/Summon/Build UI")]
@@ -45,7 +48,6 @@ namespace Game.Editor.Menus
             _additive = LoadAdditive("UIAdditive", 1.3f);
             _bright = LoadAdditive("UIAdditive_Bright", 3f);
             foreach (Sprite icon in new[] { TicketIcon, CrystalIcon }) EnableMipmaps(icon);
-            _frame = Sliced("HUD 4x/Back gorund icon", 62f);
             _pill = Sliced("HUD 4x/Union", 78f);
 
             GachaBannerSO banner = LoadBanner();
@@ -166,45 +168,51 @@ namespace Game.Editor.Menus
 
         private static SummonCardView BuildCard()
         {
-            RectTransform root = Rect("SummonCard", null, 0, 0, CardSize.x, CardSize.y);
+            RectTransform root = Rect("SummonCard", null, 0, 0, CardSize, CardSize);
             Image hit = root.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
             var button = root.gameObject.AddComponent<Button>();
             button.targetGraphic = hit;
             button.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
 
-            Image glow = Image("Glow", root, null, 0, 0, 300, 440);
-            glow.color = new Color(1f, 1f, 1f, 0.55f);
+            Image glow = Image("Glow", root, null, 0, 0, 250, 250);
 
-            RectTransform back = Rect("Back", root, 0, 0, CardSize.x, CardSize.y);
-            Image backFrame = Frame("Frame", back, 0, 0, CardSize.x, CardSize.y);
-            Image emblem = Image("Emblem", back, null, 0, 0, 122, 140);
+            RectTransform back = Rect("Back", root, 0, 0, CardSize, CardSize);
+            Image backFrame = Image("Frame", back, null, 0, 0, CardSize, CardSize);
+            Image emblem = Image("Emblem", back, null, 0, 0, 84, 84);
             emblem.preserveAspect = true;
 
-            RectTransform front = Rect("Front", root, 0, 0, CardSize.x, CardSize.y);
-            Image frontFrame = Frame("Frame", front, 0, 0, CardSize.x, CardSize.y);
-            Image art = Image("Art", front, null, 0, 48, 140, 145);
-            art.preserveAspect = true;
-            TMP_Text tier = Text("Tier", front, Serif, 20, Ink, TextAlignmentOptions.Center, 0, -42, 160, 28);
-            tier.fontStyle = FontStyles.Bold;
-            TMP_Text title = Text("Name", front, Serif, 18, DarkInk, TextAlignmentOptions.Center, 0, -80, 156, 48);
-            Shrink(title, 12, 18);
-            TMP_Text note = Text("Note", front, Sans, 16, Ink, TextAlignmentOptions.Center, 0, -121, 150, 36);
-            Shrink(note, 11, 16);
+            // Cỡ và vị trí lấy từ scene Result Gacha, ảnh ở đó vẽ gấp 4 lần.
+            RectTransform front = Rect("Front", root, 0, 0, CardSize, CardSize);
+            Image("Frame", front, ResultArt("Gacha card Material"), 0, 0, CardSize, CardSize);
+            Image slot = Image("Slot", front, null, 0, 16, 80, 80);
+            Image icon = Image("Icon", slot.transform, null, 0, 0, 54, 54);
+            icon.preserveAspect = true;
+            Image stars = Image("Stars", slot.transform, Sprite("Component/Star"), 0, -30, 67, 11);
+            Image starFill = Image("Fill", stars.transform, Sprite("Component/Star Gold"), 0, 0, 67, 11);
+            starFill.type = UnityEngine.UI.Image.Type.Filled;
+            starFill.fillMethod = UnityEngine.UI.Image.FillMethod.Horizontal;
+            TMP_Text ribbon = CardText("Ribbon", slot.transform, 12, Color.white, -23, 24, 30, 16);
+            TMP_Text amount = CardText("Amount", slot.transform, 12, Color.white, 0, -34, 76, 13);
+            TMP_Text title = CardText("Name", front, 17, NavyInk, 0, -46, 136, 22);
+            TMP_Text note = CardText("Note", front, 12, Ink, 0, -65, 104, 16);
 
             var view = root.gameObject.AddComponent<SummonCardView>();
+            string[] frames = { "-2", "-2", "-1", "", "-3", "-3" };
             Assign(view, ("button", button), ("group", root.gameObject.AddComponent<CanvasGroup>()), ("glow", glow),
                 ("back", back.gameObject), ("backFrame", backFrame), ("emblem", emblem),
-                ("front", front.gameObject), ("frontFrame", frontFrame), ("art", art),
-                ("nameText", title), ("tierText", tier), ("noteText", note));
+                ("front", front.gameObject), ("slot", slot), ("icon", icon), ("stars", stars.gameObject), ("starFill", starFill),
+                ("ribbonText", ribbon), ("amountText", amount), ("nameText", title), ("noteText", note),
+                ("rarityFrames", frames.Select(suffix => (Object)ResultArt("Card Artifact v2" + suffix)).ToArray()),
+                ("amountFrame", ResultArt("Card Material-5")));
 
-            Sprite crest = Sprite("HUD 4x/Skill/Metal-3");
+            Sprite lotus = Art("Biểu tượng sen vàng ngà bốn cánh");
             var serialized = new SerializedObject(view);
             SerializedProperty looks = serialized.FindProperty("looks");
             looks.arraySize = 3;
-            Look(looks, GachaTier.Silver, "Thường", crest, new Color(1f, 0.98f, 0.92f), new Color(0.36f, 0.5f, 0.78f), Color.white, new Color(0.4f, 0.45f, 0.55f));
-            Look(looks, GachaTier.Blue, "Hiếm", crest, new Color(0.66f, 0.78f, 0.98f), Color.white, new Color(0.85f, 0.91f, 1f), new Color(0.12f, 0.36f, 0.8f));
-            Look(looks, GachaTier.Gold, "Hero", Art("Biểu tượng sen vàng ngà bốn cánh"), new Color(0.8f, 0.6f, 0.27f), Color.white, new Color(1f, 0.93f, 0.72f), new Color(0.7f, 0.46f, 0.05f));
+            Look(looks, GachaTier.Silver, lotus, new Color(0.9f, 0.92f, 0.97f));
+            Look(looks, GachaTier.Blue, lotus, new Color(0.72f, 0.84f, 1f));
+            Look(looks, GachaTier.Gold, lotus, new Color(1f, 0.86f, 0.5f));
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             front.gameObject.SetActive(false);
@@ -213,17 +221,45 @@ namespace Game.Editor.Menus
             return prefab.GetComponent<SummonCardView>();
         }
 
-        private static void Look(SerializedProperty looks, GachaTier tier, string label, Sprite emblem, Color back, Color emblemTint, Color front, Color labelColor)
+        private static TMP_Text CardText(string name, Transform parent, float size, Color color, float x, float y, float width, float height)
+        {
+            TMP_Text text = Text(name, parent, Serif, size, color, TextAlignmentOptions.Center, x, y, width, height);
+            text.fontStyle = FontStyles.Bold;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            Shrink(text, 8, size);
+            return text;
+        }
+
+        private static void Look(SerializedProperty looks, GachaTier tier, Sprite emblem, Color back)
         {
             SerializedProperty look = looks.GetArrayElementAtIndex((int)tier);
             Sprite painted = Art(CardBacks[(int)tier]);
-            look.FindPropertyRelative("Label").stringValue = label;
-            look.FindPropertyRelative("Back").objectReferenceValue = painted != null ? painted : _frame;
+            look.FindPropertyRelative("Back").objectReferenceValue = painted != null ? painted : ResultArt("Gacha card Material");
             look.FindPropertyRelative("BackTint").colorValue = painted != null ? Color.white : back;
             look.FindPropertyRelative("Emblem").objectReferenceValue = painted != null ? null : emblem;
-            look.FindPropertyRelative("EmblemTint").colorValue = emblemTint;
-            look.FindPropertyRelative("FrontTint").colorValue = front;
-            look.FindPropertyRelative("LabelColor").colorValue = labelColor;
+        }
+
+        /// <summary>Ảnh của màn kết quả. Hiện ở khoảng một phần tư cỡ gốc nên cần mipmap.</summary>
+        private static Sprite ResultArt(string name)
+        {
+            EnableMipmaps(Sprite("Gacha/" + name));
+            return Sprite("Gacha/" + name);
+        }
+
+        /// <summary>Chân dung hero cho màn kết quả, mỗi hệ một ảnh.</summary>
+        private static ElementVisualSetSO LoadVisuals()
+        {
+            var visuals = AssetDatabase.LoadAssetAtPath<ElementVisualSetSO>(VisualSetPath);
+            foreach (var (element, art) in new[]
+            {
+                (GameElement.Metal, "Card Material"), (GameElement.Water, "Card Material-1"), (GameElement.Wood, "Card Material-2"),
+                (GameElement.Earth, "Card Material-3"), (GameElement.Fire, "Card Material-4")
+            })
+            {
+                visuals.Find(element).GachaCard = ResultArt(art);
+            }
+            EditorUtility.SetDirty(visuals);
+            return visuals;
         }
 
         // ---------------- Màn hình ----------------
@@ -234,16 +270,10 @@ namespace Game.Editor.Menus
             var screen = root.gameObject.AddComponent<Screen_Summon>();
 
             // Nền kết quả nằm dưới cùng, sân khấu che lên trên cho tới lúc trắng màn.
-            Background(root, "Background");
-            foreach (var (x, y, width, angle) in new[] { (-590f, 330f, 270f, 8f), (610f, 330f, 300f, -12f), (-760f, -190f, 330f, 6f), (790f, -110f, 380f, 14f) })
-            {
-                Image bird = Image("Bird", root, Art("Vector"), x, y, width, width * 395f / 1202f);
-                bird.color = new Color(0.9f, 0.72f, 0.35f, 0.22f);
-                bird.rectTransform.localEulerAngles = new Vector3(0f, 0f, angle);
-            }
+            Background(root, Sprite("Gacha/BG Inventory"));
 
             RectTransform stage = Stretch(Rect("Stage", root, 0, 0, 0, 0));
-            Image stageArt = Background(stage, "Background họa tiết");
+            Image stageArt = Background(stage, Art("Background họa tiết"));
             Image darkness = Stretch(Rect("Darkness", stage, 0, 0, 0, 0)).gameObject.AddComponent<Image>();
             darkness.color = new Color(0.02f, 0.014f, 0.01f, 0f);
             darkness.raycastTarget = false;
@@ -292,6 +322,7 @@ namespace Game.Editor.Menus
 
             CanvasGroup main = BuildMain(root, screen);
             SummonResultView results = BuildResults(root, cardPrefab, screen);
+            CanvasGroup toast = BuildToast(root);
 
             RectTransform skipRect = Stretch(Rect("Skip", root, 0, 0, 0, 0));
             Image skipHit = skipRect.gameObject.AddComponent<Image>();
@@ -312,7 +343,7 @@ namespace Game.Editor.Menus
                 ("sparks", sparks), ("shockwave", shockwave), ("flash", flash), ("birds", birds.ToArray()));
 
             BuildInfo(root, screen);
-            Assign(screen, ("banner", banner), ("visuals", AssetDatabase.LoadAssetAtPath<ElementVisualSetSO>(VisualSetPath)),
+            Assign(screen, ("banner", banner), ("visuals", LoadVisuals()), ("toast", toast),
                 ("mainGroup", main), ("lotusFloat", lotusFloat), ("ticketIcon", TicketIcon), ("crystalIcon", CrystalIcon),
                 ("stage", stage.gameObject), ("cinematic", cinematic), ("skipButton", skip), ("results", results));
 
@@ -347,29 +378,29 @@ namespace Game.Editor.Menus
             Button single = BuildPull(right, "SinglePull", -545, "Heros/Button choose", "Triệu hồi ×1", Ink, out Image singleIcon, out TMP_Text singlePrice);
             Button ten = BuildPull(right, "TenPull", -195, "Heros/Button choose-1", "Triệu hồi ×10", Color.white, out Image tenIcon, out TMP_Text tenPrice);
 
-            RectTransform toastRect = Corner(main, 0.5f, 0.5f, 0, -60);
-            Image toastBack = Sliced("Back", toastRect, _pill, 0, 0, 620, 78, 2.05f);
-            toastBack.color = new Color(1f, 1f, 1f, 0.96f);
-            Text("Label", toastRect, Serif, 28, new Color(0.75f, 0.2f, 0.15f), TextAlignmentOptions.Center, 0, 0, 600, 60, "Không đủ vé và tinh thể");
-            var toast = toastRect.gameObject.AddComponent<CanvasGroup>();
-            toast.blocksRaycasts = false;
-            toast.alpha = 0f;
-
-            Assign(screen, ("closeButton", close), ("detailsButton", details), ("historyButton", history), ("toast", toast));
+            Assign(screen, ("closeButton", close), ("detailsButton", details), ("historyButton", history));
             var serialized = new SerializedObject(screen);
             Pull(serialized.FindProperty("singlePull"), single, singleIcon, singlePrice, 1);
             Pull(serialized.FindProperty("tenPull"), ten, tenIcon, tenPrice, 10);
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            Append(screen, tickets, crystals, pity, fill);
+            AppendWallet(screen, tickets, crystals);
+            Append(screen, ("pityTexts", pity), ("pityFills", fill));
             return group;
         }
 
+        /// <summary>Dựng theo scene UI Demo/Result Gacha và ảnh mẫu Sumo 1x, Sumo 10x.</summary>
         private static SummonResultView BuildResults(RectTransform root, SummonCardView cardPrefab, Screen_Summon screen)
         {
             RectTransform rect = Stretch(Rect("Results", root, 0, 0, 0, 0));
-            Header(rect, "Kết quả Triệu hồi", 56);
+            RectTransform frame = Rect("Frame", rect, 0, 0, 1920, 886);
+            frame.localScale = Vector3.one * ResultScale;
 
-            RectTransform cardRoot = Rect("Cards", rect, 0, 0, 0, 0);
+            Text("Title", frame, Serif, 58, NavyInk, TextAlignmentOptions.Center, 0, 385, 900, 90, "Kết quả Triệu hồi").fontStyle = FontStyles.Bold;
+            Image("Divider", frame, Sprite("Gacha/Divider"), 0, 322, 813, 32);
+            Image tenPanel = Image("TenPanel", frame, Sprite("Gacha/Union"), 0, 16, 1194, 526);
+            Image singlePanel = Image("SinglePanel", frame, Sprite("Gacha/Union-1"), 0, 0, 814, 358);
+
+            RectTransform cardRoot = Rect("Cards", frame, 0, 0, 0, 0);
             var cards = new List<Object>();
             for (int i = 0; i < 10; i++)
             {
@@ -379,28 +410,61 @@ namespace Game.Editor.Menus
             }
 
             // Nền sáng nên lóe dùng alpha thường, cộng sáng sẽ không thấy gì.
-            RectTransform burst = Rect("Burst", rect, 0, 0, 0, 0);
-            Image rays = Fx(burst, "04_Light_Rays", 900, 0, 0, false);
-            Image dust = Fx(burst, "16_Fairy_Dust", 800, 0, 0, false);
-            Image flash = Fx(burst, "12_Flash", 900, 0, 0, false);
+            RectTransform burst = Rect("Burst", frame, 0, 0, 0, 0);
+            Image rays = Fx(burst, "04_Light_Rays", 700, 0, 0, false);
+            Image dust = Fx(burst, "16_Fairy_Dust", 620, 0, 0, false);
+            Image flash = Fx(burst, "12_Flash", 700, 0, 0, false);
 
             RectTransform footer = Stretch(Rect("Footer", rect, 0, 0, 0, 0));
             var footerGroup = footer.gameObject.AddComponent<CanvasGroup>();
-            footerGroup.blocksRaycasts = false;
-            BuildWallet(footer, -65, out TMP_Text tickets, out TMP_Text crystals);
-            BuildPity(Corner(footer, 0f, 0f, 330, 105), TextAlignmentOptions.Left, out TMP_Text pity, out Image fill);
 
-            Button confirm = LabelButton("ConfirmButton", Corner(rect, 0.5f, 0f, 0, 100), Sprite("Detail Heros/Button Primary"), 0, 0, 360, 82,
-                "Lật tất cả", Color.white, 32, out TMP_Text label);
+            // Lề phải tính theo bề ngang màn hình, để ở màn 4:3 ví không đè lên tiêu đề.
+            RectTransform wallet = Corner(footer, 1f - 112f / 1920f, 1f, 0, -44 * ResultScale);
+            wallet.localScale = Vector3.one * ResultScale;
+            TMP_Text tickets = ResultWallet(wallet, "Tickets", "Currencis-1", -198);
+            TMP_Text crystals = ResultWallet(wallet, "Crystals", "Currencis-3", -62);
+
+            RectTransform actions = Corner(footer, 0.5f, 0f, 0, 99 * ResultScale);
+            actions.localScale = Vector3.one * ResultScale;
+            Button confirm = LabelButton("ConfirmButton", actions, ResultArt("Gacha button-2"), -144, 0, 287, 96, "Lật tất cả", NavyInk, 32, out TMP_Text confirmLabel);
+            Button again = LabelButton("AgainButton", actions, ResultArt("Gacha button"), 178, 0, 298, 107, "Triệu hồi ×10", Color.white, 30, out TMP_Text againLabel);
+            Image priceIcon = Image("PriceIcon", again.transform, TicketIcon, -22, 60, 30, 30);
+            priceIcon.preserveAspect = true;
+            TMP_Text price = Text("Price", again.transform, Serif, 20, NavyInk, TextAlignmentOptions.Left, 48, 60, 100, 28);
+            price.fontStyle = FontStyles.Bold;
+
+            var serialized = new SerializedObject(screen);
+            Pull(serialized.FindProperty("againPull"), again, priceIcon, price, 10);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
 
             var view = rect.gameObject.AddComponent<SummonResultView>();
-            Assign(view, ("cards", cards.ToArray()), ("footer", footerGroup), ("confirmButton", confirm), ("confirmLabel", label),
+            Assign(view, ("cards", cards.ToArray()), ("singlePanel", singlePanel), ("tenPanel", tenPanel), ("footer", footerGroup),
+                ("confirmButton", confirm), ("confirmLabel", confirmLabel), ("againButton", again), ("againLabel", againLabel),
                 ("burstRoot", burst), ("burstFlash", flash), ("burstRays", rays), ("burstDust", dust),
                 ("burstSprites", new Object[] { Art("15_Blue_Spark"), Art("15_Blue_Spark"), Art("12_Flash") }),
                 ("glowSprites", new Object[] { null, Sprite("HUD 4x/Element/Element"), Sprite("Iventory 4x/Select FX") }));
-            Append(screen, tickets, crystals, pity, fill);
+            AppendWallet(screen, tickets, crystals);
             rect.gameObject.SetActive(false);
             return view;
+        }
+
+        /// <summary>Ảnh ví đã vẽ sẵn biểu tượng ở nửa trái.</summary>
+        private static TMP_Text ResultWallet(Transform parent, string name, string art, float x)
+        {
+            Image slot = Image(name, parent, ResultArt(art), x, 0, 124, 37);
+            return CardText("Amount", slot.transform, 17, NavyInk, 20, 0, 66, 26);
+        }
+
+        private static CanvasGroup BuildToast(RectTransform root)
+        {
+            RectTransform rect = Corner(root, 0.5f, 0.5f, 0, -60);
+            Image back = Sliced("Back", rect, _pill, 0, 0, 620, 78, 2.05f);
+            back.color = new Color(1f, 1f, 1f, 0.96f);
+            Text("Label", rect, Serif, 28, new Color(0.75f, 0.2f, 0.15f), TextAlignmentOptions.Center, 0, 0, 600, 60, "Không đủ vé và tinh thể");
+            var toast = rect.gameObject.AddComponent<CanvasGroup>();
+            toast.blocksRaycasts = false;
+            toast.alpha = 0f;
+            return toast;
         }
 
         private static void BuildInfo(RectTransform root, Screen_Summon screen)
@@ -437,9 +501,9 @@ namespace Game.Editor.Menus
 
         // ---------------- Mảnh ghép ----------------
 
-        private static Image Background(Transform parent, string name)
+        private static Image Background(Transform parent, Sprite sprite)
         {
-            Image art = Image("Background", parent, Art(name), 0, 0, 1920, 886, true);
+            Image art = Image("Background", parent, sprite, 0, 0, 1920, 886, true);
             var fitter = art.gameObject.AddComponent<AspectRatioFitter>();
             fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
             fitter.aspectRatio = 1920f / 886f;
@@ -470,9 +534,6 @@ namespace Game.Editor.Menus
             image.pixelsPerUnitMultiplier = density;
             return image;
         }
-
-        private static Image Frame(string name, Transform parent, float x, float y, float width, float height) =>
-            Sliced(name, parent, _frame, x, y, width, height, 2f);
 
         private static void Header(RectTransform parent, string title, float size)
         {
@@ -541,11 +602,14 @@ namespace Game.Editor.Menus
             property.FindPropertyRelative("Count").intValue = count;
         }
 
-        /// <summary>Ví và thanh bảo hiểm có ở cả màn chính lẫn màn kết quả.</summary>
-        private static void Append(Screen_Summon screen, TMP_Text tickets, TMP_Text crystals, TMP_Text pity, Image fill)
+        /// <summary>Ví có ở cả màn chính lẫn màn kết quả.</summary>
+        private static void AppendWallet(Screen_Summon screen, TMP_Text tickets, TMP_Text crystals) =>
+            Append(screen, ("ticketTexts", tickets), ("crystalTexts", crystals));
+
+        private static void Append(Screen_Summon screen, params (string, Object)[] fields)
         {
             var serialized = new SerializedObject(screen);
-            foreach (var (name, value) in new (string, Object)[] { ("ticketTexts", tickets), ("crystalTexts", crystals), ("pityTexts", pity), ("pityFills", fill) })
+            foreach (var (name, value) in fields)
             {
                 SerializedProperty list = serialized.FindProperty(name);
                 list.arraySize++;

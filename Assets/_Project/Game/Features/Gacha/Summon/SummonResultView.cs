@@ -9,18 +9,24 @@ using UnityEngine.UI;
 
 namespace Game.Gacha.UI
 {
-    /// <summary>Màn kết quả: thẻ bay vào, lá quý nhất ở giữa bùng sáng lộ bậc, rồi người chơi lật từng lá.</summary>
+    /// <summary>Màn kết quả: thẻ bay vào khung giấy, lá quý nhất ở giữa bùng sáng lộ bậc, rồi người chơi lật từng lá.</summary>
     public class SummonResultView : MonoBehaviour
     {
         private const float FlyTime = 0.9f;
         private const float FlyStagger = 0.035f;
-        private const float FlyDistance = 1500f;
+        private const float FlyDistance = 1300f;
         private const float HighlightScale = 1.15f;
 
         [SerializeField] private SummonCardView[] cards;
+        [SerializeField] private Image singlePanel;
+        [SerializeField] private Image tenPanel;
+        [Tooltip("Ví và hàng nút, hiện sau khi thẻ vào chỗ")]
         [SerializeField] private CanvasGroup footer;
         [SerializeField] private Button confirmButton;
         [SerializeField] private TMP_Text confirmLabel;
+        [Tooltip("Screen_Summon xử lý lượt rút, ở đây chỉ lo lúc nào bấm được")]
+        [SerializeField] private Button againButton;
+        [SerializeField] private TMP_Text againLabel;
 
         [Header("--- LỘ LÁ GIỮA ---")]
         [SerializeField] private RectTransform burstRoot;
@@ -55,12 +61,13 @@ namespace Game.Gacha.UI
             List<GachaPull> ordered = pulls.Where(pull => pull != best).Prepend(best).ToList();
 
             footer.alpha = 0f;
-            confirmButton.interactable = false;
-            confirmButton.transform.localScale = Vector3.zero;
+            footer.blocksRaycasts = false;
+            againLabel.text = $"Triệu hồi ×{ordered.Count}";
             SetBurst(0f, 0.2f);
 
             _active.Clear();
             _sequence = DOTween.Sequence().SetUpdate(true);
+            OpenPanel(ordered.Count == 1);
             Vector2[] slots = GetSlots(ordered.Count);
             for (int i = 0; i < cards.Length; i++)
             {
@@ -71,6 +78,7 @@ namespace Game.Gacha.UI
                 _active.Add(cards[i]);
                 FlyIn(cards[i], slots[i], i);
             }
+            RefreshConfirm();
 
             float landed = FlyTime + FlyStagger * (ordered.Count - 1) + 0.25f;
             HighlightBest(cards[0], best.Drop.Tier, slots[0], landed);
@@ -79,10 +87,8 @@ namespace Game.Gacha.UI
             _sequence.InsertCallback(landed + 0.9f, () =>
             {
                 foreach (SummonCardView card in _active) card.SetInteractable(true);
-                confirmButton.interactable = true;
-                RefreshConfirm();
+                footer.blocksRaycasts = true;
             });
-            _sequence.Insert(landed + 0.9f, confirmButton.transform.DOScale(1f, 0.3f).SetEase(Ease.OutBack));
         }
 
         public void Hide()
@@ -91,12 +97,24 @@ namespace Game.Gacha.UI
             gameObject.SetActive(false);
         }
 
-        /// <summary>Ô đầu ở giữa hàng trên. Hàng trên có 5 ô, hàng dưới 5 ô.</summary>
+        private void OpenPanel(bool isSingle)
+        {
+            singlePanel.gameObject.SetActive(isSingle);
+            tenPanel.gameObject.SetActive(!isSingle);
+
+            Image panel = isSingle ? singlePanel : tenPanel;
+            panel.color = new Color(1f, 1f, 1f, 0f);
+            panel.transform.localScale = new Vector3(0.85f, 1f, 1f);
+            _sequence.Insert(0f, panel.DOFade(1f, 0.35f));
+            _sequence.Insert(0f, panel.transform.DOScaleX(1f, 0.5f).SetEase(Ease.OutCubic));
+        }
+
+        /// <summary>Ô đầu ở giữa hàng trên. Hai hàng, mỗi hàng 5 ô.</summary>
         private static Vector2[] GetSlots(int count)
         {
-            if (count == 1) return new[] { new Vector2(0f, 10f) };
+            if (count == 1) return new[] { Vector2.zero };
 
-            const float top = 165f, bottom = -190f, near = 270f, far = 510f;
+            const float top = 115f, bottom = -85f, near = 200f, far = 400f;
             return new[]
             {
                 new Vector2(0f, top),
@@ -159,7 +177,13 @@ namespace Game.Gacha.UI
             }
         }
 
-        private void RefreshConfirm() => confirmLabel.text = _active.All(card => card.IsRevealed) ? "Xác nhận" : "Lật tất cả";
+        /// <summary>Phải lật hết mới được rút tiếp, để không lỡ tay bỏ qua lượt vừa rút.</summary>
+        private void RefreshConfirm()
+        {
+            bool isAllRevealed = _active.All(card => card.IsRevealed);
+            confirmLabel.text = isAllRevealed ? "Xác nhận" : "Lật tất cả";
+            againButton.interactable = isAllRevealed;
+        }
 
         private void OnConfirmClicked()
         {

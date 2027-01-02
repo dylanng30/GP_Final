@@ -38,6 +38,8 @@ namespace Game.Gacha.UI
         [SerializeField] private Button historyButton;
         [SerializeField] private PullButton singlePull;
         [SerializeField] private PullButton tenPull;
+        [Tooltip("Nút rút tiếp ở màn kết quả, Count theo lượt vừa rút")]
+        [SerializeField] private PullButton againPull;
         [SerializeField] private RectTransform lotusFloat;
         [SerializeField] private CanvasGroup toast;
         [SerializeField] private Sprite ticketIcon;
@@ -62,6 +64,8 @@ namespace Game.Gacha.UI
         [SerializeField] private ScrollRect infoScroll;
         [SerializeField] private Button infoCloseButton;
 
+        private PullButton[] PullButtons => new[] { singlePull, tenPull, againPull };
+
         private GachaService _service;
         private Tween _floatTween;
         private Tween _mainFade;
@@ -77,7 +81,7 @@ namespace Game.Gacha.UI
             historyButton.onClick.AddListener(ShowHistory);
             infoCloseButton.onClick.AddListener(() => infoPanel.SetActive(false));
             skipButton.onClick.AddListener(cinematic.Skip);
-            foreach (PullButton pull in new[] { singlePull, tenPull })
+            foreach (PullButton pull in PullButtons)
             {
                 PullButton captured = pull;
                 captured.Button.onClick.AddListener(() => StartPull(captured.Count));
@@ -136,7 +140,7 @@ namespace Game.Gacha.UI
             foreach (TMP_Text text in pityTexts) text.text = $"Bảo hiểm Hero   {_service.Pity}/{_service.PityLimit}";
             foreach (Image fill in pityFills) fill.fillAmount = (float)_service.Pity / _service.PityLimit;
 
-            foreach (PullButton pull in new[] { singlePull, tenPull })
+            foreach (PullButton pull in PullButtons)
             {
                 var (itemId, amount) = _service.GetPrice(pull.Count);
                 pull.PriceIcon.sprite = itemId == InventoryService.SummonTicketId ? ticketIcon : crystalIcon;
@@ -155,7 +159,11 @@ namespace Game.Gacha.UI
             }
 
             // Thưởng đã vào save từ đây, nên thoát game giữa đoạn diễn cũng không mất.
+            againPull.Count = count;
+            results.Hide();
+            stage.SetActive(true);
             mainGroup.blocksRaycasts = false;
+            _mainFade.Kill();
             _mainFade = mainGroup.DOFade(0f, 0.4f).SetUpdate(true);
             skipButton.gameObject.SetActive(true);
             GameSound.Play2D(SoundKeys.GachaRoll);

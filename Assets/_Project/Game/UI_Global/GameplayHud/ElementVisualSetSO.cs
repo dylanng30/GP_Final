@@ -24,6 +24,10 @@ namespace Game.UIs.Hud
             public Sprite Card;
             public Sprite CardGray;
             public Sprite FullBody;
+
+            [Header("--- KẾT QUẢ TRIỆU HỒI ---")]
+            [Tooltip("Chân dung đã có sẵn khung và dải góc")]
+            public Sprite GachaCard;
         }
 
         [Serializable]

@@ -19,6 +19,9 @@ namespace Game.Gacha
         public string Name;
         public Sprite Art;
 
+        /// <summary>Null khi rút ra hero.</summary>
+        public BaseItemData Item;
+
         /// <summary>Lớn hơn 0 khi hero bị trùng và được đổi thành tinh thể.</summary>
         public int RefundCrystals;
     }
@@ -108,13 +111,14 @@ namespace Game.Gacha
             var pull = new GachaPull { Drop = drop, Name = GetName(drop) };
             if (!drop.IsHero)
             {
+                pull.Item = Items.GetItemData(drop.Id);
                 pull.Art = Items.GetItemSprite(drop.Id);
                 Bag.Add(drop.Id, drop.Amount);
                 return pull;
             }
 
             BaseHeroData data = Heroes.GetHeroData(drop.Id);
-            pull.Art = data != null ? _visuals.Find(data.Faction)?.Card : null;
+            pull.Art = data != null ? _visuals.Find(data.Faction)?.GachaCard : null;
 
             HeroDataInstance saved = Heroes.SaveData.Heros.Find(hero => hero.HeroId == drop.Id);
             if (saved != null && !saved.IsUnlocked)

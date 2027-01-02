@@ -22,6 +22,7 @@ MonoBehaviour:
     Card: {fileID: 21300000, guid: 684d6049359446c49bc8b4f664ba496d, type: 3}
     CardGray: {fileID: 21300000, guid: 2895db73f8bfc6343be62e34127370f7, type: 3}
     FullBody: {fileID: 21300000, guid: 3f45f4ed4600c1e47abca9bca7c6abcc, type: 3}
+    GachaCard: {fileID: 21300000, guid: 344973297f1fc2f4aa3965420049f787, type: 3}
   - Element: 2
     DisplayName: "Th\u1EE7y"
     Icon: {fileID: 21300000, guid: 3511b7906dcaf44449ede3c84d65516a, type: 3}
@@ -31,6 +32,7 @@ MonoBehaviour:
     Card: {fileID: 21300000, guid: 09285a9cb0423df40bc312bc118e5152, type: 3}
     CardGray: {fileID: 21300000, guid: a847ec40d2f1ac144a8ea4d6ba879869, type: 3}
     FullBody: {fileID: 21300000, guid: 86fffbb3ac425c24090738678696d0f8, type: 3}
+    GachaCard: {fileID: 21300000, guid: 0eedb45ebb425414ea959e5df8e4a07f, type: 3}
   - Element: 3
     DisplayName: "M\u1ED9c"
     Icon: {fileID: 21300000, guid: 91a942f9d2259ca4694972011206242c, type: 3}
@@ -40,6 +42,7 @@ MonoBehaviour:
     Card: {fileID: 21300000, guid: 4240a0c1d9b256e4ea92494de4cb7c38, type: 3}
     CardGray: {fileID: 21300000, guid: 5f129c253eded3a4281f02096f0878fa, type: 3}
     FullBody: {fileID: 21300000, guid: 3b370c17eb00fb345bc5d7a195b29c37, type: 3}
+    GachaCard: {fileID: 21300000, guid: fb4f022785699154c989261675ed3a5c, type: 3}
   - Element: 4
     DisplayName: "H\u1ECFa"
     Icon: {fileID: 21300000, guid: a7cb1aea8c6abe245a3b490db782f5a9, type: 3}
@@ -49,6 +52,7 @@ MonoBehaviour:
     Card: {fileID: 21300000, guid: 3ee158771f0c08b4b9623d56b5723ad2, type: 3}
     CardGray: {fileID: 21300000, guid: c67a3c241e76bd04496cc964ec1bdd3b, type: 3}
     FullBody: {fileID: 21300000, guid: b5a5bd2b732cf2c4ebd7171dbbe6808c, type: 3}
+    GachaCard: {fileID: 21300000, guid: 0941723c434f28d41b2b4bbe253ac1e1, type: 3}
   - Element: 5
     DisplayName: "Th\u1ED5"
     Icon: {fileID: 21300000, guid: df30c5b0d18ae3f4b8dee874db46903e, type: 3}
@@ -58,6 +62,7 @@ MonoBehaviour:
     Card: {fileID: 21300000, guid: c9f409f42823fdd4ab6ea5804bda2bd0, type: 3}
     CardGray: {fileID: 21300000, guid: 923210b6de390104086b60af83ceba66, type: 3}
     FullBody: {fileID: 21300000, guid: 94eea20f8f0562d4dbc7bd5385afa9d7, type: 3}
+    GachaCard: {fileID: 21300000, guid: e79571cf57d641d4eaf9b2ddcd3e2050, type: 3}
   roles:
   - Role: 0
     DisplayName: "\u0110\u1EE1 \u0111\xF2n"

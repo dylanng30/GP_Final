@@ -122,10 +122,10 @@ namespace Game.Editor.Menus
 
             RectTransform stars = Part("Stars", 0.5f, 0.13f, 0.72f, 0.14f);
             Image starEmpty = stars.gameObject.AddComponent<Image>();
-            starEmpty.sprite = Sprite("Iventory 4x/Star");
+            starEmpty.sprite = Sprite("Component/Star");
             starEmpty.raycastTarget = false;
             Image starFill = Stretch(Rect("Fill", stars, 0, 0, 0, 0)).gameObject.AddComponent<Image>();
-            starFill.sprite = Sprite("Iventory 4x/Star Gold");
+            starFill.sprite = Sprite("Component/Star Gold");
             starFill.type = UnityEngine.UI.Image.Type.Filled;
             starFill.fillMethod = UnityEngine.UI.Image.FillMethod.Horizontal;
             starFill.raycastTarget = false;
